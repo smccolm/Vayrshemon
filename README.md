@@ -2,6 +2,8 @@
 
 Vayrshemon is a constructed language with its own script, a library of translations, and two Windows applications for reading and typesetting them. Open a duplex PDF in any PDF reader, or use Vayrshemon Reader to explore the native `.vay` books.
 
+![Two facing pages of blue Vayrshemon script on a black background.](docs/images/vayrshemon-spread.png)
+
 ## Published books
 
 In a four-column edition, the left page gives each passage in Vayrshemon script and Transliteration 7. The facing page gives a construction gloss and the source text, aligned passage by passage. The Letter print editions set the native text for reading on paper. Unta numerals use base 12.
