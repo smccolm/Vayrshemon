@@ -81,7 +81,7 @@ class VectorPrint:
 
 
 def render_duplex(state, staged, title, *, use_printed_folios=False, section_tops=None, binding_blank=True,
-                  bookmark_letter_openings=False):
+                  bookmark_letter_openings=False, unta_page_labels=False):
     """Render and verify a collected-layout native book, including physical binding parity."""
     edition = state['printEdition']
     proof = Typesetter(next(f for f in state['fontSources'] if f['fontId'] == pe.DRAMA_PUNCT))
@@ -118,9 +118,12 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
                 pdf.addPageLabel(n-1+offset, prefix=page['name'])
                 labels.append(page['name'])
             else:
-                if spec['folio']==1:
+                if unta_page_labels:
+                    label=digits(spec['folio']).translate(str.maketrans({'À':'A','Á':'B'}))
+                    pdf.addPageLabel(n-1+offset,prefix=label)
+                elif spec['folio']==1:
                     pdf.addPageLabel(n-1+offset,style='ARABIC',start=1)
-                labels.append(str(spec['folio']))
+                labels.append(label if unta_page_labels else str(spec['folio']))
             if spec['kind']=='contents':
                 section_names[pid]=[page['name']]
         else:
@@ -152,7 +155,9 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
             image=edition['assets'][item['asset']]
             raw=BytesIO(base64.b64decode(image['png']))
             alt = (title + '. Illustrated title page.').encode('utf-16-be').hex()
-            pdf.addLiteral('/Figure << /Alt <FEFF'+alt+'> >> BDC')
+            image_text = pe.illustrated_title_text(spec,text)
+            actual = (' /ActualText <FEFF'+image_text.encode('utf-16-be').hex()+'>') if image_text else ''
+            pdf.addLiteral('/Figure << /Alt <FEFF'+alt+'>'+actual+' >> BDC')
             pdf.drawImage(ImageReader(raw),x,792-y-h,w,h,mask='auto')
             pdf.addLiteral('EMC')
         pdf.translate(0,792)
@@ -233,6 +238,8 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
         spec=edition['pages'][page['pageId']]
         source=pe.text_of(page)
         expected=[source[line['start']:line['end']] for line in spec['lines']]
+        if image_text:=pe.illustrated_title_text(spec,source):
+            expected.insert(0,image_text)
         if spec['folio']: expected.append(digits(spec['folio']))
         material=printed['/Contents'].get_object().get_data()
         actual=[bytes.fromhex(s.decode()).decode('utf-16-be') for s in re.findall(rb'/ActualText <FEFF([0-9a-f]+)>',material)]
@@ -243,7 +250,7 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
             index = link['page']-1+offset
             assert annotation['/Dest'][0] == check.pages[index].indirect_reference
             if use_printed_folios:
-                assert int(labels[index]) == edition['pages'][state['pages'][link['page']-1]['pageId']]['folio']
+                assert int(labels[index],12 if unta_page_labels else 10) == edition['pages'][state['pages'][link['page']-1]['pageId']]['folio']
     check.close()
     return physical_pages
 

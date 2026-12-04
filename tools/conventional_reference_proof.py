@@ -8,7 +8,7 @@ import shutil
 
 from tools import shakespeare_collected as sc
 from tools.compose_historical_book import texts
-from tools.conventional_reference import SOURCE,edition,write_json
+from tools.conventional_reference import SOURCE,edition,write_json,reference_nodes
 from tools.dictionary_corpus import page_stream,sha
 from tools.dictionary_lexicon import load_gzip
 from tools.dictionary_rows import collate
@@ -31,9 +31,24 @@ def body_proofs(state):
     return proofs
 
 
-def printed_pages(path, *, complete_bodies=None,first_entry=None):
+def printed_pages(path, *, complete_bodies=None,first_entry=None,number_rows=()):
     state=sc.unpack(sc.read(path))['state']
     numbers={p['pageId']:i+2 for i,p in enumerate(state['pages'])}
+    if number_rows:
+        records={r['id']:r['fragments'] for r in state['printEdition']['verses']}
+        pages={p['pageId']:sc.pe.text_of(p) for p in state['pages']}
+        for r in number_rows:
+            for a,b in r['numberSpans']:
+                offset=0
+                for frag in records[r['id']]:
+                    length=frag['end']-frag['start']
+                    if offset<=a and b<=offset+length:
+                        pid=frag['pageId'];lo=frag['start']+a-offset;hi=lo+b-a
+                        assert pages[pid][lo:hi]==r['text'][a:b]
+                        assert any(line['start']<=lo and hi<=line['end'] for line in state['printEdition']['pages'][pid]['lines'])
+                        break
+                    offset+=length
+                else:raise AssertionError(('Split Unta quantity',r['id'],a,b))
     if complete_bodies is not None:
         for local,proof in body_proofs(state).items():
             assert complete_bodies.pop(first_entry+local-3)==proof
@@ -100,7 +115,7 @@ let limit=12;q.oninput=()=>{limit=12;find()};window.onhashchange=show;show();</s
 
 def verify(kind):
     book=edition(kind);cat=read(book.work/'volumes.json')
-    nodes=load_gzip(SOURCE/'reciprocal-lexicon.json.gz')['nodes']
+    nodes=reference_nodes(kind)
     combo=read(SOURCE/'verification.json')
     assert sha(SOURCE/'reciprocal-lexicon.json.gz')==combo['lexicalLedgerSha256']
     bound=read(book.work/'complete-pdf.json');master=read(book.work/'complete-print-native.json')
@@ -139,7 +154,8 @@ def verify(kind):
             else:
                 assert receipt['allPDFTextAndBoundsVerified'] and b['sourceSha256']==receipt['pdfSha256']==sha(p.with_name(p.stem+' - Duplex Print.pdf'))
             manuscripts[fmt]=p;hashes.append([fmt,n,receipt['sha256']])
-        pp=printed_pages(manuscripts['print'],complete_bodies=complete_bodies,first_entry=b['firstPhysicalPage'])
+        pp=printed_pages(manuscripts['print'],complete_bodies=complete_bodies,first_entry=b['firstPhysicalPage'],
+                         number_rows=[r for r in ledger['print'] if r.get('numberSpans')])
         lp=spread_pages(manuscripts['progressive'],ledger['rows'])
         def where(rid):
             v=b['firstPhysicalPage']+pp[rid]-b.get('sourceFirstPhysicalPage',1)
@@ -189,11 +205,10 @@ def verify(kind):
                         g=int(g);assert g in membership[i] and expected_groups[g]['home']!=i
                         actual_pointers[i].add((int(vol),g))
         (assets/f'articles-{n:02}.js').write_text(f'window.referenceArticles[{n}]='+js_data(articles)+';',encoding='utf8')
-    assert list(headmap)==sorted(headmap)
     assert list(headmap)==sorted(headmap,key=lambda j:collate(nodes[j]['form']))
     assert not complete_bodies
     if kind=='dictionary':
-        assert list(headmap)==list(range(len(nodes))) and total_senses==sum(len(n['reads']) for n in nodes)
+        assert set(headmap)==set(range(len(nodes))) and total_senses==sum(len(n['reads']) for n in nodes)
     else:
         assert headmap.keys()==membership.keys() and group_index.keys()==expected_groups.keys()
         for g,f in expected_groups.items():
@@ -205,6 +220,7 @@ def verify(kind):
     for i,loc in headmap.items():
         w=nodes[i]
         labels=[r['gloss'] for r in w['reads'] if r.get('construction')] or [w['label']]
+        if kind=='dictionary':labels.extend(r['label'] for r in w['reads'] if r.get('registerKeys'))
         if kind=='thesaurus':labels.extend(expected_groups[g]['title'] for g in membership[i])
         meanings=(r['meaning'] for r in w['reads']) if kind=='dictionary' else (member_senses[g,i].get('meaning','') for g in membership[i])
         words.append([i,w['form'],w['roman'],' · '.join(dict.fromkeys(labels)),loc,membership[i],' '.join(dict.fromkeys(meanings))])

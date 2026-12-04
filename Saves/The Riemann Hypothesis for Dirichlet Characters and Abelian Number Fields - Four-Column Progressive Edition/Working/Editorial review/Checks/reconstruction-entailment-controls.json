@@ -1,0 +1,126 @@
+{
+  "method": "b23d71376a8cbdaebffa49f07c5d469e64dea0e77c209e8001c4f5522741e5cb",
+  "controls": [
+    {
+      "source": "The map sends the kernel to zero.",
+      "reconstruction": "The kernel is sent to zero by the map.",
+      "equivalent": true,
+      "sourceToReconstruction": {
+        "contradiction": 7e-05,
+        "entailment": 0.9983,
+        "neutral": 0.00163
+      },
+      "reconstructionToSource": {
+        "contradiction": 9e-05,
+        "entailment": 0.99803,
+        "neutral": 0.00188
+      }
+    },
+    {
+      "source": "The order of the group is four.",
+      "reconstruction": "The group has four elements.",
+      "equivalent": true,
+      "sourceToReconstruction": {
+        "contradiction": 0.00064,
+        "entailment": 0.19444,
+        "neutral": 0.80493
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.00145,
+        "entailment": 0.62095,
+        "neutral": 0.37759
+      }
+    },
+    {
+      "source": "Every positive coefficient is finite.",
+      "reconstruction": "All positive coefficients are finite.",
+      "equivalent": true,
+      "sourceToReconstruction": {
+        "contradiction": 6e-05,
+        "entailment": 0.99768,
+        "neutral": 0.00227
+      },
+      "reconstructionToSource": {
+        "contradiction": 5e-05,
+        "entailment": 0.99792,
+        "neutral": 0.00202
+      }
+    },
+    {
+      "source": "The subgroup need not be normal.",
+      "reconstruction": "The subgroup must be normal.",
+      "equivalent": false,
+      "sourceToReconstruction": {
+        "contradiction": 0.99955,
+        "entailment": 0.00015,
+        "neutral": 0.0003
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.99983,
+        "entailment": 6e-05,
+        "neutral": 0.00011
+      }
+    },
+    {
+      "source": "The height divides the degree.",
+      "reconstruction": "The degree divides the height.",
+      "equivalent": false,
+      "sourceToReconstruction": {
+        "contradiction": 0.99933,
+        "entailment": 0.00024,
+        "neutral": 0.00043
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.99976,
+        "entailment": 8e-05,
+        "neutral": 0.00016
+      }
+    },
+    {
+      "source": "Two points remain fixed.",
+      "reconstruction": "Three points remain fixed.",
+      "equivalent": false,
+      "sourceToReconstruction": {
+        "contradiction": 0.99967,
+        "entailment": 8e-05,
+        "neutral": 0.00025
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.99951,
+        "entailment": 0.00013,
+        "neutral": 0.00036
+      }
+    },
+    {
+      "source": "The norm is at most two.",
+      "reconstruction": "The norm is strictly less than two.",
+      "equivalent": false,
+      "sourceToReconstruction": {
+        "contradiction": 0.88729,
+        "entailment": 0.0737,
+        "neutral": 0.03901
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.01237,
+        "entailment": 0.94553,
+        "neutral": 0.0421
+      }
+    },
+    {
+      "source": "The value is necessarily nonzero.",
+      "reconstruction": "The value is zero.",
+      "equivalent": false,
+      "sourceToReconstruction": {
+        "contradiction": 0.99915,
+        "entailment": 0.00036,
+        "neutral": 0.00049
+      },
+      "reconstructionToSource": {
+        "contradiction": 0.99907,
+        "entailment": 0.00032,
+        "neutral": 0.00061
+      }
+    }
+  ],
+  "interpretation": "Diagnostic probabilities. The inversion and inequality controls test limits of this classifier."
+}

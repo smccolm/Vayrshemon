@@ -3,7 +3,7 @@ import argparse
 import json
 
 from PySide6.QtWidgets import QApplication
-from tools.conventional_reference import SOURCE,edition,part,write_json
+from tools.conventional_reference import SOURCE,edition,part,write_json,reference_nodes
 from tools.dictionary_corpus import ROOT,sha
 from tools.dictionary_layout import DictionaryLayout
 from tools.dictionary_lexicon import load_gzip
@@ -17,7 +17,7 @@ def make(kind):
     book=edition(kind)
     lang=prepare_lang()
     cat=json.loads((book.work/'volumes.json').read_text('utf8'))
-    nodes=load_gzip(SOURCE/'reciprocal-lexicon.json.gz')['nodes']
+    nodes=reference_nodes(kind)
     title='Reader’s guide to the '+book.title
     rows=[]
     def add(key,section,native,gloss,english):

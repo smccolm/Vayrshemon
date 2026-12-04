@@ -136,7 +136,9 @@ def render_volume(kind,num,edition=COMBINED):
     native=folder/(stub+'.vay');pdf=folder/(stub+' - Duplex Print.pdf')
     if receipt.exists():
         old=json.loads(receipt.read_text('utf8'))
-        if old['ledger']==stamp and native.exists() and old['sha256']==sha(native) and (kind!='print' or pdf.exists() and sha(pdf)==old['pdfSha256']):return (kind,num,'already checked')
+        title_current=(kind!='print' or edition.key!='conventionaldictionary' or
+                       old.get('titleSetting',{}).get('font')=='Thimfora Engraved 09 Charcoal Etching')
+        if title_current and old['ledger']==stamp and native.exists() and old['sha256']==sha(native) and (kind!='print' or pdf.exists() and sha(pdf)==old['pdfSha256']):return (kind,num,'already checked')
     stage=edition.stage/(kind+f'-{num:02d}');stage.mkdir(exist_ok=True)
     app=QApplication.instance() or QApplication([])
     if kind=='progressive':
@@ -220,6 +222,9 @@ def render_volume(kind,num,edition=COMBINED):
                 sheet.append((ln,y));bottom=y+ln.ink.height()
         if sheet:draw(sheet)
         v.finish_page();v.state['activeFrameId']=v.state['pages'][0]['frames'][0]['frameId']
+        if edition.key=='conventionaldictionary':
+            from tools.engraved_title import place
+            report['titleSetting']=place(v.state,[meta['title']+' '+digit(num)],center_y=284,has_caption=True)
         by_page={p['pageId']:sc.pe.text_of(p) for p in v.state['pages']}
         for k,r in v.records.items():
             s=''.join(by_page[z['pageId']][z['start']:z['end']] for z in r['fragments'])

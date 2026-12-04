@@ -61,6 +61,12 @@ def text_of(page):
                      for b in page['frames'][0]['content']['document']['stories'][0]['blocks'])
 
 
+def illustrated_title_text(spec,source):
+    if spec['kind']=='title' and len(spec['images'])==1:
+        return source[:spec['lines'][0]['start'] if spec['lines'] else len(source)].rstrip()
+    return ''
+
+
 def contents_links(state):
     """Resolve the typeset contents rows to openings using their printed Unta folios."""
     edition = state.get('printEdition', {})
@@ -141,12 +147,15 @@ def validate(state):
         if hash_text(source)!=spec['sourceSha256']:raise ValueError('PRINT_SOURCE_CHANGED: regenerate the edition from its source')
         last=1 if spec['kind']=='opening' and not collected else 0
         if last and (not source or sum(p['role']=='illuminated-initial' for p in spec['paths'])!=1):raise ValueError('PRINT_INITIAL_REQUIRED')
+        last=max(last,len(illustrated_title_text(spec,source)))
         for line in spec['lines']:
             if not 0<=line['start']<=line['end']<=len(source):raise ValueError('PRINT_LINE_SPAN')
             if line['start']<last or source[last:line['start']].strip():raise ValueError('PRINT_UNPAINTED_SOURCE_TEXT')
             last=line['end']
             if not QRectF(17,17,578,750).contains(QRectF(*line['bounds'])):raise ValueError('PRINT_LINE_OUTSIDE_SAFE_AREA')
             if line['width']<=0:raise ValueError('PRINT_LINE_WIDTH')
+        # An engraved title plate may carry the frame's complete, searchable
+        # title. Its raster was shaped from the display face at print resolution.
         if source[last:].strip():raise ValueError('PRINT_UNPAINTED_SOURCE_TEXT')
         for item in spec['paths']:
             path=decode_path(item)
@@ -349,7 +358,7 @@ class Composition:
                         cache[key] = negative
                     source = cache[key]
                 rect=QRectF(*item['rect'])
-                if self.spec['kind']=='opening' and painter.paintEngine().type()==QPaintEngine.Type.Raster:
+                if (self.spec['kind']=='opening' or illustrated_title_text(self.spec,self.source)) and painter.paintEngine().type()==QPaintEngine.Type.Raster:
                     # Bilinear painting samples only a few source pixels. Area-filter
                     # fine engraving strokes when a large ornament is shown small.
                     size=painter.deviceTransform().mapRect(rect).size().toSize()

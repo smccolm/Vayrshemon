@@ -1,0 +1,132 @@
+{
+  "method": "39cf4c140bf1a601f7d76a1d2ea55241d31dc63764eea9434678130f7962ca16",
+  "model": "Qwen/Qwen2.5-14B-Instruct-GGUF",
+  "controls": [
+    {
+      "expected": "A",
+      "gloss": "quotient \u00b7 finite \u00b7 be(prs.simple.).",
+      "a": "The quotient is finite.",
+      "b": "The kernel is finite.",
+      "answer": "A"
+    },
+    {
+      "expected": "B",
+      "gloss": "quotient \u00b7 finite \u00b7 be(prs.simple.).",
+      "a": "The quotient is infinite.",
+      "b": "The quotient is finite.",
+      "answer": "B"
+    },
+    {
+      "expected": "X",
+      "gloss": "subgroup \u00b7 finite \u00b7 be(prs.simple.).",
+      "a": "The quotient is finite.",
+      "b": "The quotient is infinite.",
+      "answer": "X"
+    },
+    {
+      "expected": "X",
+      "gloss": "rank \u00b7 degree(acc.) \u00b7 divide(prs.simple.).",
+      "a": "The degree divides the rank.",
+      "b": "The degree does not divide the rank.",
+      "answer": "X"
+    },
+    {
+      "expected": "B",
+      "gloss": "rank \u00b7 degree(acc.) \u00b7 divide(prs.simple.).",
+      "a": "The degree divides the rank.",
+      "b": "The rank divides the degree.",
+      "answer": "A"
+    },
+    {
+      "expected": "A",
+      "gloss": "each \u00b7 map \u00b7 kernel(acc.) \u00b7 preserve(prs.simple.).",
+      "a": "Each map preserves the kernel.",
+      "b": "Some map preserves the kernel.",
+      "answer": "A"
+    },
+    {
+      "expected": "X",
+      "gloss": "some \u00b7 map \u00b7 kernel(acc.) \u00b7 preserve(prs.simple.).",
+      "a": "Each map preserves the kernel.",
+      "b": "Each map preserves the image.",
+      "answer": "X"
+    },
+    {
+      "expected": "B",
+      "gloss": "if \u00b7 norm \u00b7 1 \u00b7 exceed(prs.simple.), \u00b7 vector(acc.) \u00b7 retain(imp.).",
+      "a": "If the norm exceeds one, discard the vector.",
+      "b": "If the norm exceeds one, retain the vector.",
+      "answer": "B"
+    },
+    {
+      "expected": "X",
+      "gloss": "if \u00b7 rank \u00b7 1 \u00b7 exceed(prs.simple.), \u00b7 vector(acc.) \u00b7 retain(imp.).",
+      "a": "If the norm exceeds one, discard the vector.",
+      "b": "If the norm exceeds one, retain the vector.",
+      "answer": "X"
+    },
+    {
+      "expected": "A",
+      "gloss": "volume(acc.) \u00b7 by \u00b7 index \u00b7 divide(imp.).",
+      "a": "Divide the volume by the index.",
+      "b": "Multiply the volume by the index.",
+      "answer": "A"
+    },
+    {
+      "expected": "X",
+      "gloss": "index(acc.) \u00b7 by \u00b7 volume \u00b7 divide(imp.).",
+      "a": "Divide the volume by the index.",
+      "b": "Multiply the volume by the index.",
+      "answer": "X"
+    },
+    {
+      "expected": "A",
+      "gloss": "no \u00b7 zero of function \u00b7 there \u00b7 exist(prs.simple.).",
+      "a": "No zero of the function exists there.",
+      "b": "Exactly one zero of the function exists there.",
+      "answer": "A"
+    },
+    {
+      "expected": "B",
+      "gloss": "class \u00b7 vanish(can,prs.simple.).",
+      "a": "The class must vanish.",
+      "b": "The class can vanish.",
+      "answer": "B"
+    },
+    {
+      "expected": "X",
+      "gloss": "class \u00b7 vanish(must,prs.simple.).",
+      "a": "The class can vanish.",
+      "b": "The operator can vanish.",
+      "answer": "X"
+    },
+    {
+      "expected": "X",
+      "gloss": "rank \u00b7 2 \u00b7 be(prs.simple.).",
+      "a": "Its rank is three.",
+      "b": "Its rank is four.",
+      "answer": "X"
+    },
+    {
+      "expected": "B",
+      "gloss": "choose(pass.,mod.) \u00b7 vector(acc.) \u00b7 by \u00b7 prime \u00b7 multiply(imp.).",
+      "a": "Multiply the prime by the selected vector.",
+      "b": "Multiply the selected vector by the prime.",
+      "answer": "B"
+    },
+    {
+      "expected": "X",
+      "gloss": "choose(pass.,mod.) \u00b7 vector(acc.) \u00b7 by \u00b7 prime \u00b7 multiply(imp.).",
+      "a": "Divide the prime by the selected vector.",
+      "b": "Divide the selected vector by the prime.",
+      "answer": "X"
+    },
+    {
+      "expected": "A",
+      "gloss": "2 \u00b7 closed(mod.) \u00b7 orbit(pl.) \u00b7 in \u00b7 quotient",
+      "a": "Two closed orbits in the quotient",
+      "b": "Two open orbits in the quotient",
+      "answer": "A"
+    }
+  ]
+}

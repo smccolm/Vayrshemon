@@ -80,6 +80,24 @@ class Line:
 def lines_for(proof, row, size, inset=0, gap=3, width=None):
     raw = row['text']
     measure = (sc.MEASURE if width is None else width) - inset
+    if row.get('numberSpans'):
+        import re
+        protected=list(raw)
+        for a,b in row['numberSpans']:
+            assert ' ' in raw[a:b]
+            protected[a:b]=raw[a:b].replace(' ','\u00a0')
+        tokens=list(re.finditer(r'[^ ]+',''.join(protected)))
+        i=0
+        while i<len(tokens):
+            j=i+1;start=tokens[i].start()
+            while j<len(tokens) and proof.ink(raw[start:tokens[j].end()],size).width()<=measure-4:
+                j+=1
+            end=tokens[j-1].end();stop=tokens[j].start() if j<len(tokens) else len(raw)
+            ink=proof.ink(raw[start:end],size)
+            assert ink.width()<=measure,(row['id'],raw[start:end])
+            yield Line(row,start,stop,size,inset,ink,gap if i==0 else 3,False)
+            i=j
+        return
     layout = proof.layout(raw, size, measure-4)
     for i in range(layout.lineCount()):
         segment = layout.lineAt(i)

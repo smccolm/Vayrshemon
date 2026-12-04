@@ -14,7 +14,7 @@ from tools import paradise_lost_print as milton
 from vayrshemon.editor_window import PageCanvas
 
 
-def prove(lp=milton):
+def prove(lp=milton, selected_pages=None):
     folder = lp.STAGE
     native, pdf = folder / lp.NATIVE, folder / lp.PDF
     receipt = lp.sc.read(folder / 'edition-manifest.json')
@@ -80,12 +80,14 @@ def prove(lp=milton):
     book.finish()
     print(f'Workbench: {workbench_clicks} contents clicks passed in both page modes.', flush=True)
 
-    folios = receipt['chapterAndFrontMatterFolios']
-    openings = [f + 4 for f in folios.values()]
-    ends = [n - 1 for n in openings[1:]] + [receipt['nativePages']]
-    selected = sorted(set([1, 3, 4, *openings,
-                           *(min(n + 1, receipt['nativePages']) for n in openings),
-                           *ends, *((a + b) // 2 for a, b in zip(openings, ends))]))
+    if selected_pages is None:
+        openings = [f + 4 for f in receipt['chapterAndFrontMatterFolios'].values()]
+        ends = [n - 1 for n in openings[1:]] + [receipt['nativePages']]
+        selected = sorted(set([1, 3, 4, *openings,
+                               *(min(n + 1, receipt['nativePages']) for n in openings),
+                               *ends, *((a + b) // 2 for a, b in zip(openings, ends))]))
+    else:
+        selected = sorted(set(selected_pages))
     previews = []
     for n in selected:
         image = read_image(engine.render(n, 'white', 'two', 1)['path'])

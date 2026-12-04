@@ -1,0 +1,14 @@
+Reading the four-column edition
+
+The left page of each spread gives Vayrshemon script and Transliteration 7. The facing page gives the construction gloss and the supplied English. Read across from the first line of each aligned passage. A gloss shows the native order and inflections, so its word order can differ from the English.
+
+The contents use decimal chapter numerals in English and Unta chapter numerals in the native columns. The reference line under each title gives the page printed in the supplied Word contents and the opening left-hand page in this edition. The chapter headings in the English body retain the source's written number words. Mathematical expressions written out in the English remain available in that form beside the native reading.
+
+The review compares all 45,669 aligned passages with the supplied wording through chapter 299. For each passage, Editorial review/passage-comparisons.jsonl.gz records an independent English reconstruction from the construction gloss, its comparison with the supplied sentence, and the final decision. Contextual readings also use neighboring passages where necessary. Editorial review/review-progress.json identifies the 11,162 passages with individual editorial annotations. The native construction changed in 25,111 passages relative to the preceding edition.
+
+Editorial review/sense-decisions.json records a source-based decision for each of the 1,347 originally provisional senses. The language register gives definitions for 1,328 and records why 19 erroneous or duplicate identities were retired. Editorial review/passage-comparison-summary.json identifies the released native file, reviewed ledger and shared language resources by their SHA256 digests.
+
+The shared mathematical-prose register is under data/language/mathematical-prose in the project. Its lexicon distinguishes newly authored terms from the source-reviewed definitions of earlier entries. The entries cite uses in this book. For example, the character of a representation in chapter 113 can be read as its trace. In chapter 45 a line term equal to zero has a different construction from a zero of a function. The numeral ledger retains an exact fractional reading for “nine four-thousandths” in chapter 17.
+
+Each ledger identifier contains the zero-based Word paragraph and the one-based aligned passage within that paragraph. The source offsets refer to the local source column before its added contents reference line. The native page index records each identifier in reading order.
+

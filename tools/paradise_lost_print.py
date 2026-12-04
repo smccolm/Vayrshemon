@@ -44,6 +44,11 @@ def place_title_art(state, *, artwork=TITLE_ART, title_units=TITLE_UNITS):
     page['frames'][0]['content'] = deepcopy(blank['frames'][0]['content'])
     page['frames'][0]['content']['document']['title'] = page['name']
     title.update(lines=[], sourceSha256=sc.pe.hash_text(''))
+    embed_title_plate(edition, title, artwork)
+
+
+def embed_title_plate(edition, title, artwork):
+    """Fit the ink inside the Letter title margins and retain the original PNG bytes."""
     raw = artwork.read_bytes()
     key = sc.digest(artwork)
     with Image.open(BytesIO(raw)) as image:

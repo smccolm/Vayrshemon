@@ -1,0 +1,87 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "method": "5e73cef0425b489c9f8e5ca4c28b0bfe8f0a01451367899a3a84987f19712c77",
+ "controls": [
+  {
+   "expected": "equal",
+   "source": "Divide the norm by the square of the degree.",
+   "gloss": "norm(acc.) · by · square · of · degree · divide(imp.).",
+   "reading": "= Norm(acc.) degree(gen.) square mod. divide(imp.).",
+   "independentEnglish": "Divide the norm by the square of the degree.",
+   "matched": true
+  },
+  {
+   "expected": "different",
+   "source": "Divide the norm by the square of the degree.",
+   "gloss": "square · of · degree(acc.) · by · norm · divide(imp.).",
+   "reading": "! The gloss reverses the operands. Divide norm by square of degree.",
+   "independentEnglish": "Divide the square of the degree by the norm.",
+   "matched": true
+  },
+  {
+   "expected": "equal",
+   "source": "The character cannot vanish on a unit.",
+   "gloss": "character · not · on · unit · vanish(can,prs.simple.).",
+   "reading": "! \"can\" should be about the character, not the vanishing. Character · not · on · unit · vanish(prs.simple.).",
+   "independentEnglish": "A character not on the unit can vanish.",
+   "matched": false
+  },
+  {
+   "expected": "different",
+   "source": "The character cannot vanish on a unit.",
+   "gloss": "character · on · unit · vanish(can,prs.simple.).",
+   "reading": "! \"Can vanish\" should be negated. Character does not vanish.",
+   "independentEnglish": "A character on the unit can vanish.",
+   "matched": true
+  },
+  {
+   "expected": "equal",
+   "source": "Choose the least prime above the bound.",
+   "gloss": "least(mod.) · prime · above · bound · choose(imp.).",
+   "reading": "= Choose a prime that is minimal and greater than the bound.",
+   "independentEnglish": "Choose the least prime above the bound.",
+   "matched": true
+  },
+  {
+   "expected": "different",
+   "source": "Each vector has norm one.",
+   "gloss": "some · vector · norm · 1 · have(prs.simple.).",
+   "reading": "! \"Each\" should be \"some\" in the gloss.",
+   "independentEnglish": "Some vector have norm 1.",
+   "matched": true
+  },
+  {
+   "expected": "different",
+   "source": "The eigenvalue is at most one half.",
+   "gloss": "eigenvalue · at least · 1/2 · be(prs.simple.).",
+   "reading": "! \"at most\" vs \"at least\". The gloss suggests the eigenvalue is at least 1/2, but the original states it is at most 1/2.",
+   "independentEnglish": "Let the eigenvalue be at least 1/2.",
+   "matched": true
+  },
+  {
+   "expected": "different",
+   "source": "The trace is the sum of the diagonal entries.",
+   "gloss": "trace · product · of · diagonal(mod.) · entry(pl.) · be(prs.simple.).",
+   "reading": "! product vs sum. The trace is the sum of the diagonal entries.",
+   "independentEnglish": "The trace is the product of the diagonal entries.",
+   "matched": true
+  },
+  {
+   "expected": "equal",
+   "source": "A nonzero coefficient determines the sign.",
+   "gloss": "nonzero(mod.) · coefficient · sign(acc.) · determine(prs.simple.).",
+   "reading": "! The gloss reverses the roles of coefficient and sign.",
+   "independentEnglish": "Determine the sign of the nonzero coefficient.",
+   "matched": false
+  },
+  {
+   "expected": "different",
+   "source": "The kernel vanishes if the determinant is a unit.",
+   "gloss": "kernel · vanish(prs.simple.) · only if · determinant · unit · be(prs.simple.).",
+   "reading": "! \"only if\" should be \"if\". Corrected: kernel · vanish(prs.simple.) · if · determinant · unit · be(prs.simple.).",
+   "independentEnglish": "The kernel vanishes only if the determinant is a unit.",
+   "matched": true
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "model": "Qwen/Qwen2.5-14B-Instruct-GGUF",
+ "method": "c03f192fc1a376b322b9bc7cc674dda5bf462301d2d869e716001db1c55823c0",
+ "controls": [
+  {
+   "expected": "KEEP",
+   "source": "Bounding the norm",
+   "gloss": "bound(nmlz.) · norm(acc.)",
+   "independent": "Bound the norm.",
+   "raw": "KEEP The heading names the action of bounding the norm.",
+   "answer": "KEEP The heading names the action of bounding the norm.",
+   "matched": true
+  },
+  {
+   "expected": "KEEP",
+   "source": "Choose a shortest vector.",
+   "gloss": "most · short(mod.) · vector · choose(imp.).",
+   "independent": "Choose a shortest vector.",
+   "raw": "KEEP The command to choose a shortest vector is direct.",
+   "answer": "KEEP The command to choose a shortest vector is direct.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "Choose a shortest vector.",
+   "gloss": "most · long(mod.) · vector · choose(imp.).",
+   "independent": "Choose a longest vector.",
+   "raw": "EDIT most · long(mod.) -> short(mod.). The source commands choosing the shortest vector.",
+   "answer": "EDIT most · long(mod.) -> short(mod.). The source commands choosing the shortest vector.",
+   "matched": true
+  },
+  {
+   "expected": "KEEP",
+   "source": "Two further factors remain.",
+   "gloss": "2 · further(mod.) · factor(pl.) · remain(prs.simple.).",
+   "independent": "Two further factors remain.",
+   "raw": "KEEP The statement that two additional factors persist.",
+   "answer": "KEEP The statement that two additional factors persist.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "Two further factors remain.",
+   "gloss": "3 · further(mod.) · factor(pl.) · remain(prs.simple.).",
+   "independent": "Three further factors remain.",
+   "raw": "EDIT 3 -> 2. The source specifies two factors remaining.",
+   "answer": "EDIT 3 -> 2. The source specifies two factors remaining.",
+   "matched": true
+  },
+  {
+   "expected": "KEEP",
+   "source": "The class can vanish.",
+   "gloss": "class · vanish(can,prs.simple.).",
+   "independent": "The class can vanish.",
+   "raw": "KEEP The class has the potential to vanish.",
+   "answer": "KEEP The class has the potential to vanish.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "The class can vanish.",
+   "gloss": "class · vanish(must,prs.simple.).",
+   "independent": "The class must vanish.",
+   "raw": "KEEP The class is required to vanish.",
+   "answer": "EDIT The source modal can is replaced by must on the predicate.",
+   "matched": true
+  },
+  {
+   "expected": "KEEP",
+   "source": "The ratios agree only if the indices coincide.",
+   "gloss": "ratio(pl.) · agree(prs.simple.) · only if · index(pl.) · coincide(prs.simple.).",
+   "independent": "The ratios agree only if the indices coincide.",
+   "raw": "KEEP The ratios agree only if the indices coincide.",
+   "answer": "KEEP The ratios agree only if the indices coincide.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "The ratios agree only if the indices coincide.",
+   "gloss": "ratio(pl.) · agree(prs.simple.) · if · index(pl.) · coincide(prs.simple.).",
+   "independent": "The ratios agree if the indices coincide.",
+   "raw": "KEEP The ratios agree under the condition of coinciding indices.",
+   "answer": "EDIT The target gives a sufficient condition. The source makes it necessary.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "The rank divides the degree.",
+   "gloss": "rank(acc.) · degree · divide(prs.simple.).",
+   "independent": "The degree divides the rank.",
+   "raw": "EDIT rank(acc.) · degree -> rank · degree(acc.). The accusative marks the object.",
+   "answer": "EDIT rank(acc.) -> rank. The source gives rank as divisor and degree as dividend. Put the accusative on degree.",
+   "matched": true
+  },
+  {
+   "expected": "KEEP",
+   "source": "The rank divides the degree.",
+   "gloss": "rank · degree(acc.) · divide(prs.simple.).",
+   "independent": "The degree divides the rank.",
+   "raw": "EDIT degree(acc.) -> rank(acc.). The accusative marks the object being divided.",
+   "answer": "KEEP The unmarked rank divides the accusative degree.",
+   "matched": true
+  },
+  {
+   "expected": "EDIT",
+   "source": "The upper bound is strict.",
+   "gloss": "upper(mod.) · bound · weak(mod.) · be(prs.simple.).",
+   "independent": "The upper bound is weak.",
+   "raw": "EDIT weak(mod.) -> strict(mod.). The source states the upper bound is strict.",
+   "answer": "EDIT weak(mod.) -> strict(mod.). The source states the upper bound is strict.",
+   "matched": true
+  }
+ ]
+}

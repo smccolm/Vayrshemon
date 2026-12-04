@@ -1,0 +1,287 @@
+{
+  "version": "1",
+  "register": "Mathematical prose",
+  "status": "Authored extension to the later-language resources",
+  "rules": {
+    "predicate-position": {
+      "label": "Predicates in long mathematical constructions",
+      "witness": "The definitions in chapter 1 and the quantified constructions throughout the monograph",
+      "rule": "In a short clause the arguments can precede the inflected predicate. A stipulation, definition or inference can introduce a long complement with the inflected predicate first or in medial position. An overt direct object may carry the ordinary accusative. Keep relative and conditional restrictions beside their heads and retain the written operand order inside verbal formulas."
+    },
+    "stipulate": {
+      "label": "Stipulating an object",
+      "witness": "Chapter 1, the selection of a holomorphic function; later constructions introduced with Let",
+      "rule": "A stipulation introduces the chosen object and its conditions. Use the mathematical predicate nerū for 'let' and the inherited imperative for an instruction to choose, take or fix. Keep the domain and each side condition attached to the choice."
+    },
+    "quantify": {
+      "label": "Quantifiers and implication",
+      "witness": "rh.0314.01–03; rh.0328.02–05",
+      "rule": "A distributive expression binds the next nominal phrase, including its restrictors. For every positive modulus and for every character of that modulus are two quantifiers. A necessary condition and a biconditional have separate lexical readings. Negation takes scope over the predicate or constituent it introduces."
+    },
+    "arith": {
+      "label": "Spoken operators and exact numbers",
+      "witness": "Chapter 17, the nine four-thousandths displacement, and rh.5863.03–04",
+      "rule": "In a verbal calculation the operand before the division or exponentiation linker is the numerator or base. The operand after it is the denominator or exponent. Keep subtractive order and unary minus distinct. Use exact Unta words for spelled-out quantities, including nonterminating fractions by the parts-out-of-equal-parts construction. Above the documented spoken range a coefficient times 12 to the fourth power and a remainder give an exact recursive reading."
+    },
+    "characters": {
+      "label": "Name followed by a mathematical construction",
+      "witness": "rh.0000.01; rh.0313.04–05",
+      "rule": "An adapted mathematician's name may modify a mathematical type or stand in the existing genitive construction. Its case and the number of the head are independent. Dirichlet characters and the Dirichlet L-function share an eponym and designate different mathematical objects."
+    },
+    "zeros": {
+      "label": "A zero and the number zero",
+      "witness": "rh.0313.06–07; rh.5863.08",
+      "rule": "The cardinal zero is an Unta quantity. A zero of a function is a point in its domain which maps to zero; it takes ordinary noun number and case. A nonzero value and nonvanishing on a domain use different predications."
+    },
+    "integral": {
+      "label": "Integral structure and integration",
+      "witness": "Chapter 28, integral translations; Chapter 35, the Epstein integral; Chapter 299",
+      "rule": "oltarmē qualifies membership in the indicated integral structure. rōmem denotes integration with respect to a measure or the resulting quantity. A single clause may need both readings."
+    },
+    "inanimate": {
+      "label": "Anaphora for mathematical objects",
+      "witness": "rh.0312.04; rh.5865.04–06",
+      "rule": "The inanimate pronoun takes plural marking for several previously specified objects. Add the genitive after the plural to mean 'their' when the antecedents are mathematical objects. A generic human reasoner uses the personal indefinite."
+    },
+    "modal-scope": {
+      "label": "Possibility and necessity in mathematical clauses",
+      "witness": "rh.0414.01, rh.0419.01, rh.1941.06, rh.3246.11, rh.3800.04",
+      "rule": "A heading can contain a finite relative or interrogative clause. Preserve the modal on its predicate even in a heading. For a permitted or necessary division, mark the verb for passive voice and the stated modality, and retain the divisor as its complement. The arithmetic linker divided by joins operands inside an expression."
+    },
+    "concessive": {
+      "label": "Concession and parity",
+      "witness": "rh.0314.04 and the concession in the faithfully flat descent argument in chapter 82",
+      "rule": "Use kīrsan for even if, kīrvān for even when and kīrlav for even though. The last introduces a conceded fact. A focus particle can mark an unexpected included case. A parity adjective qualifies a number, function or other object having the stated symmetry."
+    },
+    "proof-argument": {
+      "label": "Arguments in a proof and in a function",
+      "witness": "rh.0331.01, rh.0333.02, rh.0345.06, rh.0353.03",
+      "rule": "Use varselir for a line of reasoning establishing a conclusion. Use nevkin for an input of a map. Where argument designates the angle of a nonzero complex number, ragrīlin carries the phase sense. Preserve a condition or qualification that specifies an argument or selects a branch."
+    },
+    "prime-power-or-coprime": {
+      "label": "Coprimality and powers with prime base",
+      "witness": "rh.0611.01, rh.2413.02, rh.3411.09, rh.5865.03",
+      "rule": "When an integer, ideal, degree or order is prime to a modulus, use the coprime predicate and its modulus complement. When a prime is raised to a depth, index or negative argument, use the exponent construction. In a phrase such as 'force that prime to divide', the prime is the subject of the infinitive. The source concordance in prime-to-readings.tsv records all three constructions."
+    },
+    "integer-offsets": {
+      "label": "An exact arithmetic offset",
+      "witness": "rh.0596.04, rh.0597.13, rh.0630.04",
+      "rule": "A number of steps below a base gives the base minus that number. A number of steps above a base gives their sum. The whole construction can supply a degree, exponent or bound. In the sign of an odd prime the exponent is half of the quantity one step below the prime. When an earlier expression is complete and is compared with a new right-hand side, use the ordinary inequality. The contrast is witnessed by three times the square root of two being less than five."
+    },
+    "count-with-fractional-modifier": {
+      "label": "Counting objects whose modifier is a fraction",
+      "witness": "rh.0781.12, rh.1345.06, rh.1609.03, rh.1673.06, rh.4789.10, rh.4886.11",
+      "rule": "In 'the two half-modulus characters', the cardinal two counts characters. Half belongs to the modulus expression. Use consecutive, separate Unta forms for two and one half and keep the plural on characters. The same construction distinguishes two half-dimension shifts from a single full-dimension shift."
+    },
+    "squared-measurement": {
+      "label": "Attributing a squared measurement",
+      "witness": "rh.0513.03, rh.4218.07, rh.4277.08, rh.4717.01",
+      "rule": "In a clause such as 'their difference has squared length at most four fifths', have is the finite predicate. The passive modifier of the squaring verb qualifies length and the bound applies to that squared length. When an equation is itself squared, the squaring verb takes the passive finite or infinitive ending appropriate to its clause."
+    },
+    "labels": {
+      "label": "Chapter identifiers and source folios",
+      "witness": "Contents, entries 1–299",
+      "rule": "An identifying chapter numeral is cardinal. The native glyphs use base twelve, including the dedicated ten and eleven slots. The construction gloss and English use decimal. The chapter openings retain the source's number words. A separate line gives the supplied source folio and the opening folio for this progressive edition."
+    },
+    "subtraction-with-less": {
+      "label": "Infix subtraction and an abbreviated degree or dimension",
+      "witness": "rh.0896.05, rh.2577.10, rh.3520.06, rh.4015.01, rh.4577.04, rh.4791.04",
+      "rule": "In a formula, the rank less the seventh power means rank minus that power. Repeated subtractions keep the written order. With a dimension one less or a grade two less, recover the reference dimension or grade and subtract the stated cardinal. In a list of two degrees, the second may refer back to the first. Use the inequality construction when the author compares the two sides with less than."
+    },
+    "up-to-and-its-complement": {
+      "label": "Ranges, equivalences and errors",
+      "witness": "rh.0976.07, rh.2649.11, rh.3440.13, rh.4655.01, rh.4943.09, rh.5077.04",
+      "rule": "A degree that runs up to a bound takes the range marker and retains any explicit endpoint exclusion. For uniqueness up to sign, the complement names an allowed ambiguity. An additive error, a multiplicative constant in an estimate, and a discarded null set each have separate markers. In rounding upward, take the integer ceiling of the whole quantity."
+    },
+    "power-of-a-compound-base": {
+      "label": "Powers with an abbreviated verb or a compound base",
+      "witness": "rh.0624.02, rh.0850.05, rh.3236.02, rh.4357.03, rh.4978.10",
+      "rule": "Use the raised-to operator when a formula gives just the base followed by 'to' and its exponent. When neighboring factors or a function argument would make attachment uncertain, name the base and the exponent separately. In the Euler product estimate, the base is the value of zeta at two and the exponent is the field degree. In the count for the triangular box the base is four times the isotropic length and the exponent is four times the square of that length."
+    },
+    "ones-as-values-or-anaphora": {
+      "label": "Numerical ones in a matrix, tuple or sum",
+      "witness": "rh.0656.04, rh.0854.02, rh.1433.01, rh.1727.04, rh.2341.07, rh.4056.06",
+      "rule": "For an all-ones matrix or tuple, say that each relevant entry or coordinate equals one. A sum of ones has terms each equal to one. With 'irreducible ones' and similar references, repeat the governing noun or use the plural demonstrative."
+    },
+    "shared-force": {
+      "label": "A shared subject or auxiliary in coordinated predicates",
+      "witness": "rh.0834.04, rh.0952.13, rh.1642.08, rh.2390.10, rh.4701.03",
+      "rule": "In 'we shall construct, compute, and prove', all three actions share the future. In 'one can approach and bound', both predicates express ability. A hypothetical double or halve retains the conditional on both alternatives. A fresh directive after a conclusion takes the imperative, as when a proof says that an ideal cannot be prime, so choose two elements. A purpose clause may introduce an instruction without turning the instruction into an infinitive."
+    },
+    "mathematical-naming": {
+      "label": "The object being named and its new name",
+      "witness": "rh.1178.01, rh.1889.02, rh.2978.01, rh.3969.02, rh.4653.03",
+      "rule": "In call this ratio the parameter, mark ratio as the object and leave parameter as its predicate name. Keep both the object and its complement within the same naming clause. With denote by, the by-complement can come first and the named object after it. In coordinated assignments each new object has its own name. For an entire sum, product or power being named, put the object mark on the operation that governs the full expression."
+    },
+    "locative-there": {
+      "label": "A place mentioned earlier and an existential clause",
+      "witness": "rh.0412.02, rh.0554.02, rh.0699.10, rh.0874.10",
+      "rule": "Attach the locative to the term it qualifies when there identifies a previously specified point, place, subgroup or component. The existential copula or verb of existence supplies there is. The two constructions may occur in a single sentence."
+    },
+    "values-and-valuations": {
+      "label": "The codomain of a function and a valuation on a field",
+      "witness": "rh.1240.03, rh.2392.07, rh.2852.05, rh.3957.18",
+      "rule": "Use the with-values construction with a named codomain such as the vectors or matrices. The point-over-a-field expression refers to a scheme point over that field. For a valued field, the modifier states that the field is equipped with a valuation."
+    },
+    "action-as-subject": {
+      "label": "An action as the subject of a mathematical assertion",
+      "witness": "rh.0391.07, rh.1960.11, rh.3198.05, rh.4167.06",
+      "rule": "Use the action nominalization when the source predicates a result of doing something. In multiplying the prime powers gives the conductor, the multiplication is the subject and gives is the predicate. Coordinate two nominalizations when the assertion concerns both operations together. Use the dependent form for a preparatory action with a separate main subject, as in after putting the vector first, subtract its projection."
+    },
+    "introductory-phrase-and-instruction": {
+      "label": "Force after an introductory phrase",
+      "witness": "rh.0946.09, rh.1955.08, rh.3997.11",
+      "rule": "A prepositional phrase, conditional clause or purpose infinitive can open an instruction. Mark the following directive head with the imperative. The complement of a preposition can itself end in an action noun such as estimate. The clause that follows supplies its own subject and finite verb."
+    },
+    "result-of-a-translation": {
+      "label": "An action and its translated object",
+      "witness": "rh.0946.09, rh.2786.15, rh.3829.02",
+      "rule": "An element translates a function or a set when it acts on it. Each resulting function or set is a translate. Put the plural noun ending on a collection of such objects. It can head a compound modified by a group, an element, or a direction. When translates are summed, the verb for summing carries the mood of the clause."
+    },
+    "prime-exponent-parity": {
+      "label": "Parity of a prime exponent",
+      "witness": "Chapters 241, 243 and 244",
+      "rule": "In the local logarithm argument, the even and odd components use degrees p^(2j) and p^(2j+1). The adjectives can qualify the series itself, a position, a coefficient, or its scalar multiplier. In the defining clause, the exponent of the prime has ordinary numerical parity. A separate construction describes functions invariant under negating the argument and functions changing sign."
+    },
+    "joined-whole-numbers": {
+      "label": "One numeral for a compound count",
+      "witness": "rh.4320.15, rh.4385.14, rh.4432.01, rh.4507.12, rh.4766.01",
+      "rule": "In three thousand three hundred and seventy six the conjunction joins parts of one cardinal. Write the single Unta value 3376. A hundred and eighty three likewise gives 183. In two hundred and fifty thousand the thousand multiplies the whole 250. In five parts in one hundred and fifty six the joined cardinal supplies the denominator of 5/156."
+    },
+    "predicative-adjectives-and-nominal-arguments": {
+      "label": "Nominal arguments and predicates of state",
+      "witness": "rh.3997.11, rh.4385.14",
+      "rule": "A subject such as its ratio or their lifts keeps its nominal number ending. Give the finite ending to the predicate of the clause. When a statement attributes a state such as density or invariance, the adjective can be the complement of the finite copula. A passive operation still takes its voice marking."
+    },
+    "necessity-and-negation": {
+      "label": "Scope of negated necessity",
+      "witness": "rh.0450.13, rh.2134.08, rh.2233.11, rh.4208.07",
+      "rule": "Put the predicate whose necessity is denied in the infinitive, retaining its arguments and voice. The modal predicate need not then takes the finite ending. A valuation that need not be discrete can still be discrete. Use no longer necessary when passage to a new setting removes an earlier guarantee."
+    },
+    "one-as-a-subject": {
+      "label": "The person making an inference, a previously named object and cardinal one",
+      "witness": "rh.0340.02, rh.0975.14, rh.1419.07, rh.1660.06, rh.3799.07",
+      "rule": "Use the established pronoun vem when one denotes the person carrying out a proof step. In one adds one to the rank, the subject is vem and the addend is the Unta numeral. If one is the item singled out from a preceding list, use the native anaphor for that kind of item. In its shift by one, the shift is a numerical distance."
+    },
+    "earlier-in-a-sequence": {
+      "label": "A preceding object and a position before an object",
+      "witness": "rh.1052.09, rh.1551.12, rh.2648.10, rh.4253.02",
+      "rule": "In the preceding norm or a preceding vector, mark earlier or prior as an adjective on the named object. For the terms preceding a specified term, before introduces the reference term. When before starts a separate step, keep its temporal complement."
+    },
+    "quotients-and-congruences": {
+      "label": "The modulus in a quotient or congruence",
+      "witness": "rh.1434.01, rh.3259.02, rh.3335.03, rh.5158.04",
+      "rule": "Modulo introduces the modulus as its following complement. A passage opening with modulo the uniformizer gives a condition on the assertion that follows. In ideles modulo the multiplicative field, the quotient is the subject of the next finite verb. Modulo a scalar ambiguity specifies which changes are allowed in an equality."
+    },
+    "chain-conditions-and-divisors": {
+      "label": "Chain conditions, zero divisors and divisors of zeros",
+      "witness": "rh.1338.08, rh.1858.04, rh.1910.14, rh.2219.06, rh.2452.07, rh.3560.07, rh.4875.03",
+      "rule": "Artin is the personal name. Artinian qualifies a ring or algebra by its descending chain condition. Noetherian qualifies a ring, module or topological space by its corresponding chain condition. In the ring-theoretic construction nonzero divisor qualifies an element by injectivity of multiplication. For a section, its zero divisor records vanishing and multiplicities. A divisor equal to zero and a divisor of degree zero retain the ordinary numeric zero."
+    },
+    "meaning-and-average": {
+      "label": "Definition, arithmetic mean and integrality",
+      "witness": "rh.0322.04, rh.1378.02, rh.1490.02, rh.3518.07, rh.3548.07, rh.5398.15",
+      "rule": "Use the verb signify or denote for introduces a definition. Use the noun mean for the average of a quantity and as the head in mean of the square. To describe a coefficient of mean zero, its relative clause gives zero as the value of its mean. The arithmetic adjective rendered arithmetically integral can qualify a lattice or a map preserving that lattice. An integral norm defined by averaging or integration takes the analytic integral stem."
+    },
+    "powers-and-half-density": {
+      "label": "Exponents and the half modulus",
+      "witness": "rh.1398.04, rh.1609.03, rh.1946.02, rh.3779.07, rh.3985.04, rh.5386.03",
+      "rule": "A base followed by the power marker takes the ensuing quantity as its exponent. When the base is an entire quotient, name the quotient before the marker. The half modulus in normalized parabolic induction is the positive modular character raised to the one-half power. For several entries of a complex vector, their moduli are their absolute values. In a parameter problem, moduli refers to the objects being classified."
+    },
+    "stipulated-predicate-complements": {
+      "label": "Stipulation with an object and dependent predicate",
+      "witness": "rh.0383.03, rh.0645.02, rh.1729.04, rh.3799.03, rh.5695.01, rh.5832.01",
+      "rule": "The mathematical imperative nerū can take the object being stipulated in the accusative and its predicate in the infinitive. Two stipulated actions of that object each take the dependent ending. Keep the passive when it is given, fixed or normalized. A following independent instruction such as take its minimal polynomial carries its own imperative. A finite condition on the object retains a finite predicate. A stipulation can also introduce a full proposition with its own subject."
+    },
+    "complex-and-differential": {
+      "label": "Differential, cellular and numerical uses of complex",
+      "witness": "The finite free complex for base change, the double complex of cones, and the arithmetic group action on a contractible complex",
+      "rule": "Use reldārgim for a sequence with square-zero differential. Chain or cochain modifiers can identify the degree direction. Use reldārnel where two compatible differential directions are distinguished. A cell or simplex complex, dalnērstren, has cells and faces, and can supply such a sequence by taking chains. The established modifier for complex scalars, places, embeddings and conjugation retains its numerical sense."
+    },
+    "modulus-and-measure": {
+      "label": "Arithmetic modulus, magnitude and change of measure",
+      "witness": "rh.0393.04, rh.0958.05, rh.3876.04–05, rh.4008.08, rh.4022.03, rh.4054.05, rh.4103.05",
+      "rule": "Separate the arithmetic modulus dōrmem from an ordinary absolute value. Use vellarīnem for the normalized size of a scalar acting on additive Haar measure, and rānimvellar for a modular character or a stated change of measure. At a complex place the former is the square of the ordinary magnitude. In the lattice count, row modulus refers to the cardinality of the residue ring."
+    },
+    "content-clause-or-demonstrative": {
+      "label": "A content clause and a demonstrated object",
+      "witness": "rh.1066.08, rh.1253.01, rh.1991.08, rh.3061.04, rh.5191.04, rh.5201.19",
+      "rule": "Use the complementizer when what is proved, required or supposed is a proposition with its own subject and predicate. That subject keeps its ordinary case. In “prove that formula” the demonstrated formula is the direct object. In “require that particular section to have …” the demonstrative belongs to the subject of an infinitive. A relative linking a noun to a subsequent predicate takes the relative construction."
+    },
+    "explicit-arithmetic-grouping": {
+      "label": "Naming the operands of a nested operation",
+      "witness": "rh.0547.03, rh.1029.08, rh.1252.07, rh.1358.05, rh.4320.21, rh.4708.03",
+      "rule": "When the source gives an entire sum, difference, product or quotient a single role, name that operation as the head of the constituent. Keep the order of the minuend and subtrahend and of the dividend and divisor. A power can then take that constituent as its base, and an outer operation can take it as a single operand. A final qualification about the numerator, exponent or logarithm repeats the original grouping."
+    },
+    "prior-selection": {
+      "label": "A chosen object, an act of choosing and the result of a choice",
+      "witness": "rh.1160.06, rh.1621.09, rh.1706.05, rh.2024.02, rh.2627.08",
+      "rule": "The object already selected carries the passive modifier on the stem for choose. Its noun takes the number and case demanded by the containing clause. In “the scalar was chosen” the passive is the past predicate. “Can be chosen” retains the potential in the passive verb. When a second verb directs the reader to make a fresh choice, it takes the imperative."
+    },
+    "command-after-an-introductory-phrase": {
+      "label": "Imperative after a condition, purpose or setting",
+      "witness": "rh.0876.02, rh.0941.07, rh.1027.05, rh.1287.06, rh.1609.08, rh.2207.13, rh.2326.12, rh.2546.01, rh.4992.05",
+      "rule": "A location, domain, condition or purpose can precede a mathematical instruction. Assign the imperative to the verb directing the reader. A verb inside the condition keeps its own finite or dependent form. Give coordinated instructions their own imperatives. In “the two expressions use the same sum,” the expressed subject selects a finite assertion. “For later use” contains a noun."
+    },
+    "center-and-its-complement": {
+      "label": "What a mathematical centre belongs to",
+      "witness": "rh.1295.01, rh.2098.02, rh.2158.01, rh.2193.06, rh.5062.02",
+      "rule": "Use the commuting centre for a group or an algebra. A dilatation is taken along its closed centre. A valuation or an arc has a centre on a base, obtained from its closed point. A map between the specializations can instead require the fibres at those points as its arguments. A frequency centre is the rational frequency about which the displacement varies. The elementary geometric centre also serves as a verb for centering a disk."
+    },
+    "qualified-exactness": {
+      "label": "Exactness up to annihilation",
+      "witness": "rh.2463.02",
+      "rule": "When an alternating complex becomes exact up to the base roots, each of those roots annihilates its residual cohomology. The roots are the complement of the annihilation construction. In the covering assertion the conclusion extends through tensoring with the indicated module."
+    },
+    "contracting-an-object": {
+      "label": "Contraction under the specified operation",
+      "witness": "rh.2619.06; rh.3575.06; rh.5205.02",
+      "rule": "Choose the stem for the operation before inflecting it. Tensor contraction pairs indices. Chain contraction gives a homotopy satisfying the differential identity. Topological contraction deforms a space to a point. Ideal contraction takes inverse image. Norm contraction controls size. An internal face of a bar chain combines two entries. A morphism can contract a curve to one point."
+    },
+    "intransitive-homological-bound": {
+      "label": "A cycle bounds",
+      "witness": "rh.3447.13",
+      "rule": "A cycle that bounds is the boundary of a higher chain. The complex or subcomplex limits where that chain must exist. Reserve the estimate predicate for an inequality with a quantity as its object."
+    },
+    "torsion-level-and-order": {
+      "label": "Torsion level and exact order of a point",
+      "witness": "rh.5207.03; rh.5210.01; rh.5236.16",
+      "rule": "A fixed level N specifies the kernel of multiplication by N, including points of smaller order. For a particular element, its exact order is the smallest positive annihilating integer. If the text says a translation has order dividing its prescribed order, the first occurrence is exact element order and the second the chosen level."
+    },
+    "reciprocal-of-a-difference": {
+      "label": "Reciprocal with a subtractive denominator",
+      "witness": "rh.3338.07; rh.5001.07; rh.5001.09",
+      "rule": "Give the difference its own head as complement of the reciprocal. Later additions or subtractions operate on the resulting reciprocal unless the source includes them in the denominator."
+    },
+    "postnominal-passive-description": {
+      "label": "Passive descriptions after the noun",
+      "witness": "rh.0870.10",
+      "rule": "An object previously obtained, generated, evaluated or used in a specified operation can be identified by a passive modifier following the noun. Keep the agent, operation, place or time with that modifier. Give an independent action its own finite predicate and use a converb for a genuinely dependent event or circumstance. Check the referent when an intervening noun belongs to another phrase."
+    },
+    "words-and-their-actions": {
+      "label": "Words, ordered factors and successive actions",
+      "witness": "rh.0805.02; rh.1610.01; rh.4534.02; rh.4603.11; rh.4674.03",
+      "rule": "A formal word has ordered letters. An operator word can act, be transposed in reverse order, or have length zero. A cuspidal word records the ordered representations in a Jacquet module. A word of lifts indexes a family member with its local data. A reference to the spoken or written wording retains the ordinary noun. Keep local differential words distinct from the pair of lift words under comparison."
+    },
+    "once-and-half-integral-expressions": {
+      "label": "Single occurrences, prerequisites and half-integral expressions",
+      "witness": "rh.2052.09; rh.4652.04; rh.4682.06; rh.5417.06",
+      "rule": "Use the Unta frequency for one occurrence, the temporal connective before a finite prerequisite, the adverb of repetition for once again or once more, and the appropriate joint or immediate adverb for at once. Half integral can describe entries in the integer lattice divided by two, or the displayed coordinates of a quadratic-order generator or basis. In a parity condition, retain the neighboring condition that selects the appropriate coset. A specified number of times counts iterations or occurrences of the action."
+    },
+    "placing-objects-and-field-places": {
+      "label": "Placing an object and the places of a field",
+      "witness": "rh.0443.03; rh.2318.09; rh.3932.06; rh.5788.01",
+      "rule": "Use the ordinary verb put for physically or formally placing an object in a position, component, submodule or degree. Inflect that verb for voice, mood and dependency. The verb embed applies when a map supplies the placement. Use the technical noun place for a place of a number field, including its plural and its use in compounds."
+    },
+    "arithmetic-carries": {
+      "label": "Arithmetic carries and changing a representative",
+      "witness": "rh.1553.06; rh.2716.03; rh.3334.04; rh.3376.04",
+      "rule": "In arithmetic, distinguish a carry to a higher digit from the integer adjustment when residue representatives are added or multiplied. For signed smoothing take the difference between the adjustments at a class and its negative. For centred smoothing subtract half the excess of the multiplier over one from the ordinary adjustment. When the antecedent fixes the signed or centred carry, its later short name refers to that same function. A map carrying an element to an image takes an ordinary verb."
+    },
+    "complement-of-order-of-vanishing": {
+      "label": "Complements of the native term for order of vanishing",
+      "witness": "rh.2816.07; rh.5085.05; rh.5865.04",
+      "rule": "The lexical head expresses the multiplicity of a zero. Inflect it directly for the plural in “orders of vanishing.” Add a complement for the object that vanishes, as in “order of the error,” or a locative for the locus of vanishing."
+    }
+  }
+}

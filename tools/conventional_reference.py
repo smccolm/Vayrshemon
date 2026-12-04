@@ -2,6 +2,8 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
+import os
+from pathlib import Path
 
 from tools.dictionary_corpus import ROOT
 from tools.dictionary_lexicon import load_gzip, save_gzip
@@ -12,7 +14,7 @@ from tools.semantic_expansion import WORK as SOURCE, prepare_lang
 
 def edition(kind):
     title='Vayrshemon '+kind.title()
-    root=ROOT/'Saves'/title
+    root=(Path(os.environ['VAYRSHEMON_DICTIONARY_OUTPUT']) if kind=='dictionary' and os.environ.get('VAYRSHEMON_DICTIONARY_OUTPUT') else ROOT/'Saves'/title)
     return ReferenceEdition(title,'conventional'+kind,root/'Working',ROOT/'.local/conventional-reference'/kind,
         {'print':root/'Letter Print Edition','progressive':root/'Four-Column Progressive Edition'},
         'English definitions, examples and sources' if kind=='dictionary' else 'English meanings, usage distinctions and examples')
@@ -30,11 +32,20 @@ def print_part(record_id,head,kind,text):
     return dict(id=record_id,head=head,kind=kind,text=text)
 
 
+def reference_nodes(kind):
+    nodes=load_gzip(SOURCE/'reciprocal-lexicon.json.gz')['nodes']
+    if kind=='dictionary':
+        from tools.riemann_dictionary import extend_nodes
+        intake=edition(kind).work/'riemann-senses.json.gz'
+        if intake.exists():extend_nodes(nodes,load_gzip(intake))
+    return nodes
+
+
 def prepare(kind):
     book=edition(kind)
     book.work.mkdir(exist_ok=True,parents=True)
     (book.stage/'volumes').mkdir(exist_ok=True,parents=True)
-    nodes=load_gzip(SOURCE/'reciprocal-lexicon.json.gz')['nodes']
+    nodes=reference_nodes(kind)
     lang=prepare_lang()
     if kind=='dictionary':
         articles=dictionary_articles(nodes)
@@ -66,8 +77,18 @@ def prepare(kind):
 
 
 def dictionary_articles(nodes):
+    from tools.dictionary_rows import collate
     batch=[]
-    for n in nodes:
+    # Keep established volume boundaries and public word IDs as new entries
+    # file between them. The final volume also takes later chart spellings.
+    original=[n for n in nodes if not n.get('riemannHead')]
+    boundaries=iter(collate(original[i]['form']) for i in range(1599,len(original)-1,1600))
+    boundary=next(boundaries,None)
+    for n in sorted(nodes,key=lambda w:collate(w['form'])):
+        if boundary is not None and collate(n['form'])>boundary:
+            yield batch
+            batch=[]
+            boundary=next(boundaries,None)
         head=n['form'];roman=n['roman'];section='letter-'+str(ord(filing_initial(head)))
         rows=[];printed=[]
         for i,s in enumerate(n['reads']):
@@ -84,10 +105,11 @@ def dictionary_articles(nodes):
                 rows.extend([part(key,section,roman,definition,glossnum+s['gloss'],english+' '+refs),
                              part(key+'x',section,roman,s['example'],s['exampleGloss'],s['exampleEnglish'])])
             printed.extend([print_part(key,head,'definition',definition),print_part(key+'x',head,'example',s['example'])])
+            if s.get('definitionNumbers'):
+                printed[-2]['numberSpans']=[[a+len(prefix),b+len(prefix)] for a,b in s['definitionNumbers']]
+            if s.get('exampleNumbers'):
+                printed[-1]['numberSpans']=s['exampleNumbers']
         batch.append((n['id'],rows,printed))
-        if len(batch)==1600:
-            yield batch
-            batch=[]
     if batch:yield batch
 
 

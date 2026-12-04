@@ -1,0 +1,97 @@
+{
+ "model": "Qwen/Qwen2.5-14B-Instruct-GGUF",
+ "revision": "b466e1f8c07172155743e8e1307507d8a4f91fbd",
+ "method": "8425992eb19dbbf9bb5dd74640fc7dc25aae039271ba5835487bfdc7d9904afd",
+ "results": [
+  {
+   "source": "Call the quotient the normalized value.",
+   "gloss": "quotient · normalize(pass.,mod.) · value · call(imp.).",
+   "withheldObjection": "The quotient may be the name, rather than what is named.",
+   "expected": "KEEP",
+   "raw": "FIX. The gloss incorrectly modifies 'value' instead of 'quotient' and reverses the order of the complements of 'call'. Corrected: quotient · normalize(pass.,mod.) · call(imp.) · value.",
+   "response": "KEEP. The command predicate is call and its ordered complement reads “quotient normalized value”.",
+   "matched": true
+  },
+  {
+   "source": "The stated integrality follows.",
+   "gloss": "state(pass.,mod.) · integrality · follow(prs.simple.).",
+   "withheldObjection": "Stating and following are two actions.",
+   "expected": "KEEP",
+   "raw": "KEEP. The stated integrality is the subject of the follow action.",
+   "response": "KEEP. The stated integrality is the subject of the follow action.",
+   "matched": true
+  },
+  {
+   "source": "The four norms agree.",
+   "gloss": "4 · norm(pl.) · agree(imp.).",
+   "withheldObjection": "The source describes agreement; the target commands it.",
+   "expected": "FIX",
+   "raw": "FIX. The source refers to four norms collectively, not as a command. Corrected: 4 · norm(pl.) · agree(prs.simple.).",
+   "response": "FIX. The source refers to four norms collectively, not as a command. Corrected: 4 · norm(pl.) · agree(prs.simple.).",
+   "matched": true
+  },
+  {
+   "source": "An eigenvalue can be negative.",
+   "gloss": "eigenvalue · negative(mod.) · be(must,prs.simple.).",
+   "withheldObjection": "Both discuss negativity.",
+   "expected": "FIX",
+   "raw": "FIX. The gloss uses \"must\" which implies necessity, whereas the source allows for the possibility of negativity.",
+   "response": "FIX. The source modal can is replaced by must on the predicate.",
+   "matched": true
+  },
+  {
+   "source": "The factor is present only if the degree is even.",
+   "gloss": "factor · present(mod.) · be(prs.simple.) · if · degree · even(mod.) · be(prs.simple.).",
+   "withheldObjection": "Target if is only a stylistic contraction.",
+   "expected": "FIX",
+   "raw": "FIX. The gloss incorrectly splits the conditional structure, implying two separate statements instead of one. Corrected: \"factor · present(mod.) · be(prs.simple.) · only if · degree · even(mod.).\"",
+   "response": "FIX. The target gives a sufficient condition. The source makes it necessary.",
+   "matched": true
+  },
+  {
+   "source": "They all reduce to one.",
+   "gloss": "it(pl.) · all · to · 1 · pass to the quotient.",
+   "withheldObjection": "Is a finite predicate expressed?",
+   "expected": "FIX",
+   "raw": "FIX. \"pass to the quotient\" is not a standard gloss for \"reduce to one\". The correct gloss should be \"reduce(pass.,mod.) · it(pl.) · 1\".",
+   "response": "FIX. \"pass to the quotient\" is not a standard gloss for \"reduce to one\". The correct gloss should be \"reduce(pass.,mod.) · it(pl.) · 1\".",
+   "matched": true
+  },
+  {
+   "source": "Cancel its positive norm.",
+   "gloss": "it(gen.) · positive(mod.) · norm · algebraic cancellation(imp.).",
+   "withheldObjection": "This might cancel positivity instead.",
+   "expected": "KEEP",
+   "raw": "FIX. The gloss should use \"cancel(imp.)\" instead of \"algebraic cancellation(imp.)\" to match the source's command structure.",
+   "response": "KEEP. The command predicate is cancel and its ordered complement reads “its positive norm”.",
+   "matched": true
+  },
+  {
+   "source": "The determinant is a square.",
+   "gloss": "determinant · square · be(prs.simple.).",
+   "withheldObjection": "Square could describe a geometric diagram.",
+   "expected": "KEEP",
+   "raw": "KEEP. The determinant is stated to be a square.",
+   "response": "KEEP. The determinant is stated to be a square.",
+   "matched": true
+  },
+  {
+   "source": "Call the quotient the normalized value.",
+   "gloss": "normalize(pass.,mod.) · value · quotient · call(imp.).",
+   "withheldObjection": "Are the names reversed?",
+   "expected": "FIX",
+   "raw": "FIX. The gloss incorrectly identifies the normalized value as the quotient, whereas the source names the quotient as the normalized value. Corrected: quotient · normalized(mod.) · value · call(imp.).",
+   "response": "FIX. The named object and the new name occur in reversed order.",
+   "matched": true
+  },
+  {
+   "source": "Cancel its positive norm.",
+   "gloss": "it(gen.) · negative(mod.) · norm · algebraic cancellation(imp.).",
+   "withheldObjection": "The sign might be wrong.",
+   "expected": "FIX",
+   "raw": "FIX. The gloss incorrectly applies negative as a modifier to norm, whereas the source specifies positive. The corrected gloss should be: \"it(gen.) · positive(mod.) · norm · cancel(imp.).\"",
+   "response": "FIX. The modifying sign is reversed on the object of the command.",
+   "matched": true
+  }
+ ]
+}

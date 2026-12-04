@@ -15,7 +15,7 @@ S=ROOT/'.local'/'corpus-clause-review'
 SV=ROOT/'Saves'
 B=next(SV.glob('KJV Bible v*'))
 BP=next(SV.glob('KJV Bible - Run*'))
-H=next(SV.glob('The Collected Works of William Shakespeare v*'))
+H=next(SV.glob('The Collected Works of William Shakespeare v*'),SV/'The Collected Works of William Shakespeare - Letter Print Edition')
 HP=next(SV.glob('The Collected*Progressive*'))
 def ledger(w):
     return saved_source(w['currentLedger']) if w.get('currentLedger') else PROJECT/'Ledgers'/(w['slug']+'.json')

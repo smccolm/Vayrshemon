@@ -22,8 +22,8 @@ def texts(frame):
 
 
 def column_text(unit, field):
-    """Tree connectors are presentation; keep the source and translation unaltered."""
-    return unit.get('hierarchyPrefix', '') + unit[field]
+    """Keep tree connectors and current-edition folios separate from the source wording."""
+    return unit.get('hierarchyPrefix', '') + unit[field] + unit.get('contentsFolioText', {}).get(field, '')
 
 
 def mixed_persian_reading(text):

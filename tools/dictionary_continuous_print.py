@@ -71,9 +71,14 @@ def assemble(book):
         incoming = sc.unpack(sc.read(path))['state']
         original = incoming['printEdition']
         if number == 1:
+            ledger_digest=sha(LEXICON/'reciprocal-lexicon.json.gz')
+            supplement=book.work/'riemann-senses.json.gz'
+            if book.key=='conventionaldictionary' and supplement.exists():
+                from hashlib import sha256
+                ledger_digest=sha256((ledger_digest+'\n'+sha(supplement)).encode('ascii')).hexdigest()
             volume = ThesaurusVolume(incoming['language'], dict(sha256=source_ledger),
                                      title=book.title, document_id='document.'+book.key+'.complete.letter',
-                                     ledger_sha=sha(LEXICON/'reciprocal-lexicon.json.gz'))
+                                     ledger_sha=ledger_digest)
             volume.new_page('title','Title page')
             volume.label('title',meta['title'],42,300)
             guide = meta['guide']
@@ -81,8 +86,13 @@ def assemble(book):
             volume.label('guide',guide,guide_size,363-volume.proof.ink(guide,guide_size).top())
             volume.finish_page()
             state, edition = volume.state, volume.edition
-        assert original['typography']==edition['typography'] and not original['assets']
-        assert incoming['fontSources']==state['fontSources']
+        assert original['typography']==edition['typography']
+        if book.key=='conventionaldictionary':
+            title_spec=original['pages'][incoming['pages'][0]['pageId']]
+            assert set(original['assets'])=={i['asset'] for i in title_spec['images']}
+            assert incoming['fontSources'][:len(state['fontSources'])]==state['fontSources']
+        else:
+            assert not original['assets'] and incoming['fontSources']==state['fontSources']
         assert [original['pages'][p['pageId']]['kind'] for p in incoming['pages'][:2]] == ['title','blank']
         first = len(state['pages'])+1
         mapping = {}
@@ -136,6 +146,9 @@ def assemble(book):
     assert len(expected_records)==sum(v['printParagraphs'] for v in catalogue)
     # Validate each source definition and example, including split fragments,
     # before packing them into the native format's page-sized text records.
+    if book.key=='conventionaldictionary':
+        from tools.engraved_title import place
+        place(state,[catalogue[0]['title']],center_y=284,has_caption=True)
     sc.pe.validate(state)
     edition['verses']=[]
     for page in state['pages']:
