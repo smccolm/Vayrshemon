@@ -1,0 +1,17 @@
+# Working on Song Engine
+
+Start with [README.md](README.md) and [Song.json](Song.json). Keep song production separate from Book Player and the book editions. The current films, identified by the checks in Source, are the references for changes. Preserve the contents of Archive - Never Delete.
+
+## Writing and listening
+
+Build a scene around the way the speakers live and the decisions they make. In *Palila fāwe*, the child learns the mesh from a hand and then measures the sky with that hand. A Vayrshemon idiom can determine who speaks and when the other voice enters. Keep the native words and pronunciation sheet separate. Put only singable text inside parentheses. Mark the pickup syllable, the change of speaker, the sustained vowel and the intended instrumental reply in the score.
+
+Keep the submitted lyrics, style and model, the returned tags, and the words heard in each take distinct. Listen through the complete mix, then use the estimated layers, reduced speed, attack markers and matching passages in the other take. Check the mix again for leakage. Account for omissions, repeats, simultaneous lines, wordless sounds and cutoffs. Use the heard form. Resolve its meaning directly when the best contextual neighbor is more likely than not. Keep reasons and confidence in the review data and leave approximation marks off the display.
+
+When revisiting an ability, compare usable current methods against the same material. The island handoff, the stranger’s answer, the long B4 in I, the opening B-flat in II and the overlapping return in II expose different weaknesses. Record dates, versions, sources, listening evidence and what changed. The existing comparisons are in the studies linked from README and in Scores/Read me.md.
+
+## Production
+
+Use the original sound as the clock. Derive tempo and timings per take. Keep the four columns on a shared baseline and visible through the last vocal decay. Prepare the next line early. Preserve the moving sun, aligned reflection, waveform, log spectrum, flapping wings, matched title typography and clean full-frame card. Keep section names in navigation.
+
+Use a fresh build for a new release. Verify the decoded mix and highlights, score barlines, MIDI timing, cards and real browser playback. A detector output is a candidate reading. A passing file comparison documents consistency with that reading.

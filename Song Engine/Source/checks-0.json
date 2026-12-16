@@ -1,0 +1,37 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "337.400000",
+      "nb_frames": "10122"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "332.800000",
+      "nb_frames": "15601"
+    }
+  ],
+  "file": "Palila Fāwe I.mp4",
+  "sha256": "864910414fd54f9c521d32e5f6353750f24a6ecc9d69c812b9aa1810784acd50",
+  "audioCheck": {
+    "tests": 83,
+    "worstLagSamplesAt12kHz": 0,
+    "minimumCorrelation": 0.9998284578323364
+  },
+  "sampleFrames": 3374,
+  "uniqueCuesChecked": 277,
+  "columnChecks": 10592,
+  "problems": [],
+  "alignedRows": 108,
+  "minimumFullOpacityBeforeAttackSeconds": 0.52,
+  "transitions": 26,
+  "outroStart": 332.72
+}

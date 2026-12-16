@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Song Engine</title>
+<link rel="stylesheet" href="Source/player.css">
+<script src="Performances/cues.js" defer></script>
+<script src="Source/controls.js" defer></script>
+</head>
+<body>
+<main id="room">
+<h1 id="heading" class="sr">Song Engine</h1>
+<div id="frame" aria-label="Click the waveform to seek or a word to hear it.">
+<video id="film" playsinline preload="auto" aria-label="Four-column performance"></video>
+<div id="hover"></div><div id="tip"></div>
+<section id="scorePane" class="panel" hidden aria-label="Vocal score">
+<div class="tools">
+<button id="prevBar" title="Previous measure" aria-label="Previous measure">‹</button>
+<label>Bar <select id="bar" aria-label="Go to measure"></select></label><span id="ofBars"></span>
+<button id="nextBar" title="Next measure" aria-label="Next measure">›</button>
+<span id="pulse"></span>
+<div class="readings"><span id="tempo"></span><span id="chord"></span><span id="pitch"></span></div>
+</div>
+<div id="music"><div id="staff"><img id="notes" alt="Lead and choir with chords"><div id="measure"></div><div id="barTargets"></div></div></div>
+<div id="underlay"><span id="singing"></span><button id="loopBar">Loop bar</button></div>
+</section>
+<section id="lyricsPane" class="panel" hidden aria-label="Performed lines">
+<div class="tools">
+<input id="query" aria-label="Find a lyric" type="search" placeholder="Find a word or meaning" autocomplete="off">
+<span id="matches"></span><button id="follow">Follow voice</button>
+</div>
+<div class="columns heads"><span id="language"></span><span>Transliteration</span><span>Construction gloss</span><span>English</span></div>
+<div id="textRows" tabindex="0"></div>
+<div id="comparison" hidden></div>
+</section>
+</div>
+<audio id="voice" preload="metadata"></audio>
+<div id="controls">
+<div class="group" id="takeButtons" aria-label="Take"></div>
+<div class="group" id="modes" aria-label="View">
+<button id="showFilm" aria-pressed="true">Film</button><button id="showLyrics">Lyrics</button><button id="showScore">Score</button>
+</div>
+<div class="transport">
+<button id="minus" title="Back five seconds (left arrow)">−5 s</button>
+<button id="play" title="Play or pause (space)">Play</button>
+<button id="plus" title="Ahead five seconds (right arrow)">+5 s</button>
+</div>
+<select id="section" aria-label="Jump to a passage"></select>
+<button id="loop" title="Repeat a line, measure or section (L)">Loop</button>
+<button id="speed" title="Change speed">1×</button>
+<button id="full" title="Full screen (F)">Full screen</button>
+</div>
+<div id="secondary">
+<div class="group" aria-label="Audio">
+<button id="mix" aria-pressed="true">Mix</button><button id="solo" title="Isolated voices (V)">Voices</button><button id="backing" title="Accompaniment (B)">Backing</button><button id="rehearsal" title="Synthesized playback of the seven written MIDI parts (R)">MIDI</button>
+</div>
+<button id="stopCompare" hidden></button>
+<span id="hint"></span>
+<button id="study">Listening notes</button>
+<button id="files">Files &amp; card</button>
+</div>
+<p role="alert" id="alert"></p>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+<header><h2 id="drawerTitle"></h2><button id="closeDrawer" aria-label="Close">×</button></header>
+<div id="downloads">
+<div id="cover"><a id="imageLink" target="_blank" rel="noopener"><img id="coverImage" alt="Full-screen video card"></a>
+<a id="card" download>Video card · PNG</a></div>
+<div class="fileList">
+<a id="movie" download>Film · MP4</a><a id="sheet" download>Four columns · TSV</a><a id="subs" download>Subtitles · VTT</a>
+<a id="voiceFile" download>Voices · MP3</a><a id="backingFile" download>Backing · MP3</a>
+<a id="score" target="_blank" rel="noopener">Full score · PDF</a><a id="vocals" target="_blank" rel="noopener">Vocal score · PDF</a>
+<a id="xml" download>MusicXML</a><a id="midi" download>Score MIDI</a><a id="expression" download>Performance MIDI</a>
+<a id="rehearsalFile" download>MIDI preview · MP3</a>
+<a id="bundle" download>All scores and MIDI · ZIP</a>
+</div>
+</div>
+<div id="review">
+<div id="facts"></div><div id="hooks"></div>
+<details id="lessonsPanel"><summary>Songwriting lessons</summary><div id="lessons"></div></details>
+<details id="ideasPanel"><summary>Idioms in the song</summary><div id="ideas"></div></details>
+<details id="pairsPanel" open><summary>Compare performances</summary><div id="pairs"></div></details>
+<details id="momentsPanel"><summary>Listen through the take</summary><div id="moments"></div></details>
+<details id="variantList"><summary>Heard variations</summary><div id="variations"></div></details>
+<details id="canonicalPanel"><summary>Written lyrics</summary><pre id="canonical"></pre></details>
+<details id="submittedPanel"><summary>Submitted lyrics and markup</summary><pre id="submitted"></pre></details>
+<details id="embeddedPanel"><summary>Lyrics embedded in this take</summary><pre id="embedded"></pre></details>
+<details id="stylePanel"><summary>Style prompt</summary><pre id="styleText"></pre></details>
+<a id="record" target="_blank" rel="noopener">Open the listening record</a>
+</div>
+</dialog>
+</main>
+</body></html>
