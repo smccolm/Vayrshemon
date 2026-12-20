@@ -201,7 +201,10 @@ class Composition:
                 if not self.line_metrics:
                     for start,length,fmt in fragments:
                         for run in shaped.glyphRuns(start,length,QTextLayout.GlyphRunRetrievalFlag.RetrieveAll): groups.append((block,shaped,run,fmt))
-            else: shaped=block.layout(); reasons={}
+            else:
+                # The document owns this layout. A preview can outlive it,
+                # so keep the borrowed wrapper out of the cached line data.
+                shaped=block.layout(); reasons={}
             for index in range(shaped.lineCount()):
                 line=shaped.lineAt(index); source_start=block.position()+line.textStart()
                 natural=line.ascent()+line.descent()
@@ -210,7 +213,7 @@ class Composition:
                 height=max(.01,height)
                 item=dict(index=len(story['lines']),blockId=block_id,sourceFrameId=story['source'],sourceUtf16=[source_start,source_start+line.textLength()],
                           ascent=line.ascent(),descent=line.descent(),height=height,width=line.naturalTextWidth(),nativeBaseline=shaped.position().y()+line.y()+line.ascent(),
-                          nativeX=shaped.position().x()+line.x(),breakInfo=reasons.get(line.textStart()+line.textLength()),_line=line,_layout=shaped)
+                          nativeX=shaped.position().x()+line.x(),breakInfo=reasons.get(line.textStart()+line.textLength()),_line=line)
                 line_lookup[(block.position(),index)]=item; para['lines'].append(item); story['lines'].append(item)
             story['paragraphs'].append(para); block=block.next()
         if self.line_metrics:return

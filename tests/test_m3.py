@@ -8,11 +8,12 @@ import subprocess
 import sys
 import unittest
 import uuid
+import weakref
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
 if os.name!='nt': os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 from PySide6.QtCore import QCoreApplication,QEvent,Qt
-from PySide6.QtGui import QImage,QTextCursor
+from PySide6.QtGui import QAbstractTextDocumentLayout,QImage,QTextCursor
 from PySide6.QtWidgets import QApplication
 from PySide6.QtTest import QTest
 from tools.m0.common import load_json
@@ -61,6 +62,22 @@ class TypesettingTests(unittest.TestCase):
     def dense(self):
         self.write('AAAA\nAAAA'); self.call('document.format',start=0,end=9,size=40)
         self.call('paragraph.format',start=0,end=9,lineHeight=dict(mode='exact',value=10)); self.enable()
+
+    def test_replacing_frame_releases_borrowed_block_layout(self):
+        self.write('Line 1\nLine 2')
+        old = self.book.active.doc
+        old.documentLayout().documentSize()
+        layout = old.begin().layout()
+        borrowed = weakref.ref(layout)
+        cached = self.book.composition()
+        del layout
+        self.call('frame.configure', x=10, y=20, width=180, height=200)
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        # A preview may still hold the previous composition after frame replacement.
+        self.assertTrue(cached.lines)
+        self.assertIsNot(self.book.active.doc, old)
+        self.assertIsNone(borrowed())
+        self.assertIsInstance(self.book.active.doc.documentLayout(), QAbstractTextDocumentLayout)
 
     def test_repair_clearance_source_unchanged_deterministic_undo(self):
         self.dense(); self.call('document.format',start=0,end=9,tracking=3); before=self.report(); content=self.content()
