@@ -135,7 +135,7 @@ class KeyboardWindowTests(unittest.TestCase):
 
     def test_source_ink_remains_readable_through_typing_and_undo(self):
         from collections import Counter
-        from PySide6.QtGui import QImage
+        from PySide6.QtGui import QImage, qBlue, qGray, qRed
 
         self.window.configure_workspace(source=True)
         self.call('document.format', start=0, end=3, color='#E4E9F0FF')
@@ -146,8 +146,15 @@ class KeyboardWindowTests(unittest.TestCase):
             if after_input:
                 QTest.keyClicks(self.editor, 'a')
             image = self.editor.viewport().grab().toImage().convertToFormat(QImage.Format.Format_RGB32)
+            selections = self.editor.extraSelections()
+            self.assertEqual(len(selections), 1)
+            self.assertEqual(selections[0].cursor.selectedText(), 'aabc' if after_input else 'abc')
+            self.assertEqual(selections[0].format.foreground().color().name(), '#17212b')
+            # FreeType can antialias nearly every pixel of a thin stroke.
+            # Count dark blue ink on white, excluding the neutral caret.
             pixels = Counter(memoryview(image.constBits()).cast('I'))
-            self.assertGreater(pixels[0xff17212b], 2)
+            ink = sum(n for rgb, n in pixels.items() if qGray(rgb) < 110 and qBlue(rgb) > qRed(rgb))
+            self.assertGreater(ink, 10)
             self.assertGreater(pixels[0xffffffff], 100)
             self.assertEqual(self.editor.textCursor().charFormat().foreground().color().name(), '#e4e9f0')
         self.call('history.undo')
