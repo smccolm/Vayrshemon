@@ -40,7 +40,7 @@ class FileWindow(GlossWindow):
         self.locate_fonts.triggered.connect(self.reopen_with_original_fonts)
         for action in (self.issued_pdf,self.locate_fonts):
             action.setVisible(False)
-            self.file_menu.insertAction(self.recents.menuAction(),action)
+            self.file_menu.insertAction(self.close_document_action,action)
 
     def reopen_with_original_fonts(self):
         path=self.book.migrated_from

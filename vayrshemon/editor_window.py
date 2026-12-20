@@ -25,6 +25,9 @@ class RichEditor(Editor):
         self.textChanged.connect(self.mark_source_ink_dirty)
 
     def setDocument(self, document):
+        # Qt keeps extra selection cursors across setDocument(). Clear the ink
+        # while the old document is still attached and its layout is valid.
+        self.setExtraSelections([])
         self._source_ink_dirty = True
         super().setDocument(document)
 

@@ -207,13 +207,23 @@ class CloseDocumentTests(unittest.TestCase):
         self.assertFalse(self.book.dirty)
         previous_id = self.book.state['documentId']
         self.window.configure_workspace(source=True)
-        self.window.editor.setFocus()
+        editor = self.window.editor
+        editor.setFocus()
         APP.processEvents()
+        editor.viewport().grab()
+        self.assertEqual([s.cursor.selectedText() for s in editor.extraSelections()], ['Saved text'])
         with patch.object(QMessageBox, 'question') as prompt, patch.object(self.book, 'finish') as finish:
-            QTest.keyClick(self.window.editor, Qt.Key.Key_W, Qt.KeyboardModifier.ControlModifier)
+            QTest.keyClick(editor, Qt.Key.Key_W, Qt.KeyboardModifier.ControlModifier)
             prompt.assert_not_called()
             finish.assert_not_called()
+        # No pending repaint may use a cursor from the document being released.
+        for selection in editor.extraSelections():
+            self.assertIs(selection.cursor.document(), editor.document())
         self.assert_closed(previous_id)
+        editor.viewport().grab()
+        selections = editor.extraSelections()
+        self.assertEqual(len(selections), 1)
+        self.assertIs(selections[0].cursor.document(), self.book.active.doc)
 
     def test_api_requires_explicit_discard_for_dirty_document(self):
         self.call('document.edit', start=0, end=0, text='Keep unless explicitly discarded')
