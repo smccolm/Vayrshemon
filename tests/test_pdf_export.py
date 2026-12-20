@@ -2,7 +2,7 @@
 from pathlib import Path
 from contextlib import closing
 from io import BytesIO
-import shutil,time,unittest,uuid
+import time,unittest,uuid
 from unittest.mock import patch
 import numpy as np
 import pypdfium2 as pdfium
@@ -12,18 +12,17 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication,QMessageBox
 from tools.m0.common import load_json
 from tools.m0.synthetic import make_font
+from tools.test_workspace import workbench_workspace
 from vayrshemon.file_api import FileSession,FileAPI
 from vayrshemon.file_window import FileWindow
 from vayrshemon import publication
 
-ROOT=Path(__file__).resolve().parents[1]
 APP=QApplication.instance() or QApplication([])
 
 
 class PDFExportTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'.local/test-pdf-export'/uuid.uuid4().hex
-        shutil.copytree(ROOT/'schemas',self.root/'schemas');shutil.copytree(ROOT/'data',self.root/'data')
+        self.root = self.enterContext(workbench_workspace())
         self.book=FileSession(self.root,source_fonts=False,recovery=False);self.api=FileAPI(self.book)
         # Preserve the original tiny-margin, unnumbered export fixture.
         # Numbering/export integration is exercised in test_page_numbering.

@@ -1,7 +1,6 @@
 """Real SVG menu exports: shared snapshots, both treatments and safe destinations."""
 import base64
 from pathlib import Path
-import shutil
 import time
 import unittest
 from unittest.mock import patch
@@ -13,20 +12,19 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication,QMessageBox
 from tools.m0.common import load_json
 from tools.m0.synthetic import make_font
+from tools.test_workspace import workbench_workspace
 from vayrshemon.file_api import FileSession,FileAPI
 from vayrshemon.file_window import FileWindow
 from vayrshemon.proof_names import spread_proof_paths
 from vayrshemon import publication
 
-ROOT=Path(__file__).resolve().parents[1]
 APP=QApplication.instance() or QApplication([])
 STAMP=r'\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_\d{3}'
 
 
 class SpreadSVGTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'.local/test-svg-spread'/uuid.uuid4().hex
-        shutil.copytree(ROOT/'schemas',self.root/'schemas');shutil.copytree(ROOT/'data',self.root/'data')
+        self.root = self.enterContext(workbench_workspace())
         self.book=FileSession(self.root,source_fonts=False,recovery=False);self.api=FileAPI(self.book)
         # This proof fixture tests the user's explicit unnumbered choice.
         self.call('page.numbering.configure',enabled=False)

@@ -1,13 +1,13 @@
 """In-place Roman refresh, protected typography, one-step history and UI modes."""
 from copy import deepcopy
 from pathlib import Path
-import shutil
 import unittest
 import uuid
 from unittest.mock import patch
 from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtWidgets import QApplication, QLabel, QMessageBox, QPushButton
 from tools.m0.synthetic import make_font
+from tools.test_workspace import workbench_workspace
 from vayrshemon.file_api import FileAPI, FileSession
 from vayrshemon.file_window import FileWindow
 from vayrshemon.paragraph_alignment import without_before
@@ -20,9 +20,7 @@ APP = QApplication.instance() or QApplication([])
 
 class TransliterationUpdateTests(unittest.TestCase):
     def setUp(self):
-        self.root = ROOT / '.local/test-transliteration-update' / uuid.uuid4().hex
-        shutil.copytree(ROOT / 'schemas', self.root / 'schemas')
-        shutil.copytree(ROOT / 'data', self.root / 'data')
+        self.root = self.enterContext(workbench_workspace())
         self.book = FileSession(self.root, source_fonts=False, recovery=False)
         self.api = FileAPI(self.book)
         self.window = None

@@ -2,7 +2,7 @@
 from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
-import shutil,time,unittest,uuid
+import time,unittest,uuid
 import numpy as np
 from PIL import Image
 from pypdf import PdfReader
@@ -11,12 +11,12 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from tools.m0.common import load_json
 from tools.m0.synthetic import make_font
+from tools.test_workspace import workbench_workspace
 from vayrshemon.file_api import FileSession,FileAPI
 from vayrshemon.file_window import FileWindow
 from vayrshemon.numbering_window import NumberingDialog
 from vayrshemon import page_numbering as numbers,pages,publication,saved_preview
 
-ROOT=Path(__file__).resolve().parents[1]
 APP=QApplication.instance() or QApplication([])
 
 
@@ -26,8 +26,7 @@ def pixels(image):
 
 class NumberingTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'.local/test-numbering'/uuid.uuid4().hex
-        shutil.copytree(ROOT/'data',self.root/'data');shutil.copytree(ROOT/'schemas',self.root/'schemas')
+        self.root = self.enterContext(workbench_workspace())
         self.book=FileSession(self.root,source_fonts=False,recovery=False);self.api=FileAPI(self.book)
         font=self.root/'synthetic.ttf';make_font(font);fid=self.call('fonts.load',path=str(font))['fontId']
         for i in range(3):

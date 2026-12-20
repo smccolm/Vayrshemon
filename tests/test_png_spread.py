@@ -2,25 +2,25 @@
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
-import shutil,time,unittest,uuid
+import time,unittest,uuid
 import numpy as np
 from PySide6.QtWidgets import QApplication,QPushButton,QMessageBox
 from PySide6.QtCore import Qt,QCoreApplication,QEvent
 from PySide6.QtGui import QImage
 from PySide6.QtTest import QTest
 from tools.m0.common import load_json
+from tools.test_workspace import workbench_workspace
 from vayrshemon.gloss_api import GlossSession,GlossAPI
 from vayrshemon.gloss_window import GlossWindow
 from vayrshemon.proof_names import spread_png_paths
 
-ROOT=Path(__file__).resolve().parents[1];APP=QApplication.instance() or QApplication([])
+APP=QApplication.instance() or QApplication([])
 STAMP=r'\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_\d{3}'
 
 
 class SpreadPNGTests(unittest.TestCase):
     def setUp(self):
-        self.work=ROOT/'.local/test-png-spread'/uuid.uuid4().hex;self.work.mkdir(parents=True)
-        shutil.copytree(ROOT/'schemas',self.work/'schemas');shutil.copytree(ROOT/'data',self.work/'data')
+        self.work = self.enterContext(workbench_workspace())
         self.s=GlossSession(self.work,source_fonts=False,recovery=False);self.api=GlossAPI(self.s)
         self.left=self.s.current_page()['pageId'];self.call('document.edit',start=0,end=0,text='LEFT')
         self.call('page.add',width=480,height=900);self.right=self.s.current_page()['pageId'];self.call('document.edit',start=0,end=0,text='RIGHT')

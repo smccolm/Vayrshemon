@@ -1,5 +1,4 @@
 import copy
-from contextlib import contextmanager
 import json
 from pathlib import Path
 import random
@@ -7,7 +6,6 @@ import shutil
 import subprocess
 import sys
 import unittest
-import uuid
 from zipfile import ZipFile
 
 from tools.m0.assets import catalog_assets, verify_assets
@@ -17,27 +15,10 @@ from tools.m0.docx import extract_docx
 from tools.m0.fonts import font_registry
 from tools.m0.mapping import decode_legacy, restore_legacy
 from tools.m0.synthetic import make_font
+from tools.test_workspace import workbench_workspace, workspace_temporary_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 EMPTY_SELECTIONS = {"assets": [], "relationships": []}
-
-
-@contextmanager
-def workspace_temporary_directory():
-    # Ordinary inherited directory permissions also work under Windows
-    # restricted tokens; Python 3.12.7 mkdtemp's private ACL does not.
-    base = (ROOT / ".local/test-work").resolve()
-    if not base.is_relative_to(ROOT.resolve()):
-        raise ValueError("TEST_TEMP_PATH_ESCAPE")
-    path = base / str(uuid.uuid4())
-    path.mkdir(parents=True)
-    try:
-        yield path
-    finally:
-        resolved = path.resolve()
-        if resolved.parent != base or path.is_symlink():
-            raise ValueError("TEST_TEMP_CLEANUP_PATH_CHANGED")
-        shutil.rmtree(resolved)
 
 
 class MappingPreservationTests(unittest.TestCase):
@@ -172,11 +153,11 @@ class ContractTests(unittest.TestCase):
         cls.validators = validators(ROOT)
 
     def test_full_check_runs_in_copy_without_inputs(self):
-        with workspace_temporary_directory() as folder:
-            root = Path(folder)
-            for relative in ("data", "schemas", "tests", "docs", "tools", "vayrshemon", "requirements"):
+        with workbench_workspace() as root:
+            for relative in ("tests", "docs", "tools", "vayrshemon", "requirements"):
                 shutil.copytree(ROOT / relative, root / relative, ignore=shutil.ignore_patterns('__pycache__'))
             self.assertFalse((root / "Inputs").exists())
+            self.assertFalse((root / "data/language").exists())
             result = check_repository(root)
             self.assertTrue(result["ok"], result["issues"])
 

@@ -1,6 +1,5 @@
 """Facing views preserve physical pages and route interaction to either page."""
 from copy import deepcopy
-import shutil
 import unittest
 import uuid
 from pathlib import Path
@@ -8,6 +7,7 @@ from PySide6.QtCore import Qt,QCoreApplication,QEvent,QPoint
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from tools.m0.common import load_json
+from tools.test_workspace import workbench_workspace
 from vayrshemon.reading_api import ReadingSession,ReadingAPI
 from vayrshemon.reading_window import ReadingWindow
 from vayrshemon import pages
@@ -18,8 +18,7 @@ APP=QApplication.instance() or QApplication([])
 
 class PageViewTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'.local/test-page-view'/uuid.uuid4().hex
-        shutil.copytree(ROOT/'schemas',self.root/'schemas');shutil.copytree(ROOT/'data',self.root/'data')
+        self.root = self.enterContext(workbench_workspace())
         self.s=ReadingSession(self.root,source_fonts=False,recovery=False);self.api=ReadingAPI(self.s)
         self.left=self.s.current_page()['pageId'];self.left_frame=self.s.state['activeFrameId']
         self.call('page.add',width=480,height=900);self.right=self.s.current_page()['pageId'];self.right_frame=self.s.state['activeFrameId']
