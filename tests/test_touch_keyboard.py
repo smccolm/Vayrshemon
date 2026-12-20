@@ -22,11 +22,6 @@ from vayrshemon.typesetting import Composition
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = QApplication.instance() or QApplication([])
-# The offscreen plugin on Windows does not enumerate installed desktop fonts.
-if APP.platformName() == 'offscreen' and 'Segoe UI' not in QFontDatabase.families():
-    ui_font = Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts/segoeui.ttf'
-    if ui_font.is_file():
-        QFontDatabase.addApplicationFont(str(ui_font))
 
 
 class KeyMappingTests(unittest.TestCase):
@@ -76,6 +71,17 @@ class KeyMappingTests(unittest.TestCase):
 
 
 class KeyboardWindowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Windows offscreen Qt lacks desktop fonts. Register the UI face only
+        # while these windows exist so discovery cannot change other layouts.
+        if APP.platformName() == 'offscreen' and 'Segoe UI' not in QFontDatabase.families():
+            ui_font = Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts/segoeui.ttf'
+            if ui_font.is_file():
+                font_id = QFontDatabase.addApplicationFont(str(ui_font))
+                if font_id != -1:
+                    cls.addClassCleanup(QFontDatabase.removeApplicationFont, font_id)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
