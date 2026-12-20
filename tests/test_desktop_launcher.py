@@ -62,6 +62,17 @@ if '--wait' in sys.argv:
         scripts.mkdir(parents=True)
         for name in ('python.exe', 'pythonw.exe'):
             shutil.copy2(Path(sys.executable).with_name(name), scripts / name)
+
+        def remove_launcher():
+            # EDITOR_EXIT_CODE records the child's exit. The detached venv
+            # launcher can still hold its own executable open during shutdown.
+            try:
+                (scripts / 'pythonw.exe').unlink(missing_ok=True)
+            except PermissionError:
+                return False
+            return True
+
+        self.addCleanup(self.wait_for, remove_launcher)
         shutil.copy2(Path(sys.prefix) / 'pyvenv.cfg', scripts.parent / 'pyvenv.cfg')
         shutil.copy2(ROOT / 'launch.bat', self.root / 'launch.bat')
         (self.root / 'tools').mkdir()
