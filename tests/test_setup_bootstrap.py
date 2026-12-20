@@ -72,17 +72,23 @@ Assert $failed 'Unusable installation reported success'
     def test_download_validation_install_flags_and_failures_without_installing(self):
         self.assert_success(r'''
 $env:LOCALAPPDATA=Join-Path $work 'local-appdata'
-$script:downloads=0;$script:starts=0;$script:mode='good'
+$script:downloads=0;$script:hashes=0;$script:starts=0;$script:mode='good'
 function Invoke-WebRequest($Uri,$OutFile,[switch]$UseBasicParsing) {
     Assert ($Uri -eq 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe') 'Wrong source'
     $script:downloads++
     [IO.File]::WriteAllText($OutFile,'mock download, never executed')
 }
-function Get-FileHash($LiteralPath,$Algorithm) {
+function Get-MockInstallerHash($LiteralPath,$Algorithm) {
+    Assert ($Algorithm -eq 'SHA256') 'Unexpected digest algorithm'
+    Assert ([IO.File]::ReadAllText($LiteralPath) -eq 'mock download, never executed') 'Wrong installer file'
+    $script:hashes++
     $hash='67b5635e80ea51072b87941312d00ec8927c4db9ba18938f7ad2d27b328b95fb'
     if ($script:mode -eq 'hash') { $hash='bad' }
     return [pscustomobject]@{Hash=$hash}
 }
+# Windows PowerShell also exports Get-FileHash as a function. Keep the
+# test double first in command lookup even if that module loads later.
+Set-Alias -Scope Script -Name Get-FileHash -Value Get-MockInstallerHash
 function Get-AuthenticodeSignature($LiteralPath) {
     $certificate=New-Object PSObject
     $certificate | Add-Member -MemberType ScriptMethod -Name GetNameInfo -Value {
@@ -104,7 +110,7 @@ function Start-Process($FilePath,$ArgumentList,[switch]$Wait,[switch]$PassThru,$
     return [pscustomobject]@{ExitCode=$exitCode}
 }
 Install-Python312 -ProjectRoot $work
-Assert ($script:downloads -eq 1 -and $script:starts -eq 1) 'Mock installation sequence failed'
+Assert ($script:downloads -eq 1 -and $script:hashes -eq 1 -and $script:starts -eq 1) 'Mock installation sequence failed'
 foreach ($failure in @('hash','signature','publisher','exit')) {
     $script:mode=$failure;$before=$script:starts;$failed=$false
     try { Install-Python312 -ProjectRoot $work } catch { $failed=$true }
