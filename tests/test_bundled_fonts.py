@@ -18,7 +18,9 @@ APP=QApplication.instance() or QApplication([])
 
 class BundledFontTests(unittest.TestCase):
     def setUp(self):
-        self.root=Path(self.enterContext(tempfile.TemporaryDirectory()))
+        # Windows runners can expose TEMP through an 8.3 alias. The registry
+        # resolves that alias before it records an exact font path.
+        self.root=Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         shutil.copytree(ROOT/'schemas',self.root/'schemas')
         for folder in ('runtime-fonts','book-fonts','orthography'):
             shutil.copytree(ROOT/'data'/folder,self.root/'data'/folder)
