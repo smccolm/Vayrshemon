@@ -27,6 +27,26 @@ Saves/** -text !eol
 "Saves/Poetic Anthology - Four-Column Progressive Edition/Gimōvīv lilangsōlum’na - Four-Column Progressive Edition.vay" filter=lfs diff=lfs merge=lfs -text
 "Saves/Vayrshemon Thesaurus/Four-Column Progressive Edition/Volume 01.vay" filter=lfs diff=lfs merge=lfs -text
 # Preserve the raw hashes recorded in the language registers.
+# These frozen releases were hashed on Windows. Keep their original mix of
+# CRLF and LF in every checkout, including on Linux runners.
+data/language/later-dramatic-0.1[123]/*.json text eol=crlf
+data/language/later-dramatic-0.1[123]/*.md text eol=crlf
+data/language/archaic-kjv-*/*.json text eol=crlf
+data/language/archaic-kjv-*/*.md text eol=crlf
+data/language/archaic-kjv-*/compiler.py text eol=crlf
+data/language/archaic-kjv-*/inherited-grammar.md text eol=lf
+data/language/archaic-kjv-*/parent-historical-grammar.md text eol=lf
+data/language/archaic-kjv-*/regression-cases.json text eol=lf
+data/language/archaic-kjv-*/orthography.json text eol=lf
+data/language/archaic-kjv-28[45]/orthography.json text eol=crlf
+data/language/archaic-kjv-1/grammar.md text eol=lf
+data/language/archaic-kjv-1/manifest.json text eol=lf
+data/language/archaic-kjv-28[1-5]/grammar.md text eol=lf
+data/language/archaic-kjv-285/manifest.json text eol=lf
+data/language/archaic-kjv-285/coverage-summary.json text eol=lf
+data/language/archaic-kjv-285/flow-cases.json text eol=lf
+data/language/archaic-kjv-285/lexicon.json text eol=lf
+data/language/archaic-kjv-285/vocabulary-review.json text eol=lf
 data/language/mathematical-prose/** -text !eol
 data/language/astronomical-prose/** -text !eol
 data/language/chaucer-tales/** -text !eol
