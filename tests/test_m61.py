@@ -59,8 +59,10 @@ class SidebarTests(unittest.TestCase):
         self.assertTrue(value['ok'], value)
         return value['result']
 
-    def open_window(self):
+    def open_window(self, *, minimum_width=None):
         self.w = ReliabilityWindow(self.s, self.api)
+        if minimum_width is not None:
+            self.w.setMinimumWidth(minimum_width)
         self.w.show()
         self.w.activateWindow()
         APP.processEvents()
@@ -102,7 +104,9 @@ class SidebarTests(unittest.TestCase):
         self.assertEqual(geometry, pages.inspect(self.s)['geometryHash'])
 
     def test_preferences_restart_selected_tab_width_and_workspace_reveal(self):
-        dock = self.open_window()
+        # Allow 475 px plus the source and preview minima, even when the
+        # runner's desktop would otherwise clamp the initial window size.
+        dock = self.open_window(minimum_width=1540)
         self.call('ui.workspace', panel='Paint')
         self.call('ui.sidebar', width=475, pinned=True)
         APP.processEvents()
@@ -110,7 +114,7 @@ class SidebarTests(unittest.TestCase):
         self.call('ui.sidebar', expanded=False)
         before = self.s.capture()
         self.close_window()
-        dock = self.open_window()
+        dock = self.open_window(minimum_width=1540)
         self.assertEqual(dock.inspect()['state'], 'collapsed')
         self.assertEqual(dock.expanded_width, 475)
         self.assertEqual(self.w.sidebar.tabText(self.w.sidebar.currentIndex()), 'Paint')
@@ -120,7 +124,7 @@ class SidebarTests(unittest.TestCase):
         self.assertEqual(dock.width(), 475)
         self.call('ui.sidebar', pinned=True)
         self.close_window()
-        dock = self.open_window()
+        dock = self.open_window(minimum_width=1540)
         self.assertEqual(dock.inspect()['state'], 'pinned')
         self.assertEqual(dock.inspect()['panel'], 'Reliability')
         self.assertEqual(before, self.s.capture())
