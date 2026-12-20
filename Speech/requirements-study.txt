@@ -1,0 +1,6 @@
+# Optional, private speech study on Windows x64, CPython 3.12.
+# Reuse the project's numpy, scipy and packaging. Install into Speech/.local only.
+onnxruntime==1.32.0 --hash=sha256:efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40
+flatbuffers==26.12.11 --hash=sha256:d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3
+protobuf==7.37.0 --hash=sha256:ede61b5c93df06bbb412067ea5b07cd150e1eddafe368a4434186947a4ae4522
+praat-parselmouth==0.4.7 --hash=sha256:7cfd6941a4e8dd1d8398260f1269a831b84e9f230b03c569993e144a20704f99

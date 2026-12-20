@@ -1,4 +1,5 @@
 """Build Locke's progressive edition from the supplied text and authored clause analyses."""
+from vayrshemon import book_fonts
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -265,7 +266,7 @@ def build(stage, compose_pages=False, reuse=None):
                 variants=[],etymology=entry['origin'],exampleIds=[],audioLinks=[]))
         label=sha256(json.dumps(lang,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
         write(stage/'snapshot.json',dict(head='working-language-'+label,snapshot=dict(language=lang)))
-        extra=Path(os.environ['WINDIR'])/'Fonts/malgun.ttf' if any('〈' in u['source'] or '〉' in u['source'] for u in compiled) else None
+        extra=book_fonts.signs_path() if any('〈' in u['source'] or '〉' in u['source'] for u in compiled) else None
         compose(stage/'ledger.json',stage/'snapshot.json',stage/(BOOK.name+'.vay'),reuse=reuse,source_fallback=extra)
 
 

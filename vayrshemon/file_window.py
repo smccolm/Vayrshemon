@@ -33,6 +33,28 @@ class FileWindow(GlossWindow):
         self.close_document_action.setToolTip('Close the current document without quitting the application.')
         self.close_document_action.triggered.connect(lambda checked=False:self.guard(self.close_file))
         self.file_menu.insertAction(self.recents.menuAction(),self.close_document_action)
+        from .book_fonts import show_issued_pdf
+        self.issued_pdf=QAction('Open verified print PDF',self)
+        self.issued_pdf.triggered.connect(lambda:show_issued_pdf(self,self.book.migrated_from))
+        self.locate_fonts=QAction('Reopen with original fonts…',self)
+        self.locate_fonts.triggered.connect(self.reopen_with_original_fonts)
+        for action in (self.issued_pdf,self.locate_fonts):
+            action.setVisible(False)
+            self.file_menu.insertAction(self.recents.menuAction(),action)
+
+    def reopen_with_original_fonts(self):
+        path=self.book.migrated_from
+        if not path or not self.confirm_discard():
+            return
+        overrides={}
+        for row in self.book.font_compatibility:
+            fid=row['original']
+            selected,_=QFileDialog.getOpenFileName(self,'Locate original font '+fid[5:17],
+                                                   str(Path(path).parent),'TrueType (*.ttf)')
+            if not selected:
+                return
+            overrides[fid]=selected
+        self.invoke('document.open',path=str(path),fontPaths=overrides,discardUnsaved=True)
 
     def close_file(self):
         if self.confirm_discard():
@@ -172,6 +194,14 @@ class FileWindow(GlossWindow):
             if path and title.lower().endswith(suffix):
                 title=title[:-len(suffix)]
                 break
+        from .book_fonts import notice
+        details=notice(self.book.font_compatibility)
+        if hasattr(self,'issued_pdf'):
+            self.issued_pdf.setVisible(bool(details and self.book.migrated_from))
+            self.locate_fonts.setVisible(bool(details and self.book.migrated_from))
+        if details:
+            title=self.book.state['title']+' — Compatibility view'
+        self.frame_heading.setToolTip(details)
         self.setWindowTitle(title)
 
     def open_file(self):
@@ -185,7 +215,8 @@ class FileWindow(GlossWindow):
             return super().open_path(path)
 
     def save_as(self):
-        path,_=QFileDialog.getSaveFileName(self,'Save document as',suggested_path(self.book),'Vayrshemon document (*.vay)')
+        caption='Save as new edition' if self.book.font_compatibility else 'Save document as'
+        path,_=QFileDialog.getSaveFileName(self,caption,suggested_path(self.book),'Vayrshemon document (*.vay)')
         if path:
             if not path.lower().endswith(('.vay','.vay.json')):path+='.vay'
             self.invoke('document.save-as',path=path)

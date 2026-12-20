@@ -65,7 +65,9 @@ class BookSession(TypingEdits):
 
     def open(self, *args, **kwargs):
         result = super().open(*args, **kwargs)
-        self._navigation_dirty = (self.revision, bool(self.migrated_from))
+        # A protected compatibility view starts clean. Only a format migration
+        # without an established saved digest needs a save prompt on opening.
+        self._navigation_dirty = (self.revision, self._saved_digest is None)
         if not self.state.get('printEdition') and not isinstance(self.frames, BookFrames):
             self.typing_baseline()
         return result

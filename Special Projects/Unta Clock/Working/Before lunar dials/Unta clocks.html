@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unta • Four clock faces</title>
+<style>
+:root{--paper:#f5f2eb;--ink:#152c3b;--quiet:#53636a;--brass:#967142;--rule:#cec6b6;--spot:#ab3824;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:'Segoe UI',Arial,sans-serif}
+main{margin:auto;max-width:1470px;padding:22px clamp(18px,4vw,64px) 42px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:12px 0 22px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:19px}
+.brand svg{width:97px;height:auto;display:block;padding-right:15px;border-right:1px solid var(--rule)}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(29px,3.1vw,44px);letter-spacing:-.04em}
+h2{font-size:clamp(26px,2.2vw,36px);line-height:1.26;letter-spacing:-.025em}
+.strap{font-size:11px;text-transform:uppercase;font-weight:650;color:var(--brass);letter-spacing:.16em}
+.readouts{display:flex;gap:28px}
+.readouts div{display:grid;gap:4px}
+.readouts output{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+sub{font:65% 'Segoe UI',Arial,sans-serif;vertical-align:-.28em;letter-spacing:0}
+.controls,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.controls{padding:16px 0 4px}
+button,input,a{font:inherit}
+button,a{touch-action:manipulation}
+button{background:transparent;border:1px solid var(--rule);border-radius:5px;color:inherit;padding:9px 14px;cursor:pointer;font-size:14px}
+button:hover{background:#e7e3da}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--spot);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#now:before{content:"";display:inline-block;vertical-align:2px;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor}
+#now[aria-pressed=true]:before{background:#f2ba6b}
+.track{min-width:160px;flex:1;display:grid;gap:2px;padding:0 10px}
+#time{width:100%;margin:0;accent-color:var(--spot);cursor:ew-resize}
+.stamps{display:flex;justify-content:space-between;color:var(--quiet);font-variant-numeric:tabular-nums;font-size:12px}
+.stamps button{border:0;background:none;font-size:12px;padding:2px;color:var(--quiet)}
+.stamps button:hover{text-decoration:underline}
+nav{gap:1vw;border-bottom:1px solid var(--rule);margin:6px 0 0}
+nav button{border-radius:0;border:0;border-bottom:3px solid transparent;padding:12px 4px;color:var(--quiet)}
+nav button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--spot);font-weight:600}
+#collection{display:grid;gap:clamp(14px,2vw,32px);grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 34px}
+article{min-width:0}
+.face{display:block;padding:0;border:0;width:100%;border-radius:0}
+.face:hover{background:transparent}
+.face svg{display:block;width:100%;height:auto;transition:transform .23s ease}
+.face:hover svg{transform:scale(1.018)}
+.face svg,header svg,#key svg{overflow:visible}
+.caption{padding:14px 4px 0}
+.caption p{max-width:41ch;font-size:15px;line-height:1.55;color:var(--quiet);margin:8px 0 12px}
+.files{display:flex;gap:18px}
+.files a{font-weight:600;color:var(--brass);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#collection.focus{display:block;max-width:965px;margin:16px auto 28px}
+#collection.focus article:not([hidden]){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(228px,1fr);align-items:center;gap:clamp(14px,4vw,52px)}
+.focus .caption h2{font-size:38px}
+.focus .caption p{font-size:17px}
+details{border-top:1px solid var(--rule);padding:20px 0 0}
+summary{cursor:pointer;font-size:16px;font-weight:500}
+#key{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:22px 0;gap:18px 6px}
+#key div{display:grid;justify-items:center;gap:7px}
+#key svg{width:34px;height:38px}
+#key span{color:var(--quiet);font-size:14px}
+.note{line-height:1.6;font-size:15px;color:var(--quiet);max-width:85ch}
+@media(max-width:1100px){#collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 5vw}.caption p{max-width:53ch}.controls{gap:6px}}
+@media(max-width:750px){header{align-items:flex-start;flex-direction:column;gap:14px;padding:0 0 15px}.readouts{width:100%;justify-content:space-between;gap:6px}.brand svg{width:79px}.readouts output{font-size:21px}.strap{font-size:10px}#key{grid-template-columns:repeat(6,minmax(0,1fr))}#collection.focus article:not([hidden]){display:block}.track{order:1;flex-basis:100%;margin:14px 0 0;padding:0}.controls{justify-content:space-between}.controls button{padding:10px 12px}nav{justify-content:space-between;gap:2px}nav button{font-size:13px;padding:12px 1px}.focus .caption h2{font-size:29px}}
+@media(max-width:545px){#collection{grid-template-columns:1fr}.readouts{flex-wrap:wrap}.caption p,.focus .caption p{font-size:15px}.face{max-width:420px;margin:auto}}
+@media(max-width:382px){main{padding:14px 11px 26px}nav button{font-size:12px}.controls button{padding:9px 8px}.brand{gap:10px}.strap{font-size:9px}.brand svg{width:68px}}
+@media(prefers-reduced-motion:reduce){.face svg{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><div id="signature" aria-hidden="true"></div><h1>Unta clocks</h1></div>
+  <div class="readouts">
+    <div><span class="strap">Local time</span><output id="civil" aria-live="off"></output></div>
+    <div><span class="strap">Seconds since midnight</span><output id="elapsed" aria-live="off"></output></div>
+  </div>
+</header>
+<div class="controls">
+  <button type="button" id="now" aria-pressed="false">Live</button>
+  <button type="button" id="play" aria-pressed="false">Play</button>
+  <div class="track">
+    <input type="range" id="time" aria-label="Time of day" min="0" max="86399" step="1" value="36467">
+    <div class="stamps"><button data-time="0">00:00</button><button data-time="21600">06:00</button><button data-time="43200">12:00</button><button data-time="64800">18:00</button><button data-time="86399">23:59:59</button></div>
+  </div>
+  <button type="button" data-time="36467">Sample</button>
+  <button type="button" data-time="86395">Last 5 seconds</button>
+</div>
+<nav aria-label="Select clock"><button aria-pressed="true">All four</button><button>Porcelain</button><button>Meridian</button><button>Regulator</button><button>Signal</button></nav>
+<section id="collection" aria-label="Unta clock designs">
+  <article><button class="face" aria-label="Enlarge Porcelain"></button><div class="caption"><h2>Porcelain</h2>
+    <p>The short hand gives the hour. The long hand and red sweep share sixty marks. The top reads 10<sub>12</sub>, or twelve. The sun appears from 06:00 to 18:00.</p></div></article>
+  <article><button class="face" aria-label="Enlarge Meridian"></button><div class="caption"><h2>Meridian</h2>
+    <p>The gold pointer circles the dial once a day, from midnight at the bottom through noon at the top. The center counts seconds from midnight in Unta.</p></div></article>
+  <article><button class="face" aria-label="Enlarge Regulator"></button><div class="caption"><h2>Regulator</h2>
+    <p>The fan shows the first two digits of the count in 50<sub>12</sub> steps. The three dials give the remaining digits. From left to right they advance every 144, 12 and 1 seconds.</p></div></article>
+  <article><button class="face" aria-label="Enlarge Signal"></button><div class="caption"><h2>Signal</h2>
+    <p>Read hours, minutes and seconds from top to bottom. Each row pairs two Unta digits with a hand showing progress through the day, hour or minute.</p></div></article>
+</section>
+<details open>
+  <summary>Unta numerals</summary>
+  <div id="key"></div>
+  <p class="note">A day holds 4,2000<sub>12</sub> seconds, or 86,400 in decimal. The small upright triangle separates groups of four digits. A and B stand for ten and eleven in the comparison below the native symbols. These clocks follow local wall time and reset at midnight.</p>
+</details>
+</main>
+<script>
+const UntaPaths = {"numerals":["M249 288V276L231 257V82L179 30V161H90V82L38 30V161H20V173L59 211H88L99 201H170L179 209V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V197L182 189H87L76 199H71L44 173H50V66L78 94V173H191V66Z","M249 288V276L231 257V82L179 30V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V66Z","M249 288V276L231 257V82L179 30V161H20V173L59 211H88L99 201H170L179 209V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V197L182 189H87L76 199H71L44 173H191V66Z","M249 288V276L231 257V82L179 30V66H20V78L59 117H88L99 106H170L179 115V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V103L182 94H87L76 105H71L44 78H191V66Z","M249 288V276L231 257V82L179 30V66H20V78L59 117H88L99 106H170L179 115V161H20V173L59 211H88L99 201H170L179 209V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V197L182 189H87L76 199H71L44 173H191V103L182 94H87L76 105H71L44 78H191V66Z","M20 288H249V276L231 257V82L179 30V66H20V78L59 117H88L99 106H170L179 115V240L170 248H99L90 240V209L99 201H144L172 173V161H20V173L38 191V257L20 276ZM219 269 225 276H44L50 269V179L44 173H148L132 189H87L78 197V252L87 260H182L191 252V103L182 94H87L76 105H71L44 78H191V66L219 94Z","M20 288H249V276L231 257V82L179 30V240L170 248H99L90 240V209L99 201H144L172 173V161H20V173L38 191V257L20 276ZM219 269 225 276H44L50 269V179L44 173H148L132 189H87L78 197V252L87 260H182L191 252V66L219 94Z","M249 288V276L231 257V82L179 30V66H20V78L38 97V161H20V173L48 201H144L172 173V161H90V115L99 106H170L179 115V240L170 248H99L88 237H59L20 276V288ZM219 94V269L225 276H44L71 249H76L87 260H182L191 252V103L182 94H87L78 103V173H148L132 189H60L44 173H50V85L44 78H191V66Z","M20 288H249V276L231 257V82L179 30V240L170 248H99L90 240V82L38 30V257L20 276ZM219 269 225 276H44L50 269V66L78 94V252L87 260H182L191 252V66L219 94Z","M20 288H249V276L231 257V82L179 30V240L170 248H99L90 240V209L99 201H144L172 173V161H90V82L38 30V161H20V173L38 191V257L20 276ZM219 269 225 276H44L50 269V179L44 173H50V66L78 94V173H148L132 189H87L78 197V252L87 260H182L191 252V66L219 94Z","M20 288H249V276L231 257V82L179 30V240L170 248H99L90 240V191L109 173V161H90V115L99 106H144L172 78V66H20V78L38 97V161H20V173L38 191V257L20 276ZM219 269 225 276H44L50 269V179L44 173H50V85L44 78H148L132 94H87L78 103V173H85L78 179V252L87 260H182L191 252V66L219 94Z","M20 288H249V276L231 257V82L179 30V240L170 248H99L90 240V209L99 201H144L172 173V161H90V115L99 106H144L172 78V66H20V78L38 97V161H20V173L38 191V257L20 276ZM219 269 225 276H44L50 269V179L44 173H50V85L44 78H148L132 94H87L78 103V173H148L132 189H87L78 197V252L87 260H182L191 252V66L219 94Z"],"group":"M62 95Q64 91 79.5 63.5Q95 36 117 0H63H9Q30 36 45 63.5Q60 91 62 95ZM63 16H91Q80 35 72 49.0Q64 63 62 65Q61 63 53.5 49.0Q46 35 35 16Z","signature":["M347 402Q368 402 389.5 394.0Q411 386 428.5 368.0Q446 350 457.5 322.0Q469 294 469 254Q469 203 450.5 170.5Q432 138 405.5 112.0Q379 86 350 61.0Q321 36 301 0Q301 38 315.5 67.5Q330 97 347.5 126.0Q365 155 379.5 188.0Q394 221 394 268Q394 296 388.5 314.5Q383 333 375 344.5Q367 356 359 361.0Q351 366 347 366Q324 366 311.5 339.0Q299 312 289.5 271.0Q280 230 271.5 183.0Q263 136 247.5 95.0Q232 54 207 27.0Q182 0 141 0Q124 0 103.5 6.0Q83 12 64 28.0Q45 44 32.5 73.0Q20 102 20 147Q20 198 36 229.0Q52 260 76.5 285.0Q101 310 131 336.0Q161 362 189 402Q189 364 174.5 334.5Q160 305 142.5 276.0Q125 247 110.5 213.5Q96 180 96 134Q96 106 101.5 87.5Q107 69 114.5 57.5Q122 46 129.5 41.0Q137 36 142 36Q160 36 172 50.5Q184 65 192 87.0Q200 109 204.5 135.5Q209 162 211 186.5Q213 211 213.5 230.0Q214 249 214 257Q214 271 212.5 290.0Q211 309 211 326Q211 352 218.5 367.0Q226 382 235.5 390.0Q245 398 255.5 400.0Q266 402 272 402Q266 394 264.5 386.0Q263 378 263.5 371.5Q264 365 266 360.0Q268 355 270 354Q279 377 303 389.5Q327 402 347 402ZM40 148Q40 117 47 95.5Q54 74 64.5 60.0Q75 46 87 38.5Q99 31 108 28Q98 40 87 67.5Q76 95 76 133Q76 171 86 202.5Q96 234 108.5 258.0Q121 282 133 299.0Q145 316 150 325Q135 309 116 294.0Q97 279 80 259.5Q63 240 51.5 213.5Q40 187 40 148ZM186 39Q204 46 216 70.5Q228 95 237 128.0Q246 161 253.5 199.0Q261 237 269 271.5Q277 306 287 333.0Q297 360 312 372Q305 370 298 363.5Q291 357 285 348.5Q279 340 275 331.5Q271 323 269 317Q259 326 252 344.5Q245 363 250 379Q228 371 228 325Q228 314 230 296.0Q232 278 232 256Q232 233 230.5 202.5Q229 172 224.5 140.5Q220 109 210.5 81.5Q201 54 186 39ZM339 76Q354 92 373 107.5Q392 123 409 142.5Q426 162 437.5 188.5Q449 215 449 254Q449 285 442 306.0Q435 327 424.5 341.0Q414 355 402.5 363.0Q391 371 381 374Q392 362 403 334.5Q414 307 414 269Q414 231 404 199.5Q394 168 381 143.5Q368 119 355.5 102.0Q343 85 339 76Z","M195 59Q198 57 207 51.5Q216 46 225 35.5Q234 25 241.5 9.5Q249 -6 249 -27Q249 -48 239.5 -70.5Q230 -93 213.5 -111.0Q197 -129 173 -140.5Q149 -152 121 -152Q96 -152 77 -141.0Q58 -130 45.5 -114.5Q33 -99 26.5 -82.5Q20 -66 20 -54Q20 -34 32 -17.5Q44 -1 58 -1Q72 -1 77.5 -9.5Q83 -18 84 -20Q80 -26 73.5 -38.5Q67 -51 67 -68Q67 -100 86.5 -114.5Q106 -129 127 -129Q138 -129 150.5 -123.0Q163 -117 173 -105.0Q183 -93 189.5 -76.0Q196 -59 196 -37Q196 -4 177 17.5Q158 39 139 47Q139 52 146 57.0Q153 62 161 72Q169 80 175 93.5Q181 107 181 121Q181 137 175.5 149.0Q170 161 162.5 168.5Q155 176 147 179.5Q139 183 133 183Q111 183 101.5 171.0Q92 159 87 145Q84 138 78.5 129.0Q73 120 60 120Q55 120 46 124.0Q37 128 37 142Q37 149 43 160.0Q49 171 60.5 181.0Q72 191 89 198.0Q106 205 129 205Q154 205 171.5 196.0Q189 187 200.5 173.5Q212 160 217 145.0Q222 130 222 119Q222 91 210.5 76.5Q199 62 195 59ZM62 137Q66 137 68.5 141.5Q71 146 74 153.0Q77 160 80 166.5Q83 173 88 178Q77 176 66 166.5Q55 157 55 146Q55 143 56.5 140.0Q58 137 62 137ZM55 -95Q47 -67 51.5 -50.0Q56 -33 63 -22Q59 -18 54.5 -19.5Q50 -21 46 -25.5Q42 -30 39.5 -37.0Q37 -44 37 -51Q37 -68 43 -79.5Q49 -91 55 -95ZM203 -92Q210 -91 219.5 -72.5Q229 -54 230 -30.5Q231 -7 218.5 17.0Q206 41 169 55Q196 73 203 93.5Q210 114 206.5 131.0Q203 148 193.5 160.0Q184 172 178 173Q186 161 191 146.5Q196 132 195 116.0Q194 100 186 84.0Q178 68 159 53Q181 42 193.5 25.0Q206 8 211 -11.5Q216 -31 213.5 -52.0Q211 -73 203 -92Z","M213 91Q206 91 198.5 96.5Q191 102 191 116Q191 128 196 134.5Q201 141 201 150Q201 158 190.5 167.0Q180 176 166 176Q143 176 123 157.5Q103 139 103 98Q103 78 109.5 63.0Q116 48 125 37.0Q134 26 142.5 19.5Q151 13 154 11Q154 9 148 3Q113 -20 102.5 -49.0Q92 -78 92 -107Q92 -151 110.5 -178.0Q129 -205 153 -221.0Q177 -237 200 -243.0Q223 -249 231 -250Q226 -253 216 -254.5Q206 -256 201 -256Q176 -256 144.5 -242.0Q113 -228 85.5 -204.0Q58 -180 39 -147.5Q20 -115 20 -78Q20 -41 42 -17.5Q64 6 88 14Q85 15 75 20.5Q65 26 54.5 36.5Q44 47 36 63.0Q28 79 28 100Q28 116 36.5 134.0Q45 152 60.5 168.0Q76 184 98 194.5Q120 205 146 205Q168 205 186.5 198.0Q205 191 218.5 180.5Q232 170 240 157.0Q248 144 248 132Q248 113 238 102.0Q228 91 213 91ZM70 -105Q70 -61 87.5 -32.0Q105 -3 121 6Q107 3 93 -3.5Q79 -10 68 -20.5Q57 -31 50 -45.0Q43 -59 43 -76Q43 -108 54.5 -129.5Q66 -151 83 -165Q75 -152 72.5 -137.0Q70 -122 70 -105ZM81 95Q80 121 92 146.5Q104 172 124 181Q110 179 96.5 171.5Q83 164 72.5 152.5Q62 141 56 127.5Q50 114 50 99Q50 81 58.5 67.0Q67 53 78 43.0Q89 33 100 27.0Q111 21 117 20Q97 34 89.5 55.0Q82 76 81 95ZM209 120Q209 116 210.5 112.5Q212 109 217 109Q221 109 225.5 114.0Q230 119 230 127Q230 134 227.5 143.0Q225 152 220 155Q218 138 213.5 132.0Q209 126 209 120Z","M224 165Q224 157 234.5 136.5Q245 116 245 87Q245 61 236 39.5Q227 18 213.5 1.5Q200 -15 182.5 -24.0Q165 -33 149 -33Q140 -33 132 -31.5Q124 -30 119 -25Q125 -25 136.5 -20.5Q148 -16 160 -4.5Q172 7 181 27.5Q190 48 190 80Q190 117 175 143.5Q160 170 137 170Q122 170 111 162.0Q100 154 92.5 141.5Q85 129 81 114.0Q77 99 77 85Q77 53 89.5 32.0Q102 11 129 4Q118 0 104 0Q91 0 76 4.5Q61 9 48.5 19.0Q36 29 28 46.0Q20 63 20 89Q20 110 28.5 130.5Q37 151 52.5 167.5Q68 184 90 194.5Q112 205 138 205Q154 205 170 201.0Q186 197 197 189Q198 190 203.5 191.0Q209 192 215.5 192.5Q222 193 228.5 191.5Q235 190 239 186Q237 184 230.5 178.5Q224 173 224 165ZM60 84Q60 128 79.5 154.0Q99 180 118 186Q106 185 92 178.0Q78 171 66.5 158.5Q55 146 47 128.5Q39 111 39 88Q39 68 48.5 49.5Q58 31 73 26Q65 37 62.5 52.0Q60 67 60 84ZM191 6Q203 17 216 38.0Q229 59 229 88Q229 114 218.5 132.5Q208 151 208 165Q208 169 209.5 172.0Q211 175 213 177Q206 177 196 172Q189 176 178 181.0Q167 186 153 186Q174 181 191 151.5Q208 122 208 78Q208 50 202.5 33.0Q197 16 191 6ZM153 94Q158 94 162 96Q164 97 164 99Q163 92 159 88Q152 77 134 77Q119 77 111.5 83.0Q104 89 104 94Q104 99 112.5 103.5Q121 108 129 108Q133 108 139.5 101.0Q146 94 153 94ZM117 93Q117 89 127 87.0Q137 85 142 88Q134 90 131 94.0Q128 98 125 98Q123 98 120 96.5Q117 95 117 93Z"],"origins":[0,430,667,915]};
+
+/* All drawing coordinates are in the dial plane. Every clock accepts the same
+   integer, the number of local wall-clock seconds from midnight. */
+function makeUntaClock(art, variant, tag) {
+  const fix = v => +v.toFixed(4);
+  const tau = Math.PI*2;
+  const el = (name,attrs,body='') => '<'+name+' '+attrs+'>'+body+'</'+name+'>';
+  const repeat = (size,fn) => Array.from({length:size},(_,i)=>fn(i)).join('');
+  const shift = (x,y) => 'translate('+fix(x)+' '+fix(y)+')';
+  const rot = a => 'rotate('+fix(a)+')';
+  const group = (tf,body,more='') => el('g','transform="'+tf+'" '+more,body);
+  const at = (x,y,body,more='') => group(shift(x,y),body,more);
+  const turn = (a,body,more='') => group(rot(a),body,more);
+  const uid = key => tag+'-'+key;
+  const ref = key => 'url(#'+uid(key)+')';
+  const r = (key,body) => '<g data-part="'+key+'">'+body+'</g>';
+  const fade = (o,body) => el('g','opacity="'+o+'"',body);
+  const draw = (fill,stroke,width) => 'fill="'+fill+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+width+'"':'');
+  const path = (d,c='none',stroke,width=1,extra='') => '<path d="'+d+'" '+draw(c,stroke,width)+' '+extra+'/>';
+  const disk = (x,y,rad,c='none',stroke,width=1) => '<circle cx="'+fix(x)+'" cy="'+fix(y)+'" r="'+fix(rad)+'" '+draw(c,stroke,width)+'/>';
+  const ring = (rad,color,weight=1) => disk(0,0,rad,'none',color,weight);
+  const box = (x,y,w,h,rad,c='none',stroke,width=1) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" '+draw(c,stroke,width)+'/>';
+  const ray = (x,y,x2,y2,c,w=1) => path('M'+fix(x)+' '+fix(y)+'L'+fix(x2)+' '+fix(y2),'none',c,w);
+  const mark = (a,r1,r2,color,w) => turn(a,ray(0,-r1,0,-r2,color,w));
+  const xy = (a,dist) => [fix(Math.sin(a*tau/360)*dist),fix(-Math.cos(a*tau/360)*dist)];
+  const rim = (a,rad,body) => at(...xy(a,rad),body);
+  const arc = (a,b,radius) => 'M'+xy(a,radius).join(' ')+'A'+radius+' '+radius+' 0 '+(b-a>180?1:0)+' 1 '+xy(b,radius).join(' ');
+  const sweep = (a,b,rad,c,w) => path(arc(a,b,rad),'none',c,w);
+  const gradient = (id,colors,type='') => {
+    const kind = type==='rad'?'radialGradient':'linearGradient';
+    const settings = type==='rad'?'cx="42%" cy="32%" r="70%"':type==='y'?'x2="0" y2="1"':type==='x'?'x2="1" y2="0"':'x2="0.84" y2="1"';
+    return el(kind,'id="'+uid(id)+'" '+settings,colors.split(' ').map((c,i,cs)=>'<stop offset="'+fix(i/(cs.length-1))+'" stop-color="'+c+'"/>').join(''));
+  };
+  const sun = (rad,c,count=12) => disk(0,0,rad*.53,c)+repeat(count,i=>mark(i*360/count,rad*.7,rad,c,rad*.107));
+  // Draw the opaque lunar disk after all sky marks. Its lit limb and the
+  // projected half-ellipse of the terminator share two antipodal tips.
+  const moon = (size,lit,shadow,limb) => group('rotate(-35) scale('+size/60+')',
+    disk(0,0,60,shadow,limb,1.3)+
+    path('M0 -60A60 60 0 0 0 0 60A32 60 0 0 1 0 -60Z',lit),'data-lunar-disk=""');
+  const star = (size,c) => group('scale('+fix(size/10)+')',path('M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11Z',c));
+  const ct = (key,content) => el('g','id="'+uid(key)+'"',content);
+  // Use the exact outside paths as the silhouette. The original hollow glyph
+  // supplies the edge, with a separate tint confined to the interior.
+  const glyphDefs = art.numerals.map((d,i) => ct('d'+i,
+      path(d.slice(0,d.indexOf('M',1)),'var(--core)')+path(d,'var(--edge)'))).join('')+
+      ct('sep',path(art.group,'var(--edge)'))+
+      ct('word',art.signature.map((d,i)=>at(art.origins[i],0,path(d,'currentColor'))).join(''));
+  const use = (id,x=0) => '<use href="#'+uid(id)+'" x="'+x+'"/>';
+  const signature = (x,y,w,color) => group(shift(x,y)+' scale('+w/1140+' '+(-w/1140)+') translate(-590 -73)',use('word'),'color="'+color+'"');
+  const digits = (n,length=1) => Math.floor(n).toString(12).toUpperCase().padStart(length,'0');
+  const count = n => {const d=digits(n,5);return d[0]+','+d.slice(1);};
+  function num(s,x,y,height,edge,core='none',spacing=18,key='') {
+    let off = 0;
+    const shapes = [...s].map(ch=>{
+      const sep = ch===',';
+      const u = use(sep?'sep':'d'+parseInt(ch,12),sep?off-9:off-20);
+      off+=(sep?108:229)+spacing;
+      return u;
+    }).join('');
+    const tf=shift(x,y)+' scale('+(height/258)+' '+(-height/258)+') translate('+(-(off-spacing)/2)+' -159)';
+    return group(tf,shapes,'style="--edge:'+edge+';--core:'+core+'"'+(key?' data-counter="'+key+'"':''));
+  }
+  const medallion = (radius,light,dark) => disk(0,0,radius,dark)+disk(0,0,radius*.86,light)+disk(0,0,radius*.55,dark)+disk(0,0,radius*.22,light);
+  const gold = ref('gold'), rimGold=ref('rimGold');
+  let defs = glyphDefs+gradient('gold','#a8752f #fbe6a7 #cd9549 #885728 #e4b970 #fff0b8 #b58146')+
+    gradient('rimGold','#8f622c #edc27b #fff1ba #be864a #efd495 #a16930 #f3ca86 #ffedb5 #a77539','x');
+  function porcelain() {
+    const ink='#152f48',edge='#0a233e',line='#ae8347',cream='#fbf5e5',red='var(--unta-accent,#ba3426)';
+    defs+=gradient('paper','#fffef6 #fcf7ea #f9f3e6 #f4e9d5 #e5d3b4','rad')+
+      gradient('blued','#112641 #285272 #254567 #101c34','x')+
+      gradient('lip','#091a2e #31607d #0b2037 #142d40 #405e71 #102436');
+    let s=disk(0,0,486,ref('lip'),edge,2)+ring(481,gold,4)+ring(473,ink,5)+
+      ring(466,rimGold,9)+disk(0,0,461,ref('paper'),edge,2)+ring(451,line,1.5)+ring(443,ink,2)+ring(412,ink,2.1);
+    s+=repeat(60,i=>turn(6*i,i%5===0?
+      path('M-6 -443H6L4 -412H-4Z',ink)+disk(0,-427.5,3.7,cream):
+      ray(0,-443,0,-412,ink,2.6)));
+    s+=repeat(12,i=>rim(i*30,398,disk(0,0,5.7,line)+disk(-1,-1,2.7,'#e8bf6c'))+
+      rim(i*30,344,num(digits(i||12),0,0,i?71:66,edge,'#50708a',17)));
+    s+=ring(281,line,1)+ring(277,line,.95)+repeat(12,i=>rim(15+i*30,279,disk(0,0,4,cream,line,1.4)));
+    // Rose-engine ellipses on the inner ground. Keep the signature field clear.
+    s+=fade(.23,repeat(72,i=>turn(5*i,path('M0 -272C39 -262 58 -235 0 -197C-58 -235 -39 -262 0 -272Z','none',line,1.15))));
+    s+=ring(191,line,.95)+signature(0,-139,135,ink);
+    s+=at(0,135,ray(-106,0,-50,0,line,1.6)+ray(50,0,106,0,line,1.6)+disk(-46,0,2.6,line)+disk(46,0,2.6,line)+
+       ring(37,ink,1.3)+ring(33,line,1)+el('g','data-day="sun"',sun(24,line))+el('g','data-day="moon" style="display:none"',moon(23,ink,'#e4d9c1',line)));
+    function hand(len,wide,hole) {
+      const v=len-(wide?54:65);
+      const d='M0 '+(-len)+'L'+(wide?9:6)+' '+(-v-hole+2)+'A'+(hole+8)+' '+(hole+8)+' 0 0 1 '+(wide?10:7)+' '+(-v+hole)+
+        'L'+(wide?16:10)+' -44Q'+(wide?17:10)+' -27 9 -15L9 3L0 15L-9 3L-9 -15Q'+(wide?-17:-10)+' -27 '+(wide?-16:-10)+' -44L'+(wide?-10:-7)+' '+(-v+hole)+
+        'A'+(hole+8)+' '+(hole+8)+' 0 0 1 '+(wide?-9:-6)+' '+(-v-hole+2)+'Z M0 '+(-v-hole)+'a'+hole+' '+hole+' 0 1 0 0 '+(2*hole)+'a'+hole+' '+hole+' 0 1 0 0 '+(-2*hole)+'Z';
+      return path(d,ref('blued'),edge,2,'fill-rule="evenodd"')+
+        ray(-3,-44,-3,-v+hole+9,'#8cabc0',1.9)+disk(0,-v,hole+2,'none','#b58849',2.3);
+    }
+    s+=r('hour',hand(265,true,18))+r('minute',hand(411,false,13));
+    s+=r('second',path('M0 -437L2.6 -385L2.6 86H-2.6L-2.6 -385Z',red)+disk(0,77,12,red)+disk(0,77,6.8,cream));
+    return s+medallion(23,gold,ink)+disk(0,0,6,red);
+  }
+  function meridian() {
+    const deep='#08172e',blue='#102947',sand='#f6d598',ivory='#ffefc9',goldInk='#cfa867';
+    const accent='var(--unta-accent,#ffb957)';
+    defs+=gradient('sky','#1a4263 #102d51 #0a1d39 #07152c','rad')+
+      gradient('edge','#030b19 #1a3857 #061426 #0a1a30 #26435e #061225')+
+      gradient('sunlight','#fff7cb #f4c66e #ed9b41','y')+gradient('dusk','#285071 #19395c #141c39 #0d1430','y')+
+      gradient('earthshine','#284363 #162c4a #0a1931','x')+gradient('moonlight','#fff1bd #f8d897 #e5b76a','x');
+    let s=disk(0,0,486,ref('edge'),'#030d20',2.4)+ring(480,gold,4)+ring(470,gold,1.75)+
+      disk(0,0,465,deep,goldInk,2)+ring(455,goldInk,1.2)+ring(432,goldInk,1.2);
+    s+=repeat(144,i=>mark(2.5*i,455,i%6?i%3?444:437:432,i%6?goldInk:ivory,i%6?i%3?1.7:2.7:4.3));
+    s+=repeat(24,h=>{
+      const a=180+h*15;
+      return rim(a,392,num(digits(h),0,0,h%6?35:37,ivory,h%6?'#edc98f':'#fff2cd',22))+
+        turn(a+7.5,path('M0 -398L3.5 -392L0 -386L-3.5 -392Z',goldInk));
+    });
+    s+=ring(351,goldInk,1.65)+disk(0,0,347,ref('sky'),goldInk,1.4);
+    s+=sweep(-90,90,337,'#bd9557',7)+sweep(90,270,337,'#6289a9',7)+ring(327,goldInk,1.3);
+    s+=repeat(24,i=>mark(15*i,332,342,deep,2.3));
+    // Upper vault and lower celestial hemisphere meet at the seconds cartouche.
+    s+=disk(0,0,311,ref('dusk'),goldInk,1.2)+ring(305,goldInk,.9);
+    s+=fade(.65,repeat(61,i=>{
+      const a=i*3-90;
+      const x=Math.sin(a*tau/360),y=-Math.cos(a*tau/360);
+      const outer=71*y+Math.sqrt(300**2-71**2*x*x);
+      const p=i%6===0?114:i%2===0?119:135;
+      return at(0,-71,mark(a,p,outer-(i%2?8:1),sand,i%6===0?2.2:1));
+    }));
+    s+=at(0,-71,sweep(-90,90,105,goldInk,1.5)+sweep(-90,90,100,goldInk,1.2)+
+       repeat(25,i=>turn(i*7.5-90,path(i%2?'M-4 -49L0 -77L4 -49Z':'M-5 -47L0 -96L5 -47Z',sand)))+
+       path('M-43 0A43 43 0 0 1 43 0Z',ref('sunlight')));
+    s+=fade(.52,repeat(5,i=>sweep(105,255,139+i*38,'#7896b2',1)));
+    let seed=4724;const plotted=[];
+    const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    for(let i=0;i<230;i++){
+      const x=random()*578-289,y=random()*210+82;
+      if(x*x+y*y<294*294 && Math.hypot(x,y-183)>73 && Math.hypot(x-30,y-140)>39) {
+        const size=random()*1.65+.55, hue=random()>.32?'#93aec5':ivory; if(plotted.some(([a,b])=>Math.hypot(x-a,y-b)<6)||[[167,132],[120,207],[237,105]].some(([a,b])=>Math.hypot(Math.abs(x)-a,y-b)<16))continue; plotted.push([x,y]);s+=disk(x,y,size,hue);
+      }
+    }
+    s+=at(62,106,star(12,ivory));
+    for(const sign of [-1,1]) {
+      s+=at(167*sign,132,star(12,ivory))+at(120*sign,207,star(9,sand))+at(237*sign,105,star(7,sand));
+    }
+    s+=at(0,183,moon(60,ref('moonlight'),ref('earthshine'),'#738ba4'));
+    s+=path('M-302 -70H302L318 0L302 70H-302L-318 0Z',deep,goldInk,2);
+    s+=ray(-295,-61,295,-61,sand,.95)+ray(-295,61,295,61,sand,.95);
+    s+=num('0,0000',0,0,79,ivory,'#d6ac67',25,'day');
+    s+=at(-260,0,star(13,sand))+at(260,0,star(13,sand));
+    s+=r('day',path('M0 -352L18 -331L0 -311L-18 -331Z',accent,'#3e2614',2.5)+disk(0,-334,7.7,deep)+disk(0,-334,3,ivory)+
+      path('M0 -431L-8 -445H8Z',accent));
+    return s;
+  }
+  function regulator() {
+    const base='#082f2e',mid='#124e48',dark='#032721',brass='#c69658',bright='#ffe7b3',cream='#fff2d5';
+    const accent='var(--unta-accent,#ff7252)';
+    defs+=gradient('case','#051c19 #245249 #092924 #3a6957 #09241f')+
+      gradient('verdigris','#186055 #114d47 #0d403c #0a302e','rad')+
+      gradient('lace','#f1e2be #fff3d4 #f9eac3 #e4cfa6','rad');
+    const bevel=(w,h,z,c,st,sw)=>{
+      const x=w/2,y=h/2;
+      return path('M'+(z-x)+' '+(-y)+'H'+(x-z)+'L'+x+' '+(z-y)+'V'+(y-z)+'L'+(x-z)+' '+y+'H'+(z-x)+'L'+(-x)+' '+(y-z)+'V'+(z-y)+'Z',c,st,sw);
+    };
+    let s=bevel(936,902,100,ref('case'),dark,3)+bevel(922,888,96,'none',gold,5)+
+      bevel(900,866,91,ref('verdigris'),gold,3)+bevel(888,854,88,'none',brass,1.35);
+    const fan=path(arc(-82,82,365)+'L0 0Z',dark,brass,3)+sweep(-82,82,357,brass,1.4)+repeat(2,i=>rim(i?78.5:-78.5,330,star(9,brass)))+
+      sweep(-82,82,308,brass,1.25)+sweep(-82,82,226,brass,1.25);
+    let scale=fan;
+    for(let k=0;k<5;k++){
+      scale+=sweep(-75+k*36+.24,Math.min(75,-75+(k+1)*36)-.24,350,k%2?brass:bright,7);
+    }
+    scale+=repeat(50,i=>{
+      const a=i*3-73.5;
+      return mark(a,339,i%6?i%3?321:313:308,i%6?bright:cream,i%6?2.5:5.5)+
+       (i%6===0?rim(a,267,num(digits(i,2),0,0,29,cream,bright,25)):'');
+    });
+    scale+=repeat(2,k=>sweep(-82,82,125+7*k,brass,1.15));
+    scale+=fade(.65,repeat(50,i=>mark(-73.5+i*3,134,i%6===0?220:160,brass,1.25)));
+    scale+=r('blocks',path('M0 -346L8 -309L-8 -309Z M0 -224L6 -44L13 -18L0 0L-13 -18L-6 -44Z',accent,dark,1.4)+ray(0,-174,0,-66,bright,1.8));
+    scale+=medallion(24,gold,dark);
+    s+=at(0,-37,scale);
+    for (let i of [-1,1]){
+      s+=group('scale('+i+' 1)',repeat(3,j=>ray(146+32*j,-28-13*j,411,-28-13*j,brass,j===0?3:1.4))+
+        path('M204 45H381L397 61L381 77H204L188 61Z','none',brass,1.5)+ray(205,61,379,61,brass,1.2)+
+        path('M374 61L362 55V67Z',brass));
+    }
+    s+=box(-166,11,332,100,12,base,brass,2.6)+box(-160,17,320,88,7,dark,brass,1)+num('0,0000',0,61,53,cream,'#cbac76',25,'day');
+    s+=repeat(3,i=>{
+      
+      const x=281*(i-1);
+      let sub=disk(0,0,135,dark,brass,2)+disk(0,0,130,ref('lace'),gold,5)+ring(119,dark,1.5);
+      sub+=repeat(12,j=>mark(30*j,119,108,mid,j%3===0?5:3)+rim(j*30,89,num(digits(j),0,0,27,dark,'#275b4b')));
+      sub+=ring(64,brass,1.4)+ring(59,brass,.85);
+      sub+=r('low'+i,path('M0 -65L8 -24L6 27H-6L-8 -24Z',i===2?'#b33523':mid,dark,1.6)+path('M0 -55L0 -9H-5Z',i===2?accent:'#41897a'));
+      sub+=medallion(12,gold,dark);
+      return at(x,270,sub);
+    });
+    s+=repeat(2,i=>at(i?140.5:-140.5,270,path('M0 -68L9 -50L0 -32L-9 -50ZM0 68L9 50L0 32L-9 50Z',brass)));
+    return s;
+  }
+  function signal() {
+    const night='#202327',white='#fff9e8',orange='var(--unta-accent,#ee512e)';
+    const palettes=[[night,white,'#545656',orange],[white,night,'#dad7c9',orange],[orange,night,'#be4229',white]];
+    const bounds=box(-452,-453,904,906,85,night);
+    defs+=el('clipPath','id="'+uid('window')+'"',bounds);
+    let rows='';
+    for(let j=0;j<3;j++){
+      const [bg,ink,muted,hot]=palettes[j];
+      const ticks=j===0?24:60, major=j===0?2:5;
+      let dial=disk(0,0,124,bg,ink,2.8);
+      dial+=repeat(ticks,i=>mark(i*360/ticks,116,i%major===0?94:104,ink,i%major===0?6:3.2));
+      dial+=r('pulse'+j,path('M0 -94L10 -70H-10Z',hot)+ray(0,-77,0,0,ink,9)+disk(0,-77,6,hot));
+      dial+=disk(0,0,14,ink)+disk(0,0,6,hot);
+      const row=box(-453,-151.1,906,302.2,0,bg)+at(257,0,dial)+
+        num('00',-125,0,201,ink,['#c4c6ba','#53575a','#453031'][j],49,'time'+j)+
+        repeat(j+1,i=>box(-395,-(j*29+19)/2+29*i,31,19,2,hot));
+      rows+=at(0,-302+302*j,row);
+    }
+    return el('g','clip-path="'+ref('window')+'"',rows);
+  }
+  const designs=[porcelain,meridian,regulator,signal];
+  const names=['Porcelain','Meridian','Regulator','Signal'];
+  const face=designs[variant]();
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="'+names[variant]+'"><title>'+names[variant]+'</title><defs>'+defs+'</defs>'+at(500,500,face)+'</svg>';
+  function mount(host) {
+    host.innerHTML=svg;
+    const root=host.firstElementChild;
+    const fixed = {};
+    for(const p of root.querySelectorAll('[data-part]')) fixed[p.dataset.part]=p;
+    const counters = [...root.querySelectorAll('[data-counter]')].map(g=>[g.dataset.counter,[...g.querySelectorAll('use')]]);
+    const daytime = root.querySelector('[data-day="sun"]'), night = root.querySelector('[data-day="moon"]');
+    function rotate(part,deg){fixed[part].setAttribute('transform',rot(deg));}
+    function update(seconds){
+      const t=Math.max(0,Math.min(Math.floor(seconds),86399)), hh=Math.floor(t/3600),mm=Math.floor(t/60)%60,ss=t%60;
+      const values={day:count(t),time0:digits(hh,2),time1:digits(mm,2),time2:digits(ss,2)};
+      for(const [key,nodes] of counters) {
+        [...values[key]].forEach((ch,i)=>{
+          const url='#'+uid(ch===','?'sep':'d'+parseInt(ch,12));
+          if(nodes[i].getAttribute('href')!==url) nodes[i].setAttribute('href',url);
+        });
+      }
+      if(variant===0){
+        rotate('hour',t%43200/120);
+        rotate('minute',t%3600/10);
+        rotate('second',ss*6);
+        const day=hh>=6 && hh<18;
+        daytime.style.display=day?'':'none';
+        night.style.display=day?'none':'';
+      } else if(variant===1) {
+        rotate('day',t/240-180);
+      } else if(variant===2) {
+        rotate('blocks',Math.floor(t/1728)*3-73.5);
+        for(let j=0;j<3;j++)rotate('low'+j,(Math.floor(t/12**(2-j))%12)*30);
+      } else {
+        rotate('pulse0',t/240);
+        rotate('pulse1',t%3600/10);
+        rotate('pulse2',ss*6);
+      }
+      root.setAttribute('aria-label',names[variant]+' at '+[hh,mm,ss].map(k=>String(k).padStart(2,'0')).join(':')+' local time, '+values.day+' seconds since midnight in base twelve');
+    }
+    return update;
+  }
+  return mount;
+}
+
+/* Expand SVG references in still artwork for editors without SVG 2 or custom properties. */
+function nativeSnapshot(svg){
+  const result=svg.cloneNode(true);
+  const ids=new Map([...result.querySelectorAll('defs>g')].map(n=>[n.id,n]));
+  for(const use of result.querySelectorAll('use')){
+    const source=ids.get(use.getAttribute('href').slice(1)).cloneNode(true);
+    source.removeAttribute('id');
+    source.setAttribute('transform','translate('+(use.getAttribute('x')||0)+' 0)');
+    const holder=use.parentNode;
+    for (const item of source.querySelectorAll('[fill]')){
+      const fill=item.getAttribute('fill');
+      if(fill==='var(--edge)' || fill==='var(--core)')item.setAttribute('fill',holder.style.getPropertyValue(fill.slice(4,-1)));
+      if(fill==='currentColor')item.setAttribute('fill',holder.getAttribute('color'));
+    }
+    use.replaceWith(source);
+  }
+  ids.forEach(node=>node.remove());
+  for(const item of result.querySelectorAll('g[style]')) {
+    if(item.style.display==='none')item.remove();
+    else item.removeAttribute('style');
+  }
+  for(const item of result.querySelectorAll('[fill],[stroke]')){
+    for(const attr of ['fill','stroke']){
+      const val=item.getAttribute(attr);
+      if(val?.startsWith('var(--unta-accent,'))item.setAttribute(attr,val.split(',')[1].slice(0,-1));
+    }
+  }
+  return new XMLSerializer().serializeToString(result);
+}
+
+const names=['Porcelain','Meridian','Regulator','Signal'];
+const get=id=>document.getElementById(id);
+const clocks=[...document.querySelectorAll('article')];
+const tabs=[...document.querySelectorAll('nav button')];
+const update=clocks.map((article,i)=>makeUntaClock(UntaPaths,i,'dial'+i)(article.querySelector('.face')));
+const sample=36467;
+let current=sample,mode='pause',epoch=0,origin=0,focus=-1;
+const range=get('time');
+const pad=n=>String(n).padStart(2,'0');
+function show(n) {
+  current=n;
+  const time=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(pad).join(':');
+  const d=n.toString(12).toUpperCase().padStart(5,'0');
+  get('civil').textContent=time;
+  get('elapsed').innerHTML=d[0]+','+d.slice(1)+'<sub>12</sub>';
+  range.value=n;
+  range.setAttribute('aria-valuetext',time);
+  update.forEach(draw=>draw(n));
+}
+function run(){
+  if(mode==='pause')return;
+  const d=new Date();
+  const t=mode==='live'?3600*d.getHours()+60*d.getMinutes()+d.getSeconds():(origin+Math.floor((performance.now()-epoch)/1000))%86400;
+  if(t!==current)show(t);
+}
+function choose(next){
+  mode=next;epoch=performance.now();origin=current;
+  get('now').setAttribute('aria-pressed',mode==='live');
+  get('play').setAttribute('aria-pressed',mode==='play');
+  get('play').textContent=mode==='play'?'Pause':'Play';
+  run();
+}
+get('now').onclick=()=>choose(mode==='live'?'pause':'live');
+get('play').onclick=()=>choose(mode==='play'?'pause':'play');
+range.oninput=()=>{choose('pause');show(+range.value)};
+document.querySelectorAll('button[data-time]').forEach(btn=>btn.onclick=()=>{
+  choose('pause');show(+btn.dataset.time);
+  if(current===86395)choose('play');
+});
+function select(index){
+  focus=index;
+  get('collection').classList.toggle('focus',index!==-1);
+  clocks.forEach((article,i)=>{
+    article.hidden=index!==-1 && i!==index;
+    article.querySelector('.face').setAttribute('aria-label',index===i?'Show all faces':'Enlarge '+names[i]);
+  });
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',index===i-1));
+}
+tabs.forEach((button,j)=>button.onclick=()=>select(j-1));
+clocks.forEach((article,i)=>{
+ const btn=article.querySelector('.face');
+ btn.onclick=()=>select(focus===i?-1:i);
+ const a=document.createElement('a');
+ a.textContent='Save this face as SVG';a.href='#';
+ a.onclick=ev=>{
+   ev.preventDefault();
+   const body=nativeSnapshot(btn.firstElementChild);
+   const url=URL.createObjectURL(new Blob([body],{type:'image/svg+xml;charset=utf-8'}));
+   const dest=document.createElement('a');
+   dest.download=names[i]+' '+get('civil').textContent.replaceAll(':','-')+'.svg';
+   dest.href=url;dest.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ };
+ const actions=document.createElement('div');actions.className='files';actions.append(a);article.lastElementChild.append(actions);
+});
+get('signature').innerHTML='<svg viewBox="0 0 1160 680" fill="currentColor"><g transform="translate(0 412) scale(1 -1)">'+UntaPaths.signature.map((d,i)=>'<path transform="translate('+UntaPaths.origins[i]+' 0)" d="'+d+'"/>').join('')+'</g></svg>';
+get('key').innerHTML=UntaPaths.numerals.map((d,i)=>'<div><svg aria-hidden="true" viewBox="0 0 229 258"><path fill="currentColor" transform="translate(-20 288) scale(1 -1)" d="'+d+'"/></svg><span>'+i+(i>9?' / '+(i===10?'A':'B'):'')+'</span></div>').join('');
+show(sample);choose('live');setInterval(run,120);
+</script>
+</body>
+</html>

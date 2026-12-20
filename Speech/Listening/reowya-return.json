@@ -1,0 +1,65 @@
+{
+  "audioSha256": "75fa35a67ccece036bd02fa026538ad970eddcdd81abd85e7d2988145de97dc9",
+  "bookSha256": "9b400718f0c1e1ec4ea0d17cabe84ae3c5e977b4a93255bf00be641046567c1f",
+  "contextRange": [
+    254880,
+    274080
+  ],
+  "rateHz": 24000,
+  "samples": 296459,
+  "selection": {
+    "cues": [
+      3
+    ],
+    "durationMs": 80.0,
+    "endMs": 11060.0,
+    "pcmSha256": "56615ade93bd6fe89eed054e2c6dd3d9096aac02ed018f44919ca2663061eca9",
+    "rateHz": 24000,
+    "sampleRange": [
+      263520,
+      265440
+    ],
+    "samples": 1920,
+    "startMs": 10980.0,
+    "wordEstimates": [
+      {
+        "cue": 3,
+        "estimated": true,
+        "modelInput": "ɾˈiːowjɑ.",
+        "sampleRange": [
+          256572,
+          280859
+        ],
+        "word": "rēowya"
+      }
+    ]
+  },
+  "take": "door",
+  "viewRange": [
+    252000,
+    280859
+  ],
+  "windowMs": 10,
+  "wordEstimates": [
+    {
+      "cue": 3,
+      "estimated": true,
+      "modelInput": "ˈeɪɛlmjuː",
+      "sampleRange": [
+        241956,
+        256572
+      ],
+      "word": "āel’mū"
+    },
+    {
+      "cue": 3,
+      "estimated": true,
+      "modelInput": "ɾˈiːowjɑ.",
+      "sampleRange": [
+        256572,
+        280859
+      ],
+      "word": "rēowya"
+    }
+  ]
+}

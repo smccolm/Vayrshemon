@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import shutil
 import unittest
-import uuid
+import tempfile
 from PySide6.QtCore import QCoreApplication,QEvent
 from PySide6.QtWidgets import QApplication
 from tools.m0.synthetic import make_font
@@ -18,8 +18,11 @@ APP=QApplication.instance() or QApplication([])
 
 class BundledFontTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'.local/test-bundled-fonts'/uuid.uuid4().hex
-        shutil.copytree(ROOT/'schemas',self.root/'schemas');shutil.copytree(ROOT/'data',self.root/'data')
+        self.root=Path(self.enterContext(tempfile.TemporaryDirectory()))
+        shutil.copytree(ROOT/'schemas',self.root/'schemas')
+        for folder in ('runtime-fonts','book-fonts','orthography'):
+            shutil.copytree(ROOT/'data'/folder,self.root/'data'/folder)
+        shutil.copy2(ROOT/'data/fonts.json',self.root/'data/fonts.json')
         self.book=FileSession(self.root,recovery=False)
 
     def tearDown(self):

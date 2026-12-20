@@ -89,7 +89,6 @@ try {
     Invoke-Python $environmentPython @('-c',
         "import pathlib, struct, sys; print(sys.version); assert sys.version_info[:2] == (3, 12) and struct.calcsize('P') == 8, 'Expected Python 3.12, 64-bit; rename .venv and rerun setup'; assert sys.prefix != sys.base_prefix and pathlib.Path(sys.prefix).resolve() == pathlib.Path(sys.argv[1]).resolve(), 'Interpreter does not belong to this project environment'",
         $environmentPath)
-    Invoke-Python $environmentPython @('-m', 'tools.verify_runtime_fonts')
     Invoke-Python $environmentPython @('-m', 'ensurepip', '--upgrade', '--default-pip')
     $wheelArguments = @()
     if ($env:VAYRSHEMON_WHEELHOUSE) {
@@ -100,6 +99,8 @@ try {
     Invoke-Python $environmentPython (@('-m', 'pip', '--require-virtualenv', 'install',
         '--disable-pip-version-check', '--no-input', '--only-binary=:all:', '-r', 'requirements/requirements-m14.txt') + $wheelArguments)
     Invoke-Python $environmentPython @('-m', 'pip', '--disable-pip-version-check', 'check')
+    # The publication check opens each static face with the pinned fontTools.
+    Invoke-Python $environmentPython @('-m', 'tools.verify_runtime_fonts')
     Invoke-Python $environmentPython @('-c', 'import jsonschema_rs; jsonschema_rs.Draft202012Validator(dict(type=''object''), offline=True).validate({}); print(''Native book validation accelerator ready'')')
     if (!(Test-Path -LiteralPath (Join-Path $environmentPath 'Scripts\pythonw.exe') -PathType Leaf)) {
         throw 'The windowless Python launcher is missing from .venv. Repair the Python 3.12 installation, then rerun setup.bat.'

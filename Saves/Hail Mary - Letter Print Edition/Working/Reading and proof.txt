@@ -1,0 +1,40 @@
+Hail Mary in Vayrshemon
+20 December 2026
+
+This sheet follows the traditional English Catholic prayer. The engraved
+salutation is the opening of the text and is read once. See the two native
+pages in Four-column for the script, Transliteration 7, construction gloss
+and English. The spelling of each name follows the KJV 285 name witness.
+The prayer uses Mari for Mary the mother of Jesus and Yeshūa for her son.
+
+Luke 1:28 gives the salutation, the familiar singular and the wording for
+the Lord's presence. John 1:14 gives plesten i farprod, full of grace.
+The two clauses from Luke 1:42 both end in prodfāwim’na rēowya. The name
+of the child is in apposition to the fruit of the womb. The imperative
+follows 1 Thessalonians 5:25. Lym refers to the several people praying,
+each with an hour of death. Kom rē’ne is the optative assent, So may it be.
+The ledger gives the exact sources, native character slots and analyses.
+This is a new translation. The wording has not had independent review.
+
+Print at actual size on one US Letter sheet. The 600 dpi PNG and PDF use
+the same one-page layout. The PDF draws the body as vector outlines and
+retains the engraved greeting at its original resolution.
+
+The nine-line version keeps both blessings whole. A trial with each blessing
+in two lines made their shared predicate a separate line twice. The chosen
+setting follows the double rules and diamond corners of the KJV Printing 2
+Revelation opening, with a new Latin cross and matching marks beside Amen.
+Each line was inspected at native resolution. The narrowest clearance
+between lines exceeds 10 points. Reader and Workbench agreed in all tested
+views even with legacy Windows book fonts masked. See print-checks.json.
+In a 600 dpi Poppler rendering the nine ink boxes agreed within one pixel.
+The 14 extra threshold pixels beyond the two-pixel comparison tolerance
+were at the two outer tips of the hairlines beside Amen, seven on each side.
+
+To repeat the checks use the project virtual environment with the repository
+root on PYTHONPATH. The scripts in this folder are translate.py for the
+aligned manuscript and source checks, print_prayer.py for the print edition
+and verify_print.py for the pixel comparison. The print script uses the
+project's VAYRSHEMON_PDF_LIBS option for ReportLab. The last script uses
+Poppler and the reports of tools.book_font_proof with --full and
+--without-windows-fonts. The Forge import leaves its parent archive intact.

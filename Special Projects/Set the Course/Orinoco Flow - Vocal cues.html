@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Orinoco Flow · Vocal cues</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#122f39;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1180px,93%);margin:2.4rem auto 4rem}header{border-bottom:1px solid #a5b9b9;padding-bottom:1.4rem}
+h1,h2,p{margin:0}h1{font:normal clamp(2.4rem,6vw,4rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.35rem 0 .7rem}h2{font-size:1.1rem}
+.kicker{color:#82622b;font-size:.77rem;letter-spacing:.15em;font-weight:bold;text-transform:uppercase}
+a{color:#0a6269} .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.4rem 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;min-height:3.6rem}.top h2{margin-right:auto}
+textarea{width:100%;min-height:24rem;resize:vertical;display:block;padding:1rem;border-radius:.5rem;border:1px solid #adc1c0;color:#152e36;background:#fffefa;font:15px/1.6 ui-monospace,Consolas,monospace}
+textarea[readonly]{background:#102f39;color:#fbfaf2}textarea[readonly]::placeholder{color:#bdd3d7}
+button{border:1px solid #1f6666;font:inherit;font-size:.92rem;color:#185957;background:transparent;border-radius:.4rem;padding:.45rem .95rem;cursor:pointer}
+button.primary{background:#14575b;color:white}button:disabled{opacity:.5;cursor:default}button:enabled:hover{box-shadow:0 0 0 2px #86b6b6}
+.note{font-size:.9rem;color:#416069;margin:.6rem 0}#status[data-error=true]{color:#933f1b}#map{border-top:2px solid #236565;margin:1rem 0 1.3rem}
+.row{display:grid;grid-template-columns:5rem 7rem auto;gap:.6rem;padding:.85rem .25rem;border-bottom:1px solid #c9d7d4}
+.row time{font-variant-numeric:tabular-nums;font-weight:650}.lines{color:#775521;font-size:.92rem}.row strong{font-weight:620}.row p{color:#416069;font-size:.94rem;margin-top:.25rem}
+@media(max-width:740px){.pair{grid-template-columns:1fr}textarea{min-height:15rem}.row{grid-template-columns:4rem auto}.row div{grid-column:1/-1}main{margin-top:1.2rem}}
+</style>
+<main>
+<header>
+<div class="kicker">Vocal score &nbsp; / &nbsp; 3:43 video edit</div>
+<h1>Orinoco Flow</h1>
+<p>Paste the 36 lines from your lyric sheet in the order shown in the <a href="https://www.youtube.com/watch?v=LTrk4X9ACtw" target="_blank" rel="noreferrer">official video description</a>. Include the repeated lines. The sheet adds cues locally and keeps every sung word in place.</p>
+</header>
+<div class="pair">
+<section>
+<div class="top"><h2><label for="source">Your lyrics</label></h2><button id="clear">Clear</button></div>
+<textarea id="source" autocomplete="off" spellcheck="false" placeholder="Paste the lyric lines here, without the title or credits. Blank lines are fine."></textarea>
+<p class="note" id="status" aria-live="polite">No lyrics are saved or sent anywhere by this page.</p>
+</section>
+<section>
+<div class="top"><h2><label for="result">Annotated lyrics</label></h2><button class="primary" id="copy" disabled>Copy</button><button id="save" disabled>Save .txt</button></div>
+<textarea id="result" readonly spellcheck="false" placeholder="The complete lyrics with bracketed performance cues will appear here."></textarea>
+<p class="note" id="feedback" aria-live="polite">The copy contains no timestamps, line numbers or commentary.</p>
+</section>
+</div>
+<h2>Listening guide</h2>
+<p class="note">Times are approximate. Count the first sung line as line 1. Parentheses mark the two high answers that overlap the lead. The final refrain comes forward on line 32.</p>
+<div id="map"></div>
+<p class="note">Vocal arrangement notes · 17 December 2026 · For the same test, keep the <a href="Style.txt">style prompt</a> fixed. Suno v6-mini · Female · Auto duration · Normal variety · Weirdness 50% · Style influence 50% · Personalization off · No reference audio.</p>
+</main>
+<script>
+const score = [
+ ['0:00',0,0,'Intro | Eight bars of clipped pizzicato chords, low plucked replies','Strike each chord together. Leave clear gaps with a long, soft decay.'],
+ ['0:16',1,4,'Verse | Warm female lead doubled in unison, light even syllables','Let the short opening requests bounce. Lengthen the last vowel of each line.'],
+ ['0:33',0,0,'Interlude | Paired wordless female voices trade with piano runs','Let the piano finish each phrase in the space the singers leave.'],
+ ['0:53',0,0,'Break | Brief silence, then one deep timpani stroke','Clear the space just before the first refrain.'],
+ ['0:55',5,8,'Chorus | Stacked female voices, three short calls per line','Keep the rhythm buoyant. Let the lower voices sustain in the gaps.'],
+ ['1:11',9,12,'Verse | Closely doubled lead, lilting place names, soft strings','Let the rhyming names fall on the accents. Keep consonants together.'],
+ ['1:28',0,0,'Interlude | Return of paired wordless voices and rippling piano','Repeat the first exchange in the same register.'],
+ ['1:48',13,15,'Bridge | Drop the plucks, hushed chant recedes, soft metallic ticks','Pull each repetition farther into the distance. Keep a low vowel underneath.'],
+ ['2:00',0,0,'Wordless choir | Low closed vowel opens into a rising ah, cut to silence','Let the harmony swell into the pause. The exact start of the vowel is flexible.'],
+ ['2:16',16,19,'Chorus | Timpani downbeat, pizzicato returns, full female harmony','Restore the opening pulse immediately. Keep each group of three calls distinct.'],
+ ['2:33',20,23,'Verse | Flowing lead, airy high harmony widening above','Carry the longer lines across the pulse as the horizon widens.'],
+ ['2:49',24,25,'Lead | Light rhythmic unison, shorten the last phrase','The shorter phrase makes room for a second melodic line.'],
+ ['2:55',26,26,'High choir | Answer above the lead, sustain across its return','Let the lead re-enter before the last high vowel dies away.'],
+ ['2:58',27,29,'Lead | Re-enter under the high voices, names clear and close','Keep the same lead melody moving through the two longer lines and the short reply.'],
+ ['3:05',30,30,'High choir | Repeat the overlapping answer','Let line 31 enter under the end of this call.'],
+ ['3:08',31,31,'Lead | Short final reply beneath the choir','Hand the foreground to the high voices.'],
+ ['3:10',32,36,'Final chorus | High refrain in front, low sustained vowels between calls','Keep all five lines. Gradually thin the plucked accompaniment.'],
+ ['3:29',0,0,'Outro | Wordless female choir alone, slow changing chords, long hall decay','Release the pulse. Let the last chord ring to the end.']
+];
+function annotate(raw) {
+ const lines=raw.split(/\r\n?|\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return {text:'',msg:'No lyrics are saved or sent anywhere by this page.'};
+ if(lines.length!==36)return {error:true,text:'',msg:lines.length+' of 36 nonblank lines. Check for headings, missing repeats or extra line breaks.'};
+ const norm=s=>s.toLowerCase().replace(/[^a-z\u00c0-\u024f]+/g,'');
+ for(const group of [[5,6,7,8,16,17,18,19,26,30,32,33,34,35,36],[13,14,15],[25,29,31]]){
+  const mismatch=group.find(n=>norm(lines[n-1])!==norm(lines[group[0]-1]));
+  if(mismatch)return {error:true,text:'',msg:'Check lines '+group[0]+' and '+mismatch+'. They repeat in the video description. Check the line breaks before copying.'};
+ }
+ const blocks=score.map(([,first,last,tag])=>{
+  const block=['['+tag+']'];
+  for(let n=first;n&&n<=last;n++){
+   let s=lines[n-1];
+   if((n===26||n===30)&&!/^\(.*\)$/.test(s))s='('+s+')';
+   block.push(s);
+  }
+  return block.join('\n');
+ });
+ return {text:blocks.join('\n\n'),msg:'All 36 lines are in place. The repeated lines match the video layout. No words were added to the sung lines.'};
+}
+const byId=id=>document.getElementById(id);
+const src=byId('source'),dest=byId('result'),copy=byId('copy'),save=byId('save'),statusLine=byId('status'),feedback=byId('feedback');
+for(const [time,a,b,tag,note] of score){
+ const row=document.createElement('div');row.className='row';
+ const timeCell=document.createElement('time'),lineCell=document.createElement('span'),cell=document.createElement('div'),nameCell=document.createElement('strong'),explain=document.createElement('p');
+ timeCell.textContent='~'+time;lineCell.className='lines';lineCell.textContent=!a?'No words':a===b?'Line '+a:'Lines '+a+'–'+b;
+ nameCell.textContent='['+tag+']';explain.textContent=note;cell.append(nameCell,explain);row.append(timeCell,lineCell,cell);byId('map').append(row);
+}
+function update(){
+ const r=annotate(src.value);dest.value=r.text;statusLine.textContent=r.msg;statusLine.dataset.error=String(!!r.error);
+ copy.disabled=save.disabled=!r.text;
+ feedback.textContent=(r.text?r.text.length+' characters. ':'')+'The copy contains no timestamps, line numbers or commentary.';
+}
+src.addEventListener('input',update);
+byId('clear').onclick=()=>{src.value='';update();src.focus()};
+copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText(dest.value);feedback.textContent='Annotated lyrics copied.'}
+ catch{dest.focus();dest.select();feedback.textContent='Text selected. Press Ctrl+C or Command+C to copy.'}
+};
+save.onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dest.value],{type:'text/plain;charset=UTF-8'}));a.download='Orinoco Flow - Annotated lyrics.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+update();
+</script>
+</html>

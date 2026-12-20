@@ -3,7 +3,7 @@ from collections import Counter,defaultdict
 import json
 
 from tools.conventional_reference import part,print_part,write_json
-from tools.dictionary_rows import filing_initial
+from tools.dictionary_rows import collate, filing_initial
 from tools.reciprocal_publication import digit
 from tools.semantic_neighbours import BOOK,Words,dictionary,normalize,readings,tokens
 from tools.vayrshemon_thesaurus import read_families
@@ -126,12 +126,23 @@ def groups(nodes,lang):
 
 
 def thesaurus_articles(nodes,lang,work):
-    families=groups(nodes,lang)
+    families=groups([n for n in nodes if not n.get('galileoHead')],lang)
+    from tools.galileo_reference import GROUPS, table
+    cited={r['registerKeys'][0]:(n['id'],r) for n in nodes for r in n['reads'] if r['id'].startswith('galileo-')}
+    original_heads=sorted({i for family in families for i,_ in family['members']})
+    if cited:
+        for title,analysis,keys in table(GROUPS):
+            members=[cited[k] for k in keys.split()]
+            assert len({i for i,_ in members})==len(members)>=2
+            families.append(dict(title=title,native=lang.compile(analysis)['text'],
+                                 kind='Galileo word choices',members=members))
     by_member=defaultdict(list)
     for k,f in enumerate(families,1):
         for i,r in f['members']:by_member[i].append(k)
-    heads=sorted(by_member)
-    locator={i:j//1600+1 for j,i in enumerate(heads)}
+    from bisect import bisect_left
+    boundaries=[collate(nodes[i]['form']) for i in original_heads[1599:-1:1600]]
+    heads=sorted(by_member,key=lambda i:collate(nodes[i]['form']))
+    locator={i:1+bisect_left(boundaries,collate(nodes[i]['form'])) for i in heads}
     lookup=lang.compile('see:imp')['text'].strip('.')
     compare=lang.compile('compare:imp')['text'].strip('.')
     narrower=lang.compile('small:m part of meaning')['text'].strip('.')
@@ -142,6 +153,9 @@ def thesaurus_articles(nodes,lang,work):
         examples=sum(len(f['members']) for f in families),byEvidence=counts))
     batch=[]
     for i in heads:
+        if batch and locator[batch[0][0]]!=locator[i]:
+            yield batch
+            batch=[]
         head=nodes[i]['form'];roman=nodes[i]['roman'];section='letter-'+str(ord(filing_initial(head)))
         rows=[];printed=[];refs=[]
         def row(key,kind,text,gloss,en):
@@ -163,7 +177,13 @@ def thesaurus_articles(nodes,lang,work):
                     printed.extend([print_part(key,head,'definition',d),print_part(key+'x',head,'example',r['example'])])
                 else:
                     row(key,'definition',d,r['gloss'],term['roman']+' · '+en)
-                    row(key+'x','example',r['example'],r['exampleGloss'],r['exampleEnglish'])
+                    citation=' '+' '.join(r['references']) if r['id'].startswith('galileo-') else ''
+                    row(key+'x','example',r['example'],r['exampleGloss'],r['exampleEnglish']+citation)
+                    if r.get('definitionNumbers'):
+                        prefix=len(term['form'])+2
+                        printed[-2]['numberSpans']=[[a+prefix,b+prefix] for a,b in r['definitionNumbers']]
+                    if r.get('exampleNumbers'):
+                        printed[-1]['numberSpans']=r['exampleNumbers']
         for offset in range(0,len(refs),3):
             targets=refs[offset:offset+3]
             native=', '.join(nodes[h]['form']+' ('+digit(locator[h])+', '+digit(k)+')' for k,h in targets)
@@ -172,7 +192,4 @@ def thesaurus_articles(nodes,lang,work):
                 roman+' · See '+trans+'.')
         assert rows
         batch.append((i,rows,printed))
-        if len(batch)==1600:
-            yield batch
-            batch=[]
     if batch:yield batch

@@ -1,0 +1,551 @@
+{
+  "frame": [
+    1440,
+    720
+  ],
+  "projection": "20 px/mm, orthographic, 80 mm from ground, centre (720,360) in image edge coordinates.",
+  "crop": "On the 2000 px exported Meridian, x=280, y=640, width=1440, height=720. Scale the 1774 x 887 study to the reference size for comparison.",
+  "method": "Distance to strongest colour gradient within 8 px either side of the silhouette, every 3 px on the six straight sides. Rim and cast shadow may also yield maxima. The mesh defines the boundary.",
+  "comparisons": {
+    "model": {
+      "sha256": "3cb54639e31acc52135e443fd3ea7f4fa5998d880722bec4dab005761f953695",
+      "samples": 880,
+      "medianPeakOffsetPx": 6.25,
+      "p95PeakOffsetPx": 7.25,
+      "depth": {
+        "support": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Dial": 49
+          },
+          "camera_z": 80.0,
+          "blender_z_ratio": 1.0200265781079931,
+          "reference_estimated_z_ratio": 1.078193125226471,
+          "redraw_estimated_z_ratio": 1.0647537186564018
+        },
+        "top": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 1.015557259038233,
+          "redraw_estimated_z_ratio": 1.0133726691488283
+        },
+        "bottom": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.047311520615556,
+          "redraw_estimated_z_ratio": 1.026942698929112
+        },
+        "face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.0,
+          "redraw_estimated_z_ratio": 1.0
+        },
+        "right_face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.041142420599466,
+          "redraw_estimated_z_ratio": 1.0149704781992996
+        },
+        "left": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.84900665283203,
+          "blender_z_ratio": 1.0053510305412832,
+          "reference_estimated_z_ratio": 0.9991474883150827,
+          "redraw_estimated_z_ratio": 1.0139044262653212
+        },
+        "right": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.88065338134766,
+          "blender_z_ratio": 1.0057545368437344,
+          "reference_estimated_z_ratio": 1.0321832645036215,
+          "redraw_estimated_z_ratio": 1.0141536285027615
+        },
+        "top_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 0.9956432558437668,
+          "redraw_estimated_z_ratio": 1.013133835232585
+        },
+        "bottom_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.06404852134942,
+          "redraw_estimated_z_ratio": 1.0315432608051138
+        },
+        "roll": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.45657348632812,
+          "blender_z_ratio": 1.0003473772917197,
+          "reference_estimated_z_ratio": 1.0069504491482077,
+          "redraw_estimated_z_ratio": 1.0087430324700293
+        }
+      },
+      "normals": {
+        "support": {
+          "render_z_ratio": 1.078193125226471,
+          "redraw_z_ratio": 1.0647537186564018,
+          "ratio_change": -0.013439406570069146,
+          "normal_angle_deg": 1.749251860829364
+        },
+        "top": {
+          "render_z_ratio": 1.015557259038233,
+          "redraw_z_ratio": 1.0133726691488283,
+          "ratio_change": -0.00218458988940462,
+          "normal_angle_deg": 19.53988329536179
+        },
+        "bottom": {
+          "render_z_ratio": 1.047311520615556,
+          "redraw_z_ratio": 1.026942698929112,
+          "ratio_change": -0.02036882168644416,
+          "normal_angle_deg": 2.76144100508442
+        },
+        "face": {
+          "render_z_ratio": 1.0,
+          "redraw_z_ratio": 1.0,
+          "ratio_change": 0.0,
+          "normal_angle_deg": 5.726134117827818
+        },
+        "right_face": {
+          "render_z_ratio": 1.041142420599466,
+          "redraw_z_ratio": 1.0149704781992996,
+          "ratio_change": -0.026171942400166293,
+          "normal_angle_deg": 1.2794072570199015
+        },
+        "left": {
+          "render_z_ratio": 0.9991474883150827,
+          "redraw_z_ratio": 1.0139044262653212,
+          "ratio_change": 0.014756937950238469,
+          "normal_angle_deg": 12.53823234213958
+        },
+        "right": {
+          "render_z_ratio": 1.0321832645036215,
+          "redraw_z_ratio": 1.0141536285027615,
+          "ratio_change": -0.01802963600086005,
+          "normal_angle_deg": 10.8199825486089
+        },
+        "top_corner": {
+          "render_z_ratio": 0.9956432558437668,
+          "redraw_z_ratio": 1.013133835232585,
+          "ratio_change": 0.01749057938881815,
+          "normal_angle_deg": 17.28151126652113
+        },
+        "bottom_corner": {
+          "render_z_ratio": 1.06404852134942,
+          "redraw_z_ratio": 1.0315432608051138,
+          "ratio_change": -0.032505260544306136,
+          "normal_angle_deg": 15.346201028793686
+        },
+        "roll": {
+          "render_z_ratio": 1.0069504491482077,
+          "redraw_z_ratio": 1.0087430324700293,
+          "ratio_change": 0.0017925833218215281,
+          "normal_angle_deg": 13.58305706776518
+        }
+      }
+    },
+    "study": {
+      "sha256": "1343b74c927a3de43b9f2b98955eea9f52f2101ff1f2a837b153ddbd3d43e20f",
+      "samples": 880,
+      "medianPeakOffsetPx": 5.25,
+      "p95PeakOffsetPx": 7.25,
+      "depth": {
+        "support": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Dial": 49
+          },
+          "camera_z": 80.0,
+          "blender_z_ratio": 1.0200265781079931,
+          "reference_estimated_z_ratio": 1.078193125226471,
+          "redraw_estimated_z_ratio": 1.0658098273103123
+        },
+        "top": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 1.015557259038233,
+          "redraw_estimated_z_ratio": 1.024546386031655
+        },
+        "bottom": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.047311520615556,
+          "redraw_estimated_z_ratio": 1.0371537139023448
+        },
+        "face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.0,
+          "redraw_estimated_z_ratio": 1.0
+        },
+        "right_face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.041142420599466,
+          "redraw_estimated_z_ratio": 1.0287985427069972
+        },
+        "left": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.84900665283203,
+          "blender_z_ratio": 1.0053510305412832,
+          "reference_estimated_z_ratio": 0.9991474883150827,
+          "redraw_estimated_z_ratio": 1.0027240576317198
+        },
+        "right": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.88065338134766,
+          "blender_z_ratio": 1.0057545368437344,
+          "reference_estimated_z_ratio": 1.0321832645036215,
+          "redraw_estimated_z_ratio": 1.033450941278657
+        },
+        "top_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 0.9956432558437668,
+          "redraw_estimated_z_ratio": 1.0100785267985006
+        },
+        "bottom_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.06404852134942,
+          "redraw_estimated_z_ratio": 1.0459024141377034
+        },
+        "roll": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.45657348632812,
+          "blender_z_ratio": 1.0003473772917197,
+          "reference_estimated_z_ratio": 1.0069504491482077,
+          "redraw_estimated_z_ratio": 1.0163568959129796
+        }
+      },
+      "normals": {
+        "support": {
+          "render_z_ratio": 1.078193125226471,
+          "redraw_z_ratio": 1.0658098273103123,
+          "ratio_change": -0.012383297916158664,
+          "normal_angle_deg": 2.889143231983624
+        },
+        "top": {
+          "render_z_ratio": 1.015557259038233,
+          "redraw_z_ratio": 1.024546386031655,
+          "ratio_change": 0.008989126993422136,
+          "normal_angle_deg": 8.059515380878647
+        },
+        "bottom": {
+          "render_z_ratio": 1.047311520615556,
+          "redraw_z_ratio": 1.0371537139023448,
+          "ratio_change": -0.010157806713211315,
+          "normal_angle_deg": 8.717347187299369
+        },
+        "face": {
+          "render_z_ratio": 1.0,
+          "redraw_z_ratio": 1.0,
+          "ratio_change": 0.0,
+          "normal_angle_deg": 3.259648841241631
+        },
+        "right_face": {
+          "render_z_ratio": 1.041142420599466,
+          "redraw_z_ratio": 1.0287985427069972,
+          "ratio_change": -0.012343877892468713,
+          "normal_angle_deg": 4.544694336255168
+        },
+        "left": {
+          "render_z_ratio": 0.9991474883150827,
+          "redraw_z_ratio": 1.0027240576317198,
+          "ratio_change": 0.0035765693166370793,
+          "normal_angle_deg": 10.905430579071629
+        },
+        "right": {
+          "render_z_ratio": 1.0321832645036215,
+          "redraw_z_ratio": 1.033450941278657,
+          "ratio_change": 0.0012676767750354756,
+          "normal_angle_deg": 9.74530677241789
+        },
+        "top_corner": {
+          "render_z_ratio": 0.9956432558437668,
+          "redraw_z_ratio": 1.0100785267985006,
+          "ratio_change": 0.014435270954733848,
+          "normal_angle_deg": 5.67354991313233
+        },
+        "bottom_corner": {
+          "render_z_ratio": 1.06404852134942,
+          "redraw_z_ratio": 1.0459024141377034,
+          "ratio_change": -0.01814610721171661,
+          "normal_angle_deg": 14.487030399240629
+        },
+        "roll": {
+          "render_z_ratio": 1.0069504491482077,
+          "redraw_z_ratio": 1.0163568959129796,
+          "ratio_change": 0.00940644676477187,
+          "normal_angle_deg": 7.624585744507888
+        }
+      }
+    },
+    "final": {
+      "sha256": "33d94a434365746299a35930d0fb6610a24da465d27ca8a168c556ec9e4fce61",
+      "samples": 880,
+      "medianPeakOffsetPx": 3.75,
+      "p95PeakOffsetPx": 5.25,
+      "depth": {
+        "support": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Dial": 49
+          },
+          "camera_z": 80.0,
+          "blender_z_ratio": 1.0200265781079931,
+          "reference_estimated_z_ratio": 1.078193125226471,
+          "redraw_estimated_z_ratio": 1.0156615042362527
+        },
+        "top": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 1.015557259038233,
+          "redraw_estimated_z_ratio": 0.99636011769093
+        },
+        "bottom": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.047311520615556,
+          "redraw_estimated_z_ratio": 0.9963649125439833
+        },
+        "face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.0,
+          "redraw_estimated_z_ratio": 1.0
+        },
+        "right_face": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.42932891845703,
+          "blender_z_ratio": 1.0,
+          "reference_estimated_z_ratio": 1.041142420599466,
+          "redraw_estimated_z_ratio": 0.9949834060230253
+        },
+        "left": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.84900665283203,
+          "blender_z_ratio": 1.0053510305412832,
+          "reference_estimated_z_ratio": 0.9991474883150827,
+          "redraw_estimated_z_ratio": 0.9934809346127571
+        },
+        "right": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.88065338134766,
+          "blender_z_ratio": 1.0057545368437344,
+          "reference_estimated_z_ratio": 1.0321832645036215,
+          "redraw_estimated_z_ratio": 0.9865230981110213
+        },
+        "top_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.8624038696289,
+          "blender_z_ratio": 1.0055218495063516,
+          "reference_estimated_z_ratio": 0.9956432558437668,
+          "redraw_estimated_z_ratio": 1.000089167442746
+        },
+        "bottom_corner": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.89488220214844,
+          "blender_z_ratio": 1.0059359590361336,
+          "reference_estimated_z_ratio": 1.06404852134942,
+          "redraw_estimated_z_ratio": 0.9934764762406199
+        },
+        "roll": {
+          "hits": 49,
+          "total": 49,
+          "objects": {
+            "Platinum": 49
+          },
+          "camera_z": 78.45657348632812,
+          "blender_z_ratio": 1.0003473772917197,
+          "reference_estimated_z_ratio": 1.0069504491482077,
+          "redraw_estimated_z_ratio": 0.9962045793874987
+        }
+      },
+      "normals": {
+        "support": {
+          "render_z_ratio": 1.078193125226471,
+          "redraw_z_ratio": 1.0156615042362527,
+          "ratio_change": -0.06253162099021825,
+          "normal_angle_deg": 5.836744720312092
+        },
+        "top": {
+          "render_z_ratio": 1.015557259038233,
+          "redraw_z_ratio": 0.99636011769093,
+          "ratio_change": -0.019197141347302882,
+          "normal_angle_deg": 1.841123113511094
+        },
+        "bottom": {
+          "render_z_ratio": 1.047311520615556,
+          "redraw_z_ratio": 0.9963649125439833,
+          "ratio_change": -0.05094660807157281,
+          "normal_angle_deg": 2.1464753398365737
+        },
+        "face": {
+          "render_z_ratio": 1.0,
+          "redraw_z_ratio": 1.0,
+          "ratio_change": 0.0,
+          "normal_angle_deg": 4.93587216259416
+        },
+        "right_face": {
+          "render_z_ratio": 1.041142420599466,
+          "redraw_z_ratio": 0.9949834060230253,
+          "ratio_change": -0.04615901457644067,
+          "normal_angle_deg": 5.2157249679834035
+        },
+        "left": {
+          "render_z_ratio": 0.9991474883150827,
+          "redraw_z_ratio": 0.9934809346127571,
+          "ratio_change": -0.005666553702325605,
+          "normal_angle_deg": 12.095656900745887
+        },
+        "right": {
+          "render_z_ratio": 1.0321832645036215,
+          "redraw_z_ratio": 0.9865230981110213,
+          "ratio_change": -0.04566016639260018,
+          "normal_angle_deg": 11.401595157922253
+        },
+        "top_corner": {
+          "render_z_ratio": 0.9956432558437668,
+          "redraw_z_ratio": 1.000089167442746,
+          "ratio_change": 0.004445911598979113,
+          "normal_angle_deg": 1.9346693478273789
+        },
+        "bottom_corner": {
+          "render_z_ratio": 1.06404852134942,
+          "redraw_z_ratio": 0.9934764762406199,
+          "ratio_change": -0.07057204510880011,
+          "normal_angle_deg": 8.828613244694177
+        },
+        "roll": {
+          "render_z_ratio": 1.0069504491482077,
+          "redraw_z_ratio": 0.9962045793874987,
+          "ratio_change": -0.010745869760709015,
+          "normal_angle_deg": 10.828562861834385
+        }
+      }
+    }
+  }
+}

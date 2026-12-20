@@ -21,6 +21,7 @@ from tools.paradise_lost_working import BOOK, ROOT, SOURCE, WORK
 from tools.shakespeare_collected_pdf import render_duplex
 
 TITLE = 'Paradise Lost'
+LAYOUT_BOOK = ROOT / 'Saves/The Collected Works of William Shakespeare - Letter Print Edition' / sc.DEST.name
 SOURCE_BOOK = BOOK / (BOOK.name + '.vay')
 DEST = ROOT / 'Saves/Paradise Lost - Letter Print Edition'
 STAGE = ROOT / '.local/paradise-lost-print'
@@ -94,14 +95,14 @@ def checked_source(ledger):
 
 class MiltonVolume(LockeVolume):
     def __init__(self, ledger, language, checksum):
-        assert sc.digest(sc.DEST) == sc.read(sc.DEST.parent / 'edition-manifest.json')['nativeSha256']
-        self.state = sc.unpack(sc.read(sc.DEST))['state']
+        assert sc.digest(LAYOUT_BOOK) == sc.read(LAYOUT_BOOK.parent / 'edition-manifest.json')['nativeSha256']
+        self.state = sc.unpack(sc.read(LAYOUT_BOOK))['state']
         old = self.state['printEdition']
         record = next(r for r in old['verses'] if r['id'] == 'nav/contents')
         pages = {p['pageId']: sc.pe.text_of(p) for p in self.state['pages']}
         self.contents_title = ''.join(pages[f['pageId']][f['start']:f['end']] for f in record['fragments'])
         self.prototype = self.state['pages'][0]
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId'] == sc.pe.DRAMA_PUNCT))
+        self.proof = sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition = dict(version=1, layoutVersion=sc.pe.COLLECTED, typography=dict(sc.pe.COMPACT_TYPE),
                             languageVersion=ledger['languageVersion'], sourceSha256=checksum,
                             ledgerSha256=sc.digest(WORK / 'ledger.json'), assets={}, pages={}, verses=[], sections=[])
@@ -313,8 +314,8 @@ def build():
     assert verify(state, ledger, volume.folios) == text_hash
     physical = render_duplex(state, STAGE / PDF, TITLE, use_printed_folios=True)
     sc.write(STAGE / 'edition-manifest.json', dict(
-        title=TITLE, author='John Milton', nativeSha256=sc.digest(STAGE / NATIVE),
-        pdfSha256=sc.digest(STAGE / PDF), layoutReferenceSha256=sc.digest(sc.DEST),
+        title=TITLE, author='John Milton', bookFonts=sc.book_fonts.receipt(state), nativeSha256=sc.digest(STAGE / NATIVE),
+        pdfSha256=sc.digest(STAGE / PDF), layoutReferenceSha256=sc.digest(LAYOUT_BOOK),
         sourceProgressiveSha256=checksum, ledgerSha256=volume.edition['ledgerSha256'],
         englishSourceSha256=ledger['sourceSha256'], sourceWords=ledger['sourceWords'],
         exactNativeUnits=1991, titleUnitsInArtwork=2, sourceUnits=1993,
@@ -337,7 +338,7 @@ def build():
         'The contents page and PDF bookmarks link to all twelve books; their numbers are the printed Unta folios.\n'
         'The approved illustrated title page is embedded intact. The textual frontispiece repeats the final verse passage verbatim.\n'
         'The title and author units appear in the approved artwork; all 1,991 remaining source units match the four-column Vayrshemon exactly and in order.\n'
-        'The progressive manuscript is unchanged. Verification is recorded in the accompanying JSON receipts.\n',
+        'The body follows the reviewed progressive manuscript. Verification is recorded in the accompanying JSON receipts.\n',
         encoding='utf8')
     assert sc.digest(SOURCE_BOOK) == checksum
     print(f'Verified {len(state["pages"])} native pages and {physical} PDF pages.', flush=True)

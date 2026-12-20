@@ -1,0 +1,88 @@
+<div id="lunar-clock-studies">
+  <style>
+    #lunar-clock-studies .dial-field{width:min(100%,480px);padding:8px 0;margin:auto;box-sizing:border-box}
+    #lunar-clock-studies .dial-field svg{display:block;width:100%;height:auto}
+    #lunar-clock-studies .test-time{max-width:528px;margin:12px auto 0;display:grid;gap:6px}
+    #lunar-clock-studies .readings{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px}
+    #lunar-clock-studies .calendar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    #lunar-clock-studies .date-holder{flex:1 1 160px;min-width:0}
+  </style>
+  <div class="viz-carousel viz-dotted-background" aria-label="Lunar clocks">
+    <section data-variant="Meridian">
+      <div class="dial-field" aria-label="Meridian"></div>
+    </section>
+    <section data-variant="Porcelain" hidden>
+      <div class="dial-field" aria-label="Porcelain"></div>
+    </section>
+  </div>
+  <div class="test-time">
+    <div class="readings tabular-nums">
+      <label for="moon-hands"><span id="moon-civil"></span> · <span id="moon-count"></span><sub>12</sub> s</label>
+      <span id="moon-phase"></span>
+    </div>
+    <input class="form-range" aria-label="Local time of day" id="moon-hands" type="range" value="36467" min="0" max="86399" step="1">
+    <div class="calendar">
+      <label class="date-holder"><span class="sr-only">Local date</span><input type="date" class="form-control" id="moon-date" min="1600-01-01" max="2400-12-31"></label>
+      <button id="moon-live" type="button" class="btn" aria-pressed="true">Live</button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+/* SOURCE */
+const root=document.getElementById('lunar-clock-studies');
+const nodes=[...root.querySelectorAll('.dial-field')];
+const draw=nodes.map((node,i)=>makeLunarClock(DialArt,1-i,'lunarFace'+i)(node));
+const control=name=>root.querySelector('#moon-'+name);
+const slider=control('hands'),live=control('live'),dates=control('date');
+let moment=new Date(),realtime=true;
+function display(d){
+  if(!Number.isFinite(d.getTime()))return;
+  moment=d;
+  const seconds=localSecond(d);
+  const n=seconds.toString(12).padStart(5,'0').toUpperCase();
+  const phase=lunarReading(d);
+  control('phase').textContent=phase.label;
+  control('civil').textContent=civilText(seconds);
+  control('count').textContent=n.slice(0,1)+','+n.slice(1);
+  if(dates.value!==dateKey(d))dates.value=dateKey(d);
+  slider.value=String(seconds);
+  slider.setAttribute('aria-valuetext',civilText(seconds));
+  live.setAttribute('aria-pressed',String(realtime));
+  draw.forEach(fn=>fn(seconds,phase));
+}
+function persist(){
+  if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:null,privateContent:{realtime,utc:realtime?null:moment.toISOString()}}).catch(()=>{});
+}
+function read(state){
+  const snap=state?.privateContent;
+  const d=new Date(snap?.utc);
+  realtime=!(snap?.realtime===false&&typeof snap?.utc==='string'&&Number.isFinite(d.getTime())&&d.getFullYear()>=1600&&d.getFullYear()<=2400);
+  display(realtime?new Date():d);
+}
+slider.addEventListener('input',()=>{realtime=false;display(atSecond(dateKey(moment),slider.valueAsNumber))});
+slider.addEventListener('change',persist);
+dates.addEventListener('focus',()=>{realtime=false;live.setAttribute('aria-pressed','false')});
+dates.addEventListener('change',()=>{
+  if(!dates.value||!dates.validity.valid){dates.value=dateKey(moment);return}
+  realtime=false;
+  display(atSecond(dates.value,localSecond(moment)));persist();
+});
+live.addEventListener('click',()=>{realtime=!realtime;display(realtime?new Date():moment);persist()});
+read(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{
+  const data=e.detail?.globals;
+  if(data&&'widgetState' in data)read(data.widgetState);
+});
+setInterval(()=>{if(realtime&&Math.floor(+moment/1000)!==Math.floor(Date.now()/1000))display(new Date())},200);
+if(globalThis.Tweak){
+  nodes.forEach((node,i)=>{
+    const opt={accent:['#ffb957','#ba3426'][i]};
+    const paint=()=>node.style.setProperty('--dial-accent',opt.accent);
+    paint();
+    const panel=new Tweak({container:node,onChange:paint});
+    panel.addColorPicker(opt,'accent',{label:['Day pointer','Seconds hand'][i],reference:'--dial-accent'});
+  });
+}
+})();
+</script>

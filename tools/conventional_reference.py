@@ -14,7 +14,9 @@ from tools.semantic_expansion import WORK as SOURCE, prepare_lang
 
 def edition(kind):
     title='Vayrshemon '+kind.title()
-    root=(Path(os.environ['VAYRSHEMON_DICTIONARY_OUTPUT']) if kind=='dictionary' and os.environ.get('VAYRSHEMON_DICTIONARY_OUTPUT') else ROOT/'Saves'/title)
+    root=Path(os.environ.get('VAYRSHEMON_REFERENCE_OUTPUT', ROOT/'Saves'))/title
+    if kind=='dictionary' and os.environ.get('VAYRSHEMON_DICTIONARY_OUTPUT'):
+        root=Path(os.environ['VAYRSHEMON_DICTIONARY_OUTPUT'])
     return ReferenceEdition(title,'conventional'+kind,root/'Working',ROOT/'.local/conventional-reference'/kind,
         {'print':root/'Letter Print Edition','progressive':root/'Four-Column Progressive Edition'},
         'English definitions, examples and sources' if kind=='dictionary' else 'English meanings, usage distinctions and examples')
@@ -38,6 +40,10 @@ def reference_nodes(kind):
         from tools.riemann_dictionary import extend_nodes
         intake=edition(kind).work/'riemann-senses.json.gz'
         if intake.exists():extend_nodes(nodes,load_gzip(intake))
+    from tools.galileo_reference import INTAKE, extend_nodes as extend_galileo
+    intake=edition('dictionary').work/INTAKE
+    if intake.exists():
+        extend_galileo(nodes,load_gzip(intake),kind)
     return nodes
 
 
@@ -70,7 +76,10 @@ def prepare(kind):
         meta=dict(number=batch,name=f'Volume {batch:02d}',title=native_title,guide=native_guide,heads=len(heads),
                   first=nodes[heads[0]]['roman'],last=nodes[heads[-1]]['roman'],headIDs=heads,headRows=head_rows,
                   rows=len(rows),printParagraphs=len(printed))
-        save_gzip(book.stage/'volumes'/f'{batch:02d}.json.gz',dict(rows=rows,print=printed,meta=meta))
+        ledger=book.stage/'volumes'/f'{batch:02d}.json.gz'
+        contents=dict(rows=rows,print=printed,meta=meta)
+        if not ledger.is_file() or load_gzip(ledger)!=contents:
+            save_gzip(ledger,contents)
         catalogue.append(meta)
     write_json(book.work/'volumes.json',catalogue)
     print(book.title,len(catalogue),'volumes',sum(m['heads'] for m in catalogue),'alphabetical entries',flush=True)
@@ -81,7 +90,7 @@ def dictionary_articles(nodes):
     batch=[]
     # Keep established volume boundaries and public word IDs as new entries
     # file between them. The final volume also takes later chart spellings.
-    original=[n for n in nodes if not n.get('riemannHead')]
+    original=[n for n in nodes if not n.get('riemannHead') and not n.get('galileoHead')]
     boundaries=iter(collate(original[i]['form']) for i in range(1599,len(original)-1,1600))
     boundary=next(boundaries,None)
     for n in sorted(nodes,key=lambda w:collate(w['form'])):
@@ -109,6 +118,13 @@ def dictionary_articles(nodes):
                 printed[-2]['numberSpans']=[[a+len(prefix),b+len(prefix)] for a,b in s['definitionNumbers']]
             if s.get('exampleNumbers'):
                 printed[-1]['numberSpans']=s['exampleNumbers']
+            if witness:=s.get('galileoWitness'):
+                witness_id=key+'gal'
+                rows.append(part(witness_id,section,roman,witness['example'],witness['exampleGloss'],
+                                 witness['exampleEnglish']+' '+' '.join(witness['references'])))
+                printed.append(print_part(witness_id,head,'example',witness['example']))
+                if witness['exampleNumbers']:
+                    printed[-1]['numberSpans']=witness['exampleNumbers']
         batch.append((n['id'],rows,printed))
     if batch:yield batch
 

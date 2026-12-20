@@ -194,6 +194,10 @@ class Composition:
                     line_count+=1
                     if len(story['lines'])+line_count>10000: raise ValueError('TYPESETTING_LINE_LIMIT')
                 shaped.endLayout(); self.layouts.append(shaped)
+                if self.line_metrics and getattr(native.fonts,'publication_fonts',False):
+                    for run in shaped.glyphRuns():
+                        if run.rawFont().familyName() not in native.fonts.by_family or 0 in run.glyphIndexes():
+                            raise ValueError('BOOK_FONT_SUBSTITUTION: '+repr(text[:90]))
                 if not self.line_metrics:
                     for start,length,fmt in fragments:
                         for run in shaped.glyphRuns(start,length,QTextLayout.GlyphRunRetrievalFlag.RetrieveAll): groups.append((block,shaped,run,fmt))

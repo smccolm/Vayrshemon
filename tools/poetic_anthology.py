@@ -1,4 +1,5 @@
 """Compose the complete chronological Poetic Anthology from reviewed source lines."""
+from vayrshemon import book_fonts
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -228,7 +229,7 @@ def build(publish, initial_folios=None, edition_lexicon=False, additional_source
             return compose(stage/'ledger.json',stage/'snapshot.json',stage/TARGET.name,preflight=preflight,
                            source_fallback=SOURCE_FONTS/'NotoSerifTC-Anthology.ttf',
                            other_source_fonts=[SOURCE_FONTS/'NotoSansTamil-Regular.ttf',
-                                               Path(os.environ['WINDIR'])/'Fonts/malgun.ttf', *additional_source_fonts],
+                                               book_fonts.signs_path(), *additional_source_fonts],
                            reuse=measured_edition if 'signature' not in pass_cache else None,pass_cache=pass_cache,
                            folio_workers=folio_workers)
         folios=read(WORK/'source-validation.json').get('entryOpenings',{}) if prior_digest else (initial_folios or {})

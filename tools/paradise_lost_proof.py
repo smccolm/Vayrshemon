@@ -9,8 +9,15 @@ from tools.paradise_lost_working import BOOK,WORK,ROOT,read,write,digest,source_
 from vayrshemon.file_api import FileSession
 from vayrshemon import pages
 
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('--stage',type=Path,help='Verify an unpublished build before installation')
+stage=parser.parse_args().stage
+if stage:
+    WORK=stage.resolve(strict=True)
+
 b=read(WORK/'ledger.json');r=read(WORK/'layout-validation.json');index=read(WORK/'page-index.json')
-native=BOOK/(BOOK.name+'.vay')
+native=(WORK if stage else BOOK)/(BOOK.name+'.vay')
 assert r['sha256']==digest(native)
 assert b['sourceWords']==82597
 assert not b['nextSourceOffset'], 'Proof a complete passage milestone'
@@ -25,10 +32,18 @@ for u in b['units']:actual[u['chapter']]+=len(u['verseLines'])
 completed=[k for k,v in expected.items() if actual[k]==v]
 assert all(actual[k]==expected[k] for k in actual if actual[k]), 'Only issue full-book proof milestones'
 verified_prefixes=[]
-for checkpoint in sorted((WORK/'Milestones').glob('book-*.json')):
+case_review = None
+if (WORK/'capitalization-review.json').exists():
+    from tools.paradise_lost_capitalization import OLD, review
+    case_review = review(WORK)
+    assert case_review==read(WORK/'capitalization-review.json')
+    milestone_units=read(OLD/'ledger.json')['units']
+else:
+    milestone_units=b['units']
+for checkpoint in sorted((BOOK/'Working/Milestones').glob('book-*.json')):
     baseline=read(checkpoint)
     assert len(b['units'])>=baseline['units'], ('MILESTONE_TRUNCATED',checkpoint.name)
-    assert sha256(json.dumps(b['units'][:baseline['units']],sort_keys=True).encode()).hexdigest()==baseline['unitsSha256'], ('PUBLISHED_PREFIX_CHANGED',checkpoint.name)
+    assert sha256(json.dumps(milestone_units[:baseline['units']],sort_keys=True).encode()).hexdigest()==baseline['unitsSha256'], ('PUBLISHED_PREFIX_CHANGED',checkpoint.name)
     verified_prefixes.append(checkpoint.name)
 assert all(u['source'].replace('\u2028','\n')==u['originalSource'] for u in b['units'])
 assert not any('[Abridged]' in u['source'] or '[…]' in u['source'] or '[...]' in u['source'] for u in b['units'])
@@ -62,6 +77,18 @@ for n in target_lines:
     unit=next(u for u in b['units'] if u['sourceLines'][0]<=n<=u['sourceLines'][1])
     spread=next(x for x in index['spreads'] if unit['id'] in x['unitIds'])
     selected.update([spread['leftPage'],spread['rightPage']])
+if case_review:
+    # Historical milestone proofs stay beside the archived first issue.
+    # Inspect each book, both ends and every tight spread in this revision.
+    assert index['spreads']==read(OLD/'page-index.json')['spreads']
+    targets={'pl.00001.001','pl.00009.006','pl.03436.001','pl.04290.001',
+             'pl.07720.001','pl.10183.001',b['units'][-1]['id']}
+    changed={x['unit'] for x in case_review['changes']}
+    for chapter in completed:
+        edited=[x for x in b['units'] if x['chapter']==chapter and x['kind']=='verse' and x['id'] in changed]
+        targets.add(edited[len(edited)//2]['id'])
+    selected={n for spread in index['spreads'] if targets.intersection(spread['unitIds'])
+              for n in (spread['leftPage'],spread['rightPage'])}
 app=QApplication.instance() or QApplication([])
 s=FileSession(ROOT,source_fonts=False,recovery=False);s.remember=lambda path:None
 out=WORK/'Proofs';out.mkdir(exist_ok=True)
@@ -83,6 +110,6 @@ for start in range(0,len(ordered),8):
         im=Image.open(out/f'page-{n:03d}.png').convert('RGB');im.thumbnail((342,448))
         x=(k%4)*350+(350-im.width)//2;y=(k//4)*490+24
         sheet.paste(im,(x,y));ImageDraw.Draw(sheet).text((x,y-18),f'Page {n}',fill='black')
-    name=out/f'contact-{start//8+1}.png';sheet.save(name);sheets.append(str(name))
-write(WORK/'publication-validation.json',dict(status=b['status'],completedBooks=completed,nextSourceLine=b['nextSourceLine'],sha256=digest(native),sourceSha256=SOURCE_HASH,pages=r['pages'],units=len(b['units']),translatedSourceWords=b['translatedSourceWords'],sourceWords=82597,verseLines=sum(actual.values()),verseLinesByBook=dict(actual),exactSourcePrefix=True,sourceLineBreaksPreserved=True,omittedPassagesInCompletedBooks=0,bookIPrefixUnchanged=True,unchangedMilestonePrefixes=verified_prefixes,allFourColumnsMatchLedger=True,saveReopenIdentical=True,untaConstructions=len(nums),proofPages=ordered,contactSheets=sheets,visualReview='pending'))
+    name=out/f'contact-{start//8+1}.png';sheet.save(name);sheets.append(str(BOOK/'Working/Proofs'/name.name))
+write(WORK/'publication-validation.json',dict(status=b['status'],completedBooks=completed,nextSourceLine=b['nextSourceLine'],sha256=digest(native),sourceSha256=SOURCE_HASH,pages=r['pages'],units=len(b['units']),translatedSourceWords=b['translatedSourceWords'],sourceWords=82597,verseLines=sum(actual.values()),verseLinesByBook=dict(actual),exactSourcePrefix=True,sourceLineBreaksPreserved=True,omittedPassagesInCompletedBooks=0,bookIPrefixUnchanged=not case_review,unchangedMilestonePrefixes=[] if case_review else verified_prefixes,archivedMilestonesVerified=verified_prefixes if case_review else [],allFourColumnsMatchLedger=True,saveReopenIdentical=True,untaConstructions=len(nums),proofPages=ordered,contactSheets=sheets,visualReview='pending'))
 print('VERIFIED',r['pages'],'pages;',len(ordered),'proof pages;',len(nums),'Unta constructions',flush=True)

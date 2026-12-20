@@ -1,0 +1,252 @@
+{
+  "register": "Astronomy and natural philosophy",
+  "rules": {
+    "printed_ratio_operands": {
+      "label": "Keeping the terms of a printed ratio",
+      "rule": "When the actual numerator and denominator matter to a calculation, write both as Unta quantities in the established construction for parts taken from equal parts. The written terms can then be read back separately.",
+      "example": {
+        "passage": "gal.3685.024",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "and the semidiameter of the Earth 3500 miles, of 3000 [Note: The Italian measure which I commonly transl•te yards.]  Braces to a [Note: The Italian m•le is 〈◊〉 of our mile.]  mile, which are our Italian miles.",
+        "analysis": "and gal_phy_planet_earth:g gal_radius unta_cardinal_dfaa_over_b_digits mile:pl , unta_cardinal_daaa_over_b_digits of [ note : italian:m measure which:a i gal_phy_ordinary_usage yard_length:pl as translate_tongue:pr . ] gal_braccio:pl to [ note : italian:m mile wepl:g mile:g unta_cardinal_baaa_over_b_digits part from unta_cardinal_bafg_over_b_digits equal part be:pr . ] mile , which be:pr wepl:g italian:m mile:pl .",
+        "native": "ãÑ JoÙol lßnkor’i ÓÅtusthrenin klÉzÝn 2038 paljÅrun, 18À0 i [ intßfÉbenton: Itali sßlum’mç mem Ñetibget rá sßlum venarna giktenv×en venikpalesun kãm tomilelyiÑowya. ] lar venor memun åÃ [ intßfÉbenton: Itali sßlum’mç paljÅr lym’i paljÅr’i 6Á4 threnin tha 740 ilmem threnin r×owya. ] paljÅr, Ñetib r×owya lym’i Itali sßlum’mç paljÅrun.",
+        "gloss": "and · planet Earth(gen.) · radius · 3500 · mile(pl.), · 3000 · of · [ · note: · italian(mod.) · measure · which(acc.) · I(sg.) · in ordinary usage · yard(pl.) · as · translate(prs.). · ] · braccio(pl.) · to · [ · note: · italian(mod.) · mile · we(pl.)(gen.) · mile(gen.) · 1000 · part · from · 1056 · equal · part · be(prs.). · ] · mile, · which · be(prs.) · we(pl.)(gen.) · italian(mod.) · mile(pl.)."
+      }
+    },
+    "quoted_foreign_gloss": {
+      "label": "A translator’s quoted word",
+      "rule": "Inside a marginal note, retain the quoted word as the expression being explained. Resume the surrounding speaker’s interrupted construction after the note closes.",
+      "example": {
+        "passage": "gal.1621.008",
+        "section": "Second Dialogue",
+        "speaker": "Simplicius",
+        "english": "Secondly, all the other moveables that move circularly, seem to [Note: Resti• indietz•, which is meant here of that motion which a bowl makes when is born by its by as to one side or other, and so hindered in its direct motion. •]  stay behind, and to move with more than one motion, the Prmum Mobile excepted: Whence it would be necessary that the Earth also do move with two motions;",
+        "analysis": "unta_ordinal_c_over_b , all other gal_phy_moving_body:pl which circle in move:pr seem:pr [ note : gal_review_restino_indietro , which here that motion of understand:psv:pr which gal_phy_bowling_ball it:g gal_phy_bowling_bias by unta_cardinal_b_over_b side or other towards carry:psv:pr when make:pr , and thus it:g straight:m motion in hinder:psv:pr . ] behind remain:inf and unta_cardinal_b_over_b motion than more with move:inf , gal_phy_first_moved_sphere except ; hence gal_phy_planet_earth also unta_cardinal_c_over_b motion:pl with move:inf necessary be:cond:pr ;",
+        "native": "ÒÅtus’t, ol vesna daÃ vorun Ñetib olen ni daÃowya ÓálunÃowya [ intßfÉbenton: restino indietro, Ñetib kin ka daÃ i hÅbÍpomimowya Ñetib faln elyiÑen lßnkor po’i lßnkor vorel elyiÑ Ëers neksus vorel lomih vesna åÃ ÛÇdimowya vin aÙowya, ãÑ kom po’i jemin’mç daÃ ni zarilimowya. ] Hëthin dlenÛemin’en ãÑ neksus daÃ kãv yÍ× rÇnÓ daÃ’en, neks daÃ lßnkor maves; thav JoÙol lßnkor al ÓÅtus daÃun rÇnÓ daÃ’en fërÓ r×’veowya;",
+        "gloss": "2 (ordinal), · all · other · moving body(pl.) · which · circle · in · move(prs.) · seem(prs.) · [ · note: · restino indietro, · which · here · that · motion · of · understand(pass.,prs.) · which · bowl used in play · it(gen.) · bias of a bowl · by · 1 · side · or · other · towards · carry(pass.,prs.) · when · make(prs.), · and · thus · it(gen.) · straight(mod.) · motion · in · hinder(pass.,prs.). · ] · behind · remain(inf.) · and · 1 · motion · than · more · with · move(inf.), · Primum Mobile · except; · hence · planet Earth · also · 2 · motion(pl.) · with · move(inf.) · necessary · be(irr.,prs.);"
+      }
+    },
+    "double_negative_concession": {
+      "label": "Negation within a concession",
+      "rule": "In a refusal to deny a possibility, retain both the negative on the act of saying and the negative within the embedded possibility.",
+      "example": {
+        "passage": "gal.0129.001",
+        "section": "First Dialogue",
+        "speaker": "Simplicius",
+        "english": "I will not say that this your argument may not be concludent;  [Note: In physical proofs •e•metrical exactness is not necessary.]",
+        "analysis": "i you:g this gal_phy_argument gal_sense_conclusive_aaaffacic:m be:may:neg:pr that say:neg:fu ; [ note : natural:m thing:pl about proof:pl in math_geometric:m boyle_measure necessary be:neg:pr . ]",
+        "native": "Rá ne’i ÑeÕ horen lámglÉst marjoÙ drßbrov’mç ma’r×’lahowya ka ma’tondaatya; [ intßfÉbenton: joÙÕßren’mç Ñetun grem lámglÉstun ni z×pas’mç memlám fërÓ ma’r×owya. ]",
+        "gloss": "I(sg.) · you(pol./pl.)(gen.) · this · reasoned argument · conclusive(mod.) · be(possib.,neg.,prs.) · that · say(neg.,fut.); · [ · note: · natural(mod.) · thing(pl.) · about · proof(pl.) · in · geometric(mod.) · exactness · necessary · be(neg.,prs.). · ]"
+      }
+    },
+    "counterfactual_authority": {
+      "label": "Counterfactual testimony",
+      "rule": "Use the negative predicate inside the condition and the conditional in its result. Attribute an opponent’s claim to the speaker or written authority who makes it.",
+      "example": {
+        "passage": "gal.1389.012",
+        "section": "Second Dialogue",
+        "speaker": "Sagredo",
+        "english": "that did not the Text of Aristotle assert the contrary, which positively affirmeth the Nerves to proceed from the Heart, I should be constrained to confesse your opinion to be true.",
+        "analysis": "aristotle_philosopher:g text_discourse contrary:a milton_affirm:neg:pa if , which milton_nerve:pl heart from proceed:inf gal_sense_expressly_aaaaiffbc milton_affirm:pr , i you:g opinion true be:inf confess:inf compel:psv:cond:pr .",
+        "native": "Aristotel’i tonthirav tharinget ma’lámtondaizya mßrnav, Ñetib vorthirilun sevar tha panenraÃÍ’en dÉdod lámtondaowya, rá ne’i wÅvum lám r×’en lámtonda’en jorgorim’veowya.",
+        "gloss": "Aristotle(gen.) · text · contrary(acc.) · affirm(neg.,pst.) · if, · which · nerve(pl.) · heart · from · proceed(inf.) · expressly · affirm(prs.), · I(sg.) · you(pol./pl.)(gen.) · opinion · true · be(inf.) · confess(inf.) · compel(pass.,irr.,prs.)."
+      }
+    },
+    "experimental_instruction": {
+      "label": "Instructions for an experiment",
+      "rule": "Use the imperative for an action requested of the reader. Keep its object, instrument and location, and distinguish it from a prediction about the outcome.",
+      "example": {
+        "passage": "gal.2935.024",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "Shut your self up with some friend in the grand Cabbin between the decks of some large Ship, and there procure gnats, flies, and such other small winged creatures:",
+        "analysis": "large:m ship:g deck_surface:pl between great:m ship_cabin in some friend with you:refl shut:imp , and there gnat:pl , fly_insect:pl and such other small:m wing:m creature:pl obtain:imp:",
+        "native": "Goren’mç yëlyemar’i meranjoÙshalun etni goren’mç merankinem ni graf nemir rÇnÓ neir brae, ãÑ kinos vÝljilun, jivemvÝlawinun ãÑ komna vesna vimin’mç vÝlawin’mç ÍdemaÕßrnaun zeÛçe:",
+        "gloss": "large(mod.) · ship(gen.) · deck(pl.) · between · great(mod.) · cabin · in · some · friend · with · you(pol./pl.)(refl.) · shut(imp.), · and · there · gnat(pl.), · fly(pl.) · and · such · other · small(mod.) · wing(mod.) · creature(pl.) · obtain(imp.):"
+      }
+    },
+    "relative_observation": {
+      "label": "Conditions on an observation",
+      "rule": "Scope the condition over what the observer can distinguish. Keep the reference body and the observer’s position explicit wherever they occur in the source.",
+      "example": {
+        "passage": "gal.2935.033",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "for (so long as the motion is uniforme, and not fluctuating this way and that way) you shall not discern any the least alteration in all the forenamed effects;",
+        "analysis": "for , motion math_uniform:m be:pr and this way and that way milton_sway:neg:pr while , before name:psv:m effect:pl all in least:m change even you milton_discern:neg:pr ;",
+        "native": "t×, daÃ ilolran’mç r×owya ãÑ ÑeÕ marjoÙ ãÑ ka marjoÙ ma’varßnenowya vinel, pán denim’mç fçvenun ol ni vimarol’mç ãlum aleth ne ma’oÃvesnahÅbÍowya;",
+        "gloss": "for, · motion · uniform(mod.) · be(prs.) · and · this · way · and · that · way · sway(neg.,prs.) · while, · before · name(pass.,mod.) · effect(pl.) · all · in · least(mod.) · change · even · you(pol./pl.) · discern(neg.,prs.);"
+      }
+    },
+    "shared_motion": {
+      "label": "Inference from observations",
+      "rule": "Distinguish the ship’s motion from the observer’s ability to infer it. The negative governs the inference.",
+      "example": {
+        "passage": "gal.2935.034",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "nor can you gather by any of them whether the Ship doth move or stand still.",
+        "analysis": "nor they:g any by ship move:pr or still stand:pr whether you math_deduce:can:pr .",
+        "native": "malomih zem’i grafel Ëers yëlyemar daÃowya lomih velin kojowya lomib ne d×siv’jwënowya.",
+        "gloss": "nor · they(pl.)(gen.) · any · by · ship · move(prs.) · or · still · stand(prs.) · whether · you(pol./pl.) · deduce(abil.,prs.)."
+      }
+    },
+    "modal_concession": {
+      "label": "Concession in disputation",
+      "rule": "Represent an admission of ingenuity and a refusal of assent as separate predicates of the same speaker. Keep the negative on the judgment of truth and conclusiveness.",
+      "example": {
+        "passage": "gal.6287.005",
+        "section": "Fourth Dialogue",
+        "speaker": "Simplicius",
+        "english": "I confesse that your conceit seemeth to me far more ingenuous than any of all  those that I ever heard besides, but yet neverthelesse I esteem it not true and concluding:",
+        "analysis": "you:g milton_idea all other milton_idea:pl i ever hear:perf than far more clever:m i:d seem:pr i confess:pr , but nevertheless true:m and gal_sense_conclusive_aaaffacic:m i it:a esteem:neg:pr :",
+        "native": "ne’i wÅvumenlßnglÉst ol vesna wÅvumenlßnglÉstun rá vingraf jÍowfu kãv thavim yÍ× hÅbÍmemna’mç ráel ÓálunÃowya rá lámtondaowya, pÇnßë komves lám’mç ãÑ drßbrov’mç rá poget ma’minlamnerbwÅvumenowya:",
+        "gloss": "you(pol./pl.)(gen.) · idea · all · other · idea(pl.) · I(sg.) · ever · hear(prs.pf.) · than · far · more · clever(mod.) · I(sg.)(dat.) · seem(prs.) · I(sg.) · confess(prs.), · but · nevertheless · true(mod.) · and · conclusive(mod.) · I(sg.) · it(acc.) · esteem(neg.,prs.):"
+      }
+    },
+    "alternative_means": {
+      "label": "Possibility and alternate causes",
+      "rule": "Retain the interrogative and the modal when a speaker asks whether a cause could have produced the same effect by different means.",
+      "example": {
+        "passage": "gal.6287.007",
+        "section": "Fourth Dialogue",
+        "speaker": "Simplicius",
+        "english": "I know that both you being asked, Whether God, by his infinite Power and Wisdome might confer upon the Element of Water the reciprocal motion which we observe in the same in any other way, than by making the containing Vessel to move;",
+        "analysis": "i know:pr that you both , god he:g infinite:m power and wisdom by water:g gal_phy_element:d that back forth:m motion give:can:pa whether ask:psv:m , which wepl it in observe:pr , contain:pr vessel:a move:caus:inf than other way any by ,",
+        "native": "rá hÅbÍowya ka ne ÓÅtusol, prodvar zi’i hëÕmarin’mç jwënen ãÑ hÅbÍmem Ëers yems×’i joÙÕßren vorenet yëldurel ka tar thar’mç daÃ fÅw’jwënizya lomib wÏßim’mç, Ñetib lym po ni oÃjemowya, niglÉzËenowya borelget daÃar’en kãv vesna marjoÙ grafel Ëers,",
+        "gloss": "I(sg.) · know(prs.) · that · you(pol./pl.) · both, · god · he(sg.)(gen.) · infinite(mod.) · power · and · wisdom · by · water(gen.) · classical element(dat.) · that · back · forth(mod.) · motion · give(abil.,pst.) · whether · ask(pass.,mod.), · which · we(pl.) · it · in · observe(prs.), · contain(prs.) · vessel(acc.) · move(caus.,inf.) · than · other · way · any · by,"
+      }
+    },
+    "appearance": {
+      "label": "Reports and appearances",
+      "rule": "Attribute an impression to the observer. Keep the construction for what the observer thinks or sees distinct from a direct assertion about the world.",
+      "example": {
+        "passage": "gal.6009.001",
+        "section": "Fourth Dialogue",
+        "speaker": "Sagredo",
+        "english": "I know not whether your return to our accustomed conferences hath really been later than usual, or whether the desire of hearing the thoughts of Salviatus,",
+        "analysis": "i know:pr not whether you:g return:pr to wepl:g accustom:m conference_meeting:pl have:pr math_really be:pr later than math_usual , or whether desire of thought:pl:a of gal_name_salviati hear:cv ,",
+        "native": "Rá hÅbÍowya ma lomib ne’i sezifÇÃowya åÃ lym’i venarplesten’mç twÝnjybgiktenv×un sÇfowya s×lanfÇl r×owya hëthven kãv filuk, lomih lomib Élm i wÅvumenunget i Salviati jÍ’es,",
+        "gloss": "I(sg.) · know(prs.) · not · whether · you(pol./pl.)(gen.) · return(prs.) · to · we(pl.)(gen.) · accustom(mod.) · conference(pl.) · have(prs.) · really · be(prs.) · later · than · usual, · or · whether · desire · of · thought(pl.,acc.) · of · Salviati · hear(cv.),"
+      }
+    },
+    "numerical_comparison": {
+      "label": "Numerical contrasts",
+      "rule": "Keep each Unta quantity attached to its own agent and action when balancing the two parts of a comparison.",
+      "example": {
+        "passage": "gal.3605.003",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "and yet for one, that the Anatomist dissects, the butcher cuts up a thousand.",
+        "analysis": "and yet gal_sense_anatomist_najhjccdh unta_cardinal_b_over_b gal_phy_natural_body dissect_examine:pr for , butcher unta_cardinal_baaa_over_b cut:pr .",
+        "native": "ãÑ venim zÅz×m neksus voren joÙÕßren Ñet destëÅveritasowya t×, vorindestëÅ ßd×um nßrum onez bÅrum destëÅowya.",
+        "gloss": "and · yet · anatomist · 1 · physical body · dissect(prs.) · for, · butcher · 1000 · cut(prs.)."
+      }
+    },
+    "angular_measure": {
+      "label": "Angular units and comparisons",
+      "rule": "Keep the numeral and its angular unit together. In a calculation of distance, preserve the inequality and its reference point.",
+      "example": {
+        "passage": "gal.4598.001",
+        "section": "Third Dialogue",
+        "speaker": "Salviati",
+        "english": "2. And is calculated on the observations of Hainzelius, with Parall. of 8. m. 30 sec. and its distance from the centre is computed to be more than 25 semid.",
+        "analysis": "unta_cardinal_c_over_b_digits . and gal_name_hainzelius:g observation:pl on reckon:psv:pr , gal_parallax with unta_cardinal_i_over_b_digits gal_arcminute unta_cardinal_da_over_b_digits gal_arcsecond of , and it:g distance centre from unta_cardinal_cf_over_b_digits gal_radius:pl than more be:inf reckon:psv:pr .",
+        "native": "2. âÑ Hainzelius’i oÃjemun gren tarenimowya, oÃ reldal rÇnÓ 8 ventinin drigálçztjem 26 ventinin drigálçztjem threnin i, ãÑ po’i thavren sentër tha 21 ÓÅtusthrenin klÉzÝnun kãv yÍ× r×’en tarenimowya.",
+        "gloss": "2. · and · Hainzelius(gen.) · observation(pl.) · on · reckon(pass.,prs.), · parallax · with · 8 · arcminute · 30 · arcsecond · of, · and · it(gen.) · distance · centre · from · 25 · radius(pl.) · than · more · be(inf.) · reckon(pass.,prs.)."
+      }
+    },
+    "evidence_and_conclusion": {
+      "label": "A premise proved by observation",
+      "rule": "Mark what the observer establishes from experience and preserve the clause identifying what that experience shows.",
+      "example": {
+        "passage": "gal.0519.003",
+        "section": "First Dialogue",
+        "speaker": "Simplicius",
+        "english": "I prove the Minor, therefore (the Major being most manifest) by sensible experience, which 〈…〉 that in the Earth there are made continual generations, corruptions, alterations, &c.",
+        "analysis": "therefore gal_phy_major_premise very clear:m be:cv , gal_phy_minor_premise:a gal_phy_sensory_experience by i prove:pr , which gal_phy_planet_earth in gal_sense_continual_aaafjcccc:m gal_phy_generation:pl and gal_phy_corruption:pl and change:pl and thing:pl like these happen:pr that wepl:d show:pr .",
+        "native": "Horrav horen joÙ yÍ×goren gim b×ÇrÅel’mç r×’es, horen joÙ Óugikget yjafun yjafun hÅbÍen Ëers rá glÉstlámowya, Ñetib JoÙol lßnkor ni nÝdet’mç vorenet aÙÕßrun ãÑ vorenet n×nun ãÑ ãlumun ãÑ Ñetun lÝnÅr Ñem fradowya ka lymel glÉstowya.",
+        "gloss": "therefore · major premise · very · clear(mod.) · be(cv.), · minor premise(acc.) · sensory experience · by · I(sg.) · prove(prs.), · which · planet Earth · in · continual(mod.) · coming into being(pl.) · and · corruption of a substance(pl.) · and · change(pl.) · and · thing(pl.) · like · these · happen(prs.) · that · we(pl.)(dat.) · show(prs.)."
+      }
+    },
+    "alternative_orbits": {
+      "label": "Counterfactual predictions",
+      "rule": "Retain the hypothesis and the conditional appearance it predicts, including whether it applies at one or both conjunctions.",
+      "example": {
+        "passage": "gal.5239.012",
+        "section": "Third Dialogue",
+        "speaker": "Simplicius",
+        "english": "it cannot be inferiour, for then Venus in both its conjunctions with the Sun would seem horned;",
+        "analysis": "sun below be:neg:can:pr , for then gal_name_venus sun with both it:g gal_phy_alignment:pl in gal_phy_horned:m seem:cond:pr ;",
+        "native": "bçorgor grel ma’r×’jwënowya, t× rav Venus bçorgor rÇnÓ ÓÅtusol po’i bçorin nabçor twÝnjybun ni kraner febril’mç ÓálunÃ’veowya;",
+        "gloss": "sun · below · be(neg.,abil.,prs.), · for · then · Venus · sun · with · both · it(gen.) · conjunction in the sky(pl.) · in · horned or crescent-shaped(mod.) · seem(irr.,prs.);"
+      }
+    },
+    "possibility_under_negation": {
+      "label": "Denying impossibility",
+      "rule": "Keep the negative on the expression of impossibility when a speaker leaves open what can happen. A second negative changes the force of the claim.",
+      "example": {
+        "passage": "gal.4131.006",
+        "section": "Second Dialogue",
+        "speaker": "Salviati",
+        "english": "in these frivolous janglings and altercations, I could shew, that it is not impossible for a circle, though  no bigger than a Cart-wheel, [Note: It is not impo•sible with the circumference of a small 〈◊〉 for times ••volved to measure and describ•• 〈…〉 great circle whatsoever.]",
+        "analysis": "these gal_sense_frivolous_aacbcaefi:m debate:pl and quarrel:pl in i show:can:cond:pr that circle for , cart_vehicle:g wheel than greater:m be:neg:cv even , impossible be:neg:pr , [ note : impossible be:neg:pr small:m circle:g circumference few time:pl turn:psv:m by any great:m circle whatever than greater:m line:a measure:inf and describe:inf . ]",
+        "native": "Ñem ludrat’mç horenun ãÑ åÑhefakun ni rá glÉst’jwën’veowya ka olen t×, olirborel’i olir kãv yÍ×goren’mç ma’r×’es aleth, majwën ma’r×owya, [ intßfÉbenton: majwën ma’r×owya vimin’mç olen’i sirkën vim venorun elyiÑim’mç Ëers grafel goren’mç olen Ñetibgrafel kãv yÍ×goren’mç threninget mem’en ãÑ Û×bß’en. ]",
+        "gloss": "these · frivolous(mod.) · debate(pl.) · and · quarrel(pl.) · in · I(sg.) · show(abil.,irr.,prs.) · that · circle · for, · cart(gen.) · wheel · than · greater(mod.) · be(neg.,cv.) · even, · impossible · be(neg.,prs.), · [ · note: · impossible · be(neg.,prs.) · small(mod.) · circle(gen.) · circumference · few · time(pl.) · turn(pass.,mod.) · by · any · great(mod.) · circle · whatever · than · greater(mod.) · line(acc.) · measure(inf.) · and · describe(inf.). · ]"
+      }
+    },
+    "qualified_recollection": {
+      "label": "A speaker’s qualified recollection",
+      "rule": "Use first person for the speaker who qualifies his memory and third person for the author whose proof he reports. The intervening condition belongs to the speaker.",
+      "example": {
+        "passage": "gal.1223.007",
+        "section": "First Dialogue",
+        "speaker": "Simplicius",
+        "english": "And this (if I remember aright) he proveth by Authority, Experience and Reason; citing Cleomedes, Vitellion, Macrobius, and a certain other modern Author:",
+        "analysis": "and this:a ( if i kjv_correctly remember:pr ) he gal_phy_cited_authority and experience and reason by prove:pr , gal_name_cleomedes gal_review_name_vitellion gal_name_macrobius and some other gal_phy_present_age:m gal_phy_writer cite:cv :",
+        "native": "âÑ ÑeÕget ( mßrnav rá lámmarjoÙ tarÕowya ) zi Ýv sëven ãÑ jekta ãÑ horen Ëers glÉstlámowya, Cleomedes Vitellion Macrobius ãÑ graf vesna ven vornvenor’mç Ýv govis sßlum glÉstintßfÉben’es:",
+        "gloss": "and · this(acc.) · ( · if · I(sg.) · correctly · remember(prs.) · ) · he(sg.) · cited authority · and · experience · and · reason · by · prove(prs.), · Cleomedes · Vitellion · Macrobius · and · some · other · contemporary(mod.) · author of a text · cite(cv.):"
+      }
+    },
+    "reversed_terms": {
+      "label": "Reversing the terms of a comparison",
+      "rule": "Repeat the two participants and exchange their places in the second half of the question. The contrast depends on which participant finds the other new.",
+      "example": {
+        "passage": "gal.1235.004",
+        "section": "First Dialogue",
+        "speaker": "Salviati",
+        "english": "Is it not all one whether opinions and inventions be new to men, or the men new to them?",
+        "analysis": "opinion:pl and invention:pl person:pl to new:m , or person:pl they:d new:m be:pr whether , same be:neg:pr ?",
+        "native": "wÅvumun ãÑ bleÛtaun sßlumun åÃ páf×’mç, lomih sßlumun zemel páf×’mç r×owya lomib, ilna ma’r×owya?",
+        "gloss": "opinion(pl.) · and · invention(pl.) · person(pl.) · to · new(mod.), · or · person(pl.) · they(pl.)(dat.) · new(mod.) · be(prs.) · whether, · same · be(neg.,prs.)?"
+      }
+    },
+    "two_modal_predicates": {
+      "label": "Permission and obligation",
+      "rule": "Keep the two modal predicates when a speaker concedes that something both may and ought to be called by a name.",
+      "example": {
+        "passage": "gal.0057.001",
+        "section": "First Dialogue",
+        "speaker": "Salviati",
+        "english": "To tell you true, I think not my self bound by all these reasons to grant any more but onely this, That that which hath beginning, middle, and end, may, and ought to be called perfect:",
+        "analysis": "truth you:d tell:inf , by all these reason:pl i than this alone more gal_phy_consent:inf gal_sense_obliged_aabgbgijb:m i:refl think:neg:pr , that beginning middle and end have:pr which , perfect:m call:psv:may:pr and call:psv:should:pr :",
+        "native": "Lám neel sëÛga’en, Ëers ol Ñem horenun rá kãv ÑeÕ vemyib’ëw yÍ× Ãah horen’en f×n×m’mç ráir ma’wÅvumowya, ka pá nem ãÑ hëÕ sÇfowya Ñetib, grasnafar’mç ÓÅçim’lahowya ãÑ ÓÅçim’jorinowya:",
+        "gloss": "truth · you(pol./pl.)(dat.) · tell(inf.), · by · all · these · reason(pl.) · I(sg.) · than · this · alone · more · incline to grant(inf.) · obliged(mod.) · I(sg.)(refl.) · think(neg.,prs.), · that · beginning · middle · and · end · have(prs.) · which, · perfect(mod.) · call(pass.,possib.,prs.) · and · call(pass.,expect.,prs.):"
+      }
+    },
+    "contrary_inference": {
+      "label": "Testing another writer’s hypothesis",
+      "rule": "Keep the if-clause that sets up the test and preserve the modal negative in the speaker’s rhetorical question about its consequence.",
+      "example": {
+        "passage": "gal.1243.011",
+        "section": "First Dialogue",
+        "speaker": "Salviati",
+        "english": "For if it be requisite to the making a secondary light visible in the lunar Discus, that the rayes of the Sun came directly through it to our eyes, doth not this pitiful Philosopher perceive, that we should never see this same secondary light, save onely at the Eclipse of the Sun?",
+        "analysis": "because if gal_phy_secondary_light gal_phy_apparent_disk in visible:m make:inf for , sun:g ray:pl it through straight:m path by wepl:g eye:pl to come:inf necessary be:pr , this gal_sense_pitiful_aaajafbib:m philosopher perceive:neg:pr that sun:g gal_phy_eclipse_event at only except this same gal_phy_secondary_light never see:cond:pr wepl ?",
+        "native": "kenst mßrnav ÅÙb×r vimjwën b×Çr oÃ olen ubántév ni oÃjwën’mç aÙ’en t×, bçorgor’i b×Çrthirilun po thrin jemin’mç marjoÙ Ëers lym’i omiun åÃ tçl’en fërÓ r×owya, ÑeÕ mÉzen’mç hÅbÍmemÃëÕërësßlum ma’yjafunowya ka bçorgor’i bçorin b×Çr swif ni yib’ëw maves ÑeÕ ilna ÅÙb×r vimjwën b×Çr mavin oÃ’veowya lym?",
+        "gloss": "because · if · secondary light · visible disk · in · visible(mod.) · make(inf.) · for, · sun(gen.) · ray(pl.) · it · through · straight(mod.) · path · by · we(pl.)(gen.) · eye(pl.) · to · come(inf.) · necessary · be(prs.), · this · pitiful(mod.) · philosopher · perceive(neg.,prs.) · that · sun(gen.) · eclipse · at · only · except · this · same · secondary light · never · see(irr.,prs.) · we(pl.)?"
+      }
+    }
+  }
+}

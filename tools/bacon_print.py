@@ -16,11 +16,15 @@ from tools.bacon_working import language as bacon_language
 from tools.compose_historical_book import texts
 from tools.editorial_language import TOKEN
 from tools.galileo_print import GalileoVolume, DEST as GALILEO, NATIVE as GALILEO_NATIVE
+from tools.paradise_lost_print import embed_title_plate, title_art_metadata
 from tools.shakespeare_collected_pdf import render_duplex
 from tools.translation_policy import validate_edition
 
 DEST = ROOT / "Saves" / (TITLE + " - Letter Print Edition")
-STAGE = ROOT / ".local/bacon-print"
+STAGE = ROOT / ".local/bacon-illustrated-print"
+ARCHIVE = ROOT / "Saves/Archive/Previous editions/Before Bacon illustrated title page" / DEST.name
+TITLE_ART = ROOT / "Inputs/Print artwork" / (TITLE + " Title Page - Approved.png")
+APPROVED_SHA = "1a592ebf60a781042fee0d7bec6a361ee0a5cf891a5507d90a75bc68901517dd"
 NATIVE = TITLE + ".vay"
 PDF = TITLE + " - Duplex Print.pdf"
 SOURCE = BOOK / (BOOK.name + ".vay")
@@ -90,7 +94,7 @@ class BaconVolume(GalileoVolume):
         self.state = sc.unpack(sc.read(REFERENCE))["state"]
         self.prototype = self.state["pages"][6]
         self.proof = sc.Typesetter(
-            next(f for f in self.state["fontSources"] if f["fontId"] == sc.pe.DRAMA_PUNCT)
+            sc.book_fonts.production_punctuation(self.state)
         )
         self.edition = dict(
             version=1,
@@ -216,7 +220,17 @@ class BaconVolume(GalileoVolume):
         self.edition["verses"].sort(key=lambda r: (r["fragments"][0]["pageId"], r["fragments"][0]["start"]))
         words = self.groups["Title"][0]["text"].split()
         self.title_type = engraved_title.place(self.state, words, size=60, center_y=301)
+        place_art(self.state)
         return self.state
+
+
+def place_art(state):
+    page = state["pages"][0]
+    ed = state["printEdition"]
+    first = ed["pages"][page["pageId"]]
+    assert first["kind"] == "title" and not first["lines"] and sc.pe.text_of(page)
+    assert sc.digest(TITLE_ART) == APPROVED_SHA
+    embed_title_plate(ed, first, TITLE_ART)
 
 
 def verify(state, units, volume):
@@ -253,7 +267,8 @@ def verify(state, units, volume):
                 raise ValueError(("Quantity broken across pages", u["id"], key))
             quantities += 1
     assert pages[title_id] == units[0]["text"]
-    assert engraved_title.verify(state, units[0]["text"]) == volume.title_type["assetSha256"]
+    assert sc.pe.illustrated_title_text(ed["pages"][title_id], pages[title_id]) == units[0]["text"]
+    assert title_art_metadata(state, artwork=TITLE_ART)["sha256"] == APPROVED_SHA
     (links,) = sc.pe.contents_links(state).values()
     assert [link["page"] for link in links] == [v + volume.start_body - 1 for v in volume.folios.values()]
     assert not ed["pages"][title_id]["lines"]
@@ -269,11 +284,25 @@ def verify(state, units, volume):
     )
 
 
-def build():
+def build(*, update_title=False):
     STAGE.mkdir(parents=True, exist_ok=True)
     units, language, review, lang = manuscript()
     volume = BaconVolume(units, language, review, lang)
-    state = volume.compose()
+    prior = {}
+    if update_title:
+        old = sc.read(DEST / "edition-manifest.json")
+        assert sc.digest(DEST / NATIVE) == old["nativeSha256"]
+        assert sc.digest(DEST / PDF) == old["pdfSha256"]
+        assert old["sourceProgressiveSha256"] == review["nativeSha256"]
+        assert old["ledgerSha256"] == review["ledgerSha256"]
+        state = sc.unpack(sc.read(DEST / NATIVE))["state"]
+        volume.folios = old["chapterFolios"]
+        volume.title_type = old["titleTypography"]
+        assert engraved_title.verify(state, units[0]["text"]) == volume.title_type["assetSha256"]
+        place_art(state)
+        prior = dict(previousNativeSha256=old["nativeSha256"], previousPdfSha256=old["pdfSha256"])
+    else:
+        state = volume.compose()
     checks = verify(state, units, volume)
     book = sc.FileSession(ROOT, recovery=False)
     book.remember = lambda *args: None
@@ -296,12 +325,16 @@ def build():
     assert verify(state, units, volume) == checks
     print("Reopened native manuscript", len(state["pages"]), flush=True)
     physical = render_duplex(state, STAGE / PDF, TITLE, use_printed_folios=True, unta_page_labels=True)
+    if update_title:
+        from tools.wealth_print import replace_pdf_title
+        replace_pdf_title(DEST / PDF, STAGE / PDF, artwork=TITLE_ART)
     sc.write(
         STAGE / "edition-manifest.json",
         dict(
             title=TITLE,
             author="Francis Bacon",
             **checks,
+            bookFonts=sc.book_fonts.receipt(state,preserve_issued=update_title),
             nativeSha256=sc.digest(STAGE / NATIVE),
             pdfSha256=sc.digest(STAGE / PDF),
             sourceProgressiveSha256=review["nativeSha256"],
@@ -312,6 +345,8 @@ def build():
             chapterFolios=volume.folios,
             paragraphSpacePt=3.8,
             titleTypography=volume.title_type,
+            titleArtwork=title_art_metadata(state, artwork=TITLE_ART),
+            **prior,
             saveReopenIdentical=True,
             galileoTemplateSha256=sc.digest(REFERENCE),
         ),
@@ -326,13 +361,23 @@ def install():
     for name, key in ((NATIVE, "nativeSha256"), (PDF, "pdfSha256")):
         assert sc.digest(STAGE / name) == m[key] == proof[key]
     assert proof["visuallyReviewedPages"] == proof["renderedNativePages"] and proof["renderedNativePages"]
-    assert proof["titlePageContainsOnlyTitle"] and proof["engravedTitlePixelsMatch"]
+    assert proof["approvedTitleSha256"] == m["titleArtwork"]["sha256"] == sc.digest(TITLE_ART) == APPROVED_SHA
+    assert proof["engravedTitlePixelsMatch"] and proof["titlePixelsCompared"] == m["titleArtwork"]["pixels"]
+    assert proof["readerContentsClicks"] == proof["workbenchContentsClicks"] == 2 * m["contentsLinks"]
+    assert proof["pdfContentsLinks"] == m["contentsLinks"]
     assert sc.digest(WORK / "ledger.json.gz") == m["ledgerSha256"]
-    if DEST.exists():
-        raise FileExistsError(DEST)
+    replace = DEST.exists()
+    if replace:
+        if ARCHIVE.exists():
+            raise FileExistsError(ARCHIVE)
+        assert m["previousNativeSha256"] == sc.digest(DEST / NATIVE)
+        assert m["previousPdfSha256"] == sc.digest(DEST / PDF)
+        assert proof["identicalSubsequentNativePages"] == m["nativePages"] - 1
+        assert proof["identicalOtherPdfDrawingStreams"] == m["pdfPages"] - 1
     notes = (
         f"{TITLE} — Francis Bacon\n\nUS Letter, {m['pdfPages']} physical pages, {m['duplexSheets']} sheets. "
         "Print at Actual Size (100%), on both sides, flipping on the long edge. Keep the leading binding blank.\n\n"
+        "The illustrated title is on physical PDF page 2. The historical frontispiece is on page 4. "
         "Printed folio 1 begins on physical PDF page 6. The contents give this edition’s Unta folios. "
         f"Book II begins on physical PDF page {m['chapterFolios']['Book II'] + 5}.\n"
     )
@@ -344,15 +389,23 @@ def install():
         (directory / "Printing notes.txt").write_text(notes, "utf8")
         for name in (NATIVE, PDF):
             assert sc.digest(directory / name) == sc.digest(STAGE / name)
-        directory.rename(DEST)
+        if replace:
+            ARCHIVE.parent.mkdir(parents=True, exist_ok=True)
+            DEST.rename(ARCHIVE)
+        try:
+            directory.rename(DEST)
+        except OSError:
+            if replace:
+                ARCHIVE.rename(DEST)
+            raise
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("operation", choices=["build", "install"])
+    cli.add_argument("operation", choices=["build", "update-title", "install"])
     args = cli.parse_args()
-    app = QApplication([]) if args.operation == "build" else None
+    app = QApplication([]) if args.operation != "install" else None
     if app:
-        build()
+        build(update_title=args.operation == "update-title")
     else:
         install()

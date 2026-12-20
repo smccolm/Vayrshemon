@@ -1,0 +1,174 @@
+{
+  "book": "Paradise Lost - Letter Print Edition/Paradise Lost.vay",
+  "bookSha256": "f9f7b44f7450aaa06374f62afc96da8cd04a49ba3c5fac25d8595d5ef731a022",
+  "companionSha256": "cdb7b9c3a60a2175c0ccc55a552aade0545ba5a9455810ebcc838185455addd4",
+  "revision": "730c7ac1cb71aacbf4549e7e6c2440f89b9519369aab048db427450daad440bc",
+  "originalRevision": "14a6070d8ce33d2523b0ffa25538727b4dc6f31972b5e828ef33192ac117de52",
+  "rateHz": 24000,
+  "pcmSha256": "e601241860b19c002333bd1fc35dbee597d6b5e5fb0fa64130c2c806e2c2e2b1",
+  "audioIndexSha256": "a2c6370e67ddf57801e7a04fd5f1f9ba1615014b9f5b9fc33a997f26a3138e28",
+  "seconds": 42995.009,
+  "total": {
+    "clitics": 17300,
+    "passages": 1991,
+    "words": 68360,
+    "cues": 3741,
+    "originalCues": 6390,
+    "samples": 1031880212,
+    "originalSamples": 1230703525,
+    "individual": 28,
+    "lightWords": 18537,
+    "explicitReadings": 24
+  },
+  "devices": {
+    "cuda-fp32": 1984,
+    "cpu": 7
+  },
+  "chapters": {
+    "Book I": {
+      "firstPassage": 0,
+      "passages": 214,
+      "samples": 83384244,
+      "words": 5082,
+      "title": "Govis neksus.",
+      "seconds": 3474.343
+    },
+    "Book II": {
+      "firstPassage": 214,
+      "passages": 191,
+      "samples": 108486423,
+      "words": 6755,
+      "title": "Govis thātus.",
+      "seconds": 4520.268
+    },
+    "Book III": {
+      "firstPassage": 405,
+      "passages": 124,
+      "samples": 77607061,
+      "words": 4858,
+      "title": "Govis venik.",
+      "seconds": 3233.628
+    },
+    "Book IV": {
+      "firstPassage": 529,
+      "passages": 207,
+      "samples": 106989126,
+      "words": 6879,
+      "title": "Govis bārum.",
+      "seconds": 4457.88
+    },
+    "Book V": {
+      "firstPassage": 736,
+      "passages": 168,
+      "samples": 88229689,
+      "words": 5843,
+      "title": "Govis jensis.",
+      "seconds": 3676.237
+    },
+    "Book VI": {
+      "firstPassage": 904,
+      "passages": 164,
+      "samples": 90249544,
+      "words": 5826,
+      "title": "Govis ōdēum.",
+      "seconds": 3760.398
+    },
+    "Book VII": {
+      "firstPassage": 1068,
+      "passages": 113,
+      "samples": 59642078,
+      "words": 4021,
+      "title": "Govis pärsus.",
+      "seconds": 2485.087
+    },
+    "Book VIII": {
+      "firstPassage": 1181,
+      "passages": 124,
+      "samples": 58525486,
+      "words": 4271,
+      "title": "Govis krizum.",
+      "seconds": 2438.562
+    },
+    "Book IX": {
+      "firstPassage": 1305,
+      "passages": 222,
+      "samples": 112093984,
+      "words": 7889,
+      "title": "Govis deksin.",
+      "seconds": 4670.583
+    },
+    "Book X": {
+      "firstPassage": 1527,
+      "passages": 209,
+      "samples": 104060288,
+      "words": 7178,
+      "title": "Govis eshnä.",
+      "seconds": 4335.845
+    },
+    "Book XI": {
+      "firstPassage": 1736,
+      "passages": 151,
+      "samples": 83458760,
+      "words": 5750,
+      "title": "Govis yamen.",
+      "seconds": 3477.448
+    },
+    "Book XII": {
+      "firstPassage": 1887,
+      "passages": 104,
+      "samples": 59153529,
+      "words": 4008,
+      "title": "Govis ämēnō.",
+      "seconds": 2464.73
+    }
+  },
+  "internalUnwrittenStops": {
+    "count": 4214,
+    "metric": "Longest run below 0.6% of the passage peak within 200 ms of each side of the estimated word boundary",
+    "original": {
+      "medianMs": 213.29,
+      "p90Ms": 222.71,
+      "atLeast150ms": 4214
+    },
+    "expressive": {
+      "medianMs": 47.85,
+      "p90Ms": 219.93,
+      "atLeast150ms": 787
+    },
+    "shorter": 3777
+  },
+  "fallback": [],
+  "possibleDetachedOnsets": 396,
+  "comparisonDMatches": 7,
+  "waveformWindows": 1030,
+  "windowMaxSeconds": 59.935,
+  "extracts": [
+    {
+      "file": "Awake.wav",
+      "passage": 749,
+      "key": "pl.03773.001",
+      "source": "Milde, as when Zephyrus on Flora breathes, Her hand ſoft touching, whiſperd thus. Awake My faireſt, my eſpous'd, my lateſt found, Heav'ns laſt beſt gift, my ever new delight,",
+      "reading": "rav venla’mū giktenvējėren rãnth koim vin Zefirus Filora gren enichēowya za’trembār mel’mū voril’es kom vimingiktenvēizya. Hwōshe rô’gimol elin’mū rô’zerilim’na rô’gimol hüthven’mū tēyōbōim’na, prodnar’hüŧh’na farol fāwen, rô’vingraf pôfē’mū pisensem,",
+      "page": 75,
+      "sha256": "62865e3a44065e9831412e36b08951a8183ab3ef29d05d8b83c993005f2b6ff2"
+    },
+    {
+      "file": "The fruit.wav",
+      "passage": 1454,
+      "key": "pl.07824.001",
+      "source": "So ſaying, her raſh hand in evil hour Forth reaching to the Fruit, ſhe pluck'd, ſhe eat: Earth felt the wound, and Nature from her ſeat Sighing through all her Works gave ſigns of woe, That all was loſt. Back to the Thicket ſlunk",
+      "reading": "Kom tonda’es za’sōrnwāvumenmarin’mū trembār muren’mū ventin ni venamel thar nerūzt’es za ūztdestizya za wemizya jongol sar semizya oich jongŧhōren za’silen tha ol za’dãthun thrin enimur’es wu̇asem’jelamun fāwizya ka ol bu̇rvimizya.",
+      "page": 148,
+      "sha256": "20081f4edb58be4a6ec4a77710029a654099ff5a19eb606bad79478a059e25db"
+    },
+    {
+      "file": "The world before them.wav",
+      "passage": 1989,
+      "key": "pl.11034.001",
+      "source": "The World was all before them, where to chooſe Thir place of reſt, and Providence thir guide: They hand in hand with wandring ſteps and ſlow, Through Eden took thir ſolitarie way.",
+      "reading": "jongol ol zem pôn rēizya kãnib zem’dlen’ūlēon nerbyal’en oich pônsoich zem’miktazērsōlum zem trembār ni trembār mourmaserowya’na oich venimna’mū palenun rãnth Eden thrin zem’vemyib’üw’mū marjong ūztizya.",
+      "page": 205,
+      "sha256": "d3359811e8733214890f114a645ea40ac949f574e28014fc0167729faffdb34b"
+    }
+  ]
+}

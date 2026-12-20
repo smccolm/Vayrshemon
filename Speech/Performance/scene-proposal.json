@@ -1,0 +1,161 @@
+{
+  "format": "vayrshemon.performance.scene.draft.1",
+  "status": "Illustrative rehearsal only. Written words have been checked. No timings, emotions or pronunciations have been approved.",
+  "method": "scene.branch",
+  "params": {
+    "sourceSha256": "833589911d5aafac8f04a85c32df64d15b730b6820ccc2543246de97bb3e3ffc",
+    "scene": "storm",
+    "context": {
+      "firstUnit": "p2919.4",
+      "lastUnit": "p2919.5",
+      "includeAllInterveningText": true
+    },
+    "cast": {
+      "speaker": "mother",
+      "listener": "child",
+      "distance": "beside",
+      "attention": [
+        "outside",
+        "beside"
+      ]
+    },
+    "landmarks": {
+      "outside": {
+        "unit": "p2919.4",
+        "unitSha256": "38accefdd134898735dbbb70f608ac54efaee90f07fac461f6e06cace4c489cb",
+        "scalarRange": [
+          40,
+          56
+        ],
+        "expectedText": "Hiena ÓÅçvenowam"
+      },
+      "turn": {
+        "unit": "p2919.5",
+        "unitSha256": "cc4cd526733fe376a4197a9a523c2e7b2db72be9fa035ec6986c2c6ab0650f0a",
+        "scalarRange": [
+          0,
+          5
+        ],
+        "expectedText": "PÇnßë"
+      },
+      "rest": {
+        "unit": "p2919.5",
+        "unitSha256": "cc4cd526733fe376a4197a9a523c2e7b2db72be9fa035ec6986c2c6ab0650f0a",
+        "scalarRange": [
+          18,
+          23
+        ],
+        "expectedText": "dlene"
+      },
+      "child": {
+        "unit": "p2919.5",
+        "unitSha256": "cc4cd526733fe376a4197a9a523c2e7b2db72be9fa035ec6986c2c6ab0650f0a",
+        "scalarRange": [
+          24,
+          30
+        ],
+        "expectedText": "rá’pel"
+      }
+    },
+    "reading": {
+      "privateThought": "The sound outside has not stopped.",
+      "publicAction": "Help the child settle.",
+      "uncertain": "How much of her fear can the child hear?",
+      "addedSpeech": [],
+      "addedSoundEffects": []
+    },
+    "layers": [
+      {
+        "profile": "fear",
+        "role": "private",
+        "from": "outside",
+        "peak": "turn",
+        "through": "child",
+        "residue": "still listening",
+        "allowedLanes": []
+      },
+      {
+        "profile": "protective",
+        "role": "public",
+        "from": "turn",
+        "peak": "rest",
+        "through": "child",
+        "allowedLanes": [
+          "pulse",
+          "focus"
+        ],
+        "gesture": "Let the imperative land plainly on the pulse."
+      },
+      {
+        "profile": "soothing",
+        "role": "public",
+        "from": "rest",
+        "peak": "child",
+        "through": "child",
+        "allowedLanes": [
+          "effort",
+          "release"
+        ],
+        "gesture": "Ease the effort into the address and carry its final consonant."
+      }
+    ],
+    "branches": [
+      {
+        "id": "hidden",
+        "note": "Keep her alarm private.",
+        "changes": []
+      },
+      {
+        "id": "heard-in-wait",
+        "note": "Let the child hear her listen before she turns back.",
+        "changes": [
+          {
+            "lane": "pause",
+            "before": "turn",
+            "deltaMs": 120,
+            "mode": "ripple",
+            "source": "fear"
+          }
+        ]
+      },
+      {
+        "id": "heard-in-recovery",
+        "note": "Keep the original silence. Let her briefly hurry before regaining the pulse.",
+        "changes": [
+          {
+            "lane": "time",
+            "anchor": "turn",
+            "durationRatio": 0.94,
+            "mode": "redistribute",
+            "rightPin": "rest.start",
+            "source": "fear"
+          }
+        ]
+      }
+    ],
+    "locks": [
+      "source-text",
+      "phone-order",
+      "speaker-identity",
+      "lexical-contrast",
+      "no-added-breath",
+      "common-master-gain"
+    ],
+    "comparison": {
+      "keepIdenticalThrough": "end-of-p2919.4",
+      "includeContext": true,
+      "order": "blinded",
+      "question": "When does the mother turn back to the child? Is she still listening outside?",
+      "allowAmbiguous": true
+    },
+    "unavailablePolicy": "Return the unfulfilled direction with its reason. Never add a storm, a cry or a gasp to illustrate the text."
+  },
+  "expectedToday": {
+    "state": "planning-only",
+    "writes": 0,
+    "reasons": [
+      "No approved word readings or alignment for this passage.",
+      "The scene and register operations are proposed interfaces."
+    ]
+  }
+}

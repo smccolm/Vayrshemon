@@ -1,4 +1,5 @@
 """Set the published native idiom inventory as a single-column Letter edition."""
+from base64 import b64decode
 from dataclasses import dataclass
 from itertools import groupby
 from math import ceil
@@ -14,12 +15,17 @@ from tools import shakespeare_collected as sc
 from tools.compose_historical_book import texts
 from tools.dictionary_print import BODY_BOTTOM, ENTRY_GAP, typeset_article
 from tools.dictionary_corpus import ROOT, sha
+from tools.engraved_title import place as place_engraved_title, verify as verify_engraved_title
 from tools.shakespeare_collected_pdf import render_duplex
 from tools.vayrshemon_idioms import FOLDER, GRIEF, TITLE as PROGRESSIVE, WORK
+from tools.vayrshemon_idioms import PUBLICATIONS
 
 
 TITLE = 'Vayrshemon Idiom Inventory'
-DEST = ROOT / 'Saves' / (TITLE + ' - Letter Print Edition')
+TITLE_ART = ROOT / 'Inputs/Print artwork' / (TITLE + ' Title Page - Approved.png')
+APPROVED_SHA = 'fc69bfe344f0ff031b94817094f982c95d4a123cc994fc5e75a956ef71197a0a'
+TITLE_TEXT_SHA = '9a0f5744b13c398adeb4bff82fd5a33d47d18a88863aa71f24dd336ecd66c08d'
+DEST = PUBLICATIONS / (TITLE + ' - Letter Print Edition')
 STAGE = ROOT / '.local' / 'idiom-print'
 NATIVE = TITLE + '.vay'
 PDF = TITLE + ' - Duplex Print.pdf'
@@ -150,7 +156,8 @@ class IdiomVolume(sc.Volume):
         pages = {p['pageId']:p for p in self.state['pages']}
         self.contents_heading = ''.join(sc.pe.text_of(pages[f['pageId']])[f['start']:f['end']] for f in fragments)
         self.prototype = self.state['pages'][4]
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId']==sc.pe.DRAMA_PUNCT))
+        punct = sc.book_fonts.production_punctuation(self.state)
+        self.proof = sc.Typesetter(punct)
         self.edition = dict(version=1, layoutVersion=sc.pe.COLLECTED, typography=dict(sc.pe.COMPACT_TYPE),
                             languageVersion=title, sourceSha256=receipt['sha256'],
                             ledgerSha256=ledger_sha or sha(WORK/'entries.json'), assets={}, pages={}, verses=[], sections=[])
@@ -236,9 +243,28 @@ class IdiomVolume(sc.Volume):
         return tops, destinations
 
 
+def illustrate_title(state, title):
+    """Preserve the searchable inventory title behind the approved well plate."""
+    from tools.paradise_lost_print import embed_title_plate
+
+    if verify_engraved_title(state, title) != TITLE_TEXT_SHA:
+        raise ValueError('The engraved Inventory title has changed')
+    if sha(TITLE_ART) != APPROVED_SHA:
+        raise ValueError('The approved Inventory title plate has changed')
+    edition = state['printEdition']
+    embed_title_plate(edition, edition['pages'][state['pages'][0]['pageId']], TITLE_ART)
+
+
 def verify(state, title, guide, expected, groups, folios):
     sc.pe.validate(state)
     edition = state['printEdition']
+    first = state['pages'][0]
+    spec = edition['pages'][first['pageId']]
+    assert spec['kind'] == 'title' and not spec['lines']
+    assert sc.pe.illustrated_title_text(spec, sc.pe.text_of(first)) == title
+    plate, = spec['images']
+    assert plate['asset'] == APPROVED_SHA == sha(TITLE_ART)
+    assert b64decode(edition['assets'][APPROVED_SHA]['png'], validate=True) == TITLE_ART.read_bytes()
     source = {p['pageId']:sc.pe.text_of(p) for p in state['pages']}
     strings = {r['id']:''.join(source[f['pageId']][f['start']:f['end']] for f in r['fragments'])
                for r in edition['verses']}
@@ -262,11 +288,17 @@ def verify(state, title, guide, expected, groups, folios):
 
 
 def build():
+    from tools.paradise_lost_print import title_art_metadata
+
     app = QApplication.instance() or QApplication([])
     receipt, language, title, guide, heads, groups, expected = source_material()
     volume = IdiomVolume(language,receipt)
     pages = paginate(list(body_lines(volume.proof,heads,groups)))
     tops, folios = volume.compose(title,guide,heads,groups,pages)
+    first, separator, last = title.rpartition(' i ')
+    assert separator
+    title_setting = place_engraved_title(volume.state, [first, 'i '+last])
+    illustrate_title(volume.state, title)
     print(f'Set {len(pages)} body pages and {len(folios)} subject openings',flush=True)
     STAGE.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=STAGE) as work:
@@ -289,7 +321,8 @@ def build():
             session.finish()
         physical = render_duplex(saved,work/PDF,TITLE,use_printed_folios=True,section_tops=tops)
         assert sha(FOLDER/(PROGRESSIVE+'.vay'))==receipt['sha256']
-        report = dict(title=TITLE,sourceSha256=receipt['sha256'],nativeSha256=sha(work/NATIVE),
+        report = dict(bookFonts=sc.book_fonts.receipt(saved),title=TITLE,titleSetting=title_setting,sourceSha256=receipt['sha256'],nativeSha256=sha(work/NATIVE),
+                      titleArtwork=title_art_metadata(saved, artwork=TITLE_ART),
                       pdfSha256=sha(work/PDF),nativePages=len(saved['pages']),physicalPages=physical,
                       duplexSheets=(physical+1)//2,bindingBlank=1,bodyFolios=len(pages),
                       idioms=receipt['idioms'],examples=receipt['examples'],

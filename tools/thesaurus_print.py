@@ -286,7 +286,7 @@ def build():
         pdf_state=saved|{'printEdition':saved['printEdition']|{'sections':sections}}
         physical=render_duplex(pdf_state,work/PDF,TITLE,use_printed_folios=True,section_tops=tops)
         assert sha(SOURCE)==receipt['sha256']
-        report=dict(title=TITLE, sourceSha256=receipt['sha256'],nativeSha256=sha(work/NATIVE),pdfSha256=sha(work/PDF),
+        report=dict(title=TITLE, sourceSha256=receipt['sha256'],bookFonts=sc.book_fonts.receipt(saved), nativeSha256=sha(work/NATIVE),pdfSha256=sha(work/PDF),
                     nativePages=len(saved['pages']),physicalPages=physical,duplexSheets=(physical+1)//2,bindingBlank=1,
                     bodyFolios=body_count,indexStartsOnFolio=body_count+1,
                     families=len(groups),primaryEntriesWithExample=len(groups),nativeSenseExamples=receipt['senseExamples'],

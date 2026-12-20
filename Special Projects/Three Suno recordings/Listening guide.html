@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Naraphim · Three recordings</title>
+<link rel="stylesheet" href="Media/style.css">
+<script defer src="Media/audio.js"></script>
+<script defer src="Media/notes.js"></script>
+<script defer src="Media/player.js"></script>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Naraphim <em>Listening room</em></div><nav><a href="#compare">Compare</a><a href="#method">Method</a></nav></header>
+<noscript>Enable JavaScript in a web browser to use the listening guide.</noscript>
+<div id="songs" role="group" aria-label="Choose a recording"></div>
+<div id="desk">
+<section id="deck" aria-label="Listening console">
+<div class="over"><span id="number"></span><span id="tonal"></span></div>
+<h1 id="songname"></h1>
+<div id="specs"></div>
+<div id="player">
+<div id="layers" role="group" aria-label="Choose an audio layer">
+<button>Original</button><button>Vocals</button><button>Backing</button>
+</div>
+<div id="chart">
+<canvas id="wave" role="img" aria-label="Peak waveform"></canvas>
+<div id="gram"><img id="spectrum" alt="Frequency over time, from 45 Hz to 16 kHz" draggable="false"><div id="freq"></div></div>
+<div id="region"></div><div id="head"></div><div id="hover"><span></span></div>
+<input id="seek" aria-label="Seek within displayed time" type="range" min="0" max="325" step="0.01" value="0">
+</div>
+<div id="ticks"></div>
+<div id="transport">
+<button id="go" class="gold" aria-label="Play"><span aria-hidden="true">▶</span></button>
+<button id="back" aria-label="Back five seconds">−5</button><button id="ahead" aria-label="Forward five seconds">+5</button>
+<output id="clock" aria-live="off"></output>
+<div class="spacer"></div>
+<button id="loop" aria-pressed="false" title="Repeat this passage">Loop</button>
+<button id="zoom" aria-pressed="false" title="Magnify this passage">Zoom</button>
+</div>
+<div class="current"><span id="times"></span><strong id="cueName"></strong></div>
+<div class="hint"><span id="layerHint">Original stereo MP3</span><span class="heat">Faint <b></b> Strong</span></div>
+<div id="alert" role="alert"></div>
+<audio id="audio" preload="metadata"></audio>
+</div>
+<p class="guide">Analysis buttons play short clips. The song map plays continuously from your selection. Switch layers at the same moment or zoom in to inspect the harmonics. Vocals and Backing are local estimates.</p>
+</section>
+<section id="read">
+<div id="tabs" role="group" aria-label="Choose notes"><button>Analysis</button><button>Song map</button><button>Prompt &amp; lyrics</button></div>
+<div id="content"></div>
+</section>
+</div>
+<section id="compare">
+<div class="over"><span>All three recordings</span><a href="#songs">Back to player ↑</a></div>
+<h2>Same pulse, three kinds of momentum</h2>
+<p>The pulse estimates fall within one beat per minute and the loudness readings within 0.6 LU. Yet one song marches, one plays like a scene and one dances. Listen to what the accompaniment does while the singer holds the floor.</p>
+<div id="matrix"><table><thead><tr><th>Recording</th><th>Length</th><th>Pulse<br>BPM</th><th>Overall<br>LUFS</th><th>Range<br>LU</th><th>Peak<br>dBTP</th><th>Side / mid<br>dB</th><th>Loudest 3 seconds<br>Time · LUFS</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="triplet">
+<article><h3>Rise · an answer</h3><p>Voice, choir and brass trade the same kind of gesture. The most repeatable unit is a short sentence with room for an answering vowel. Even “on and on” becomes a marching figure.</p><button data-tune="0">Hear the replies</button></article>
+<article><h3>Bad II · a witness</h3><p>The choir starts as atmosphere and ends up speaking about the character. The crowd taking a line from the soloist changes the meaning of that line. The unusually wide stereo image helps separate the actors.</p><button data-tune="1">Hear the aside</button></article>
+<article><h3>Fire · a crowd</h3><p>The group eventually sings in the first person. Leaving three words of pickup before the kick lets a listener anticipate the downbeat and join in. The most danceable moment begins in the absence of drums.</p><button data-tune="2">Hear the pickup</button></article>
+</div>
+<h3>What I would carry into the next composition</h3>
+<p>Give the singer a short wordless figure that can return in the instruments. Decide who answers each line. Reserve one sustained vowel for a turning point, then let the band fall away under it. Write the return of the beat against a specific word. Those choices can be heard and tested in a take.</p>
+<p>Rise and Bad II share their first ten style terms. The extra “high energy” on Rise is a weak explanation for how differently they move. The words, the distribution of voices and the space between refrains differ too, and Rise has a sample source. To test one change, keep a passage, model and source audio fixed and compare several takes with just the choir wording varied.</p>
+</section>
+<section id="method">
+<div class="over"><span>Listening notes · 15 December 2026</span><a href="#songs">Back to player ↑</a></div>
+<h2>How to read the evidence</h2>
+<div class="methods">
+<div><h3>Recordings &amp; prompts</h3><p>I listened through all three supplied MP3s and checked their embedded song IDs against the signed-in Suno pages. For each title, the full lyric text and cues agreed with the MP3 tags after removing whitespace. The Prompt &amp; lyrics panel reproduces the embedded text and Suno’s displayed Styles. Dates are local. I couldn’t verify the original model versions, slider settings or any hidden prompt fields from these pages.</p>
+<p>The players use local copies. The original audio matches the supplied files byte for byte. Source links go to Suno. Instrument names, tonal centers and dramatic readings are listening judgments. Timings are approximate, especially where a pickup crosses a section boundary.</p></div>
+<div><h3>Voice &amp; backing</h3><p>For a closer listen I estimated vocals locally with <a href="https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models" target="_blank" rel="noopener noreferrer">UVR-MDX-NET-Voc_FT</a> from Ultimate Vocal Remover using <a href="https://huggingface.co/aaatmy/uvr-mdx-net-onnx" target="_blank" rel="noopener noreferrer">the ONNX model parameters</a>. The backing is what remains after subtraction. Lead, choir and some reverb travel together. Instruments can leak through and sustained voices may be partly removed. These are listening aids. Always check against Original.</p>
+<p>I used stereo PCM at 44.1 kHz for separation and encoded the listening copies at 192 kbps. The charts use the pre-encode estimates. All three layers keep the same timeline and gain reference.</p></div>
+<div><h3>Sound &amp; scale</h3><p>The mirrored waveform shows the largest absolute sample in either channel in 10 ms bins, pooled to fit the display. The spectrogram runs from bass at the bottom to treble at the top on a logarithmic scale. Bright horizontal lines are sustained frequencies. Vertical bands often mark attacks. A stack of lines can belong to one voice.</p>
+<p>Each stereo spectrogram uses 8,192-sample Hann windows with 40 ms steps. The two longer images retain maxima over 80 ms. Color runs from −91 to −15 dB relative to the window sum. The pitch strips follow selected strong harmonics in the estimated vocals every 20 ms using 100 ms windows. Each chart covers the stable part and release of a syllable. These are approximate trajectories, unsuitable for assigning an exact vocal range.</p></div>
+<div><h3>Levels, rhythm &amp; harmony</h3><p>FFmpeg’s EBU R128 analysis supplies integrated loudness, loudness range, true peak and the loudest three-second interval. A rounded 0 dBTP means very little peak headroom. It does not establish clipping. Side / mid compares the energy in the stereo difference to the sum. Less negative values indicate more relative side energy.</p>
+<p>Short comparisons use stereo RMS in dBFS. The pulse estimate uses recurring spectral attacks within the 120–140 BPM family. A half-time count also works. For repeated choruses I folded pitch energy into twelve classes, centered and normalized each frame, then compared all twelve transpositions over nearby starts within ±1.8 seconds. Scores are mean similarities, not probabilities. The three layers share the same underlying recording.</p></div>
+</div>
+<footer><a href="Measurements.json">Measurements &amp; source hashes</a><a href="Three%20recordings.png">Full chart</a><a href="#songs">Back to player ↑</a></footer>
+</section>
+</main>
+</body>
+</html>

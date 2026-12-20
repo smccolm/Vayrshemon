@@ -1,0 +1,90 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten songs · Vayrshemon</title>
+<style>
+@font-face{font-family:Thimfora;src:url(data:font/ttf;base64,@FONT@) format("truetype")}
+*{box-sizing:border-box}
+html{scroll-padding-top:65px}
+body{margin:0;background:#f9f5ec;color:#132d32;font:18px/1.48 Georgia,serif}
+main,.wrap{width:min(94%,970px);margin:auto}
+.hero{background:linear-gradient(105deg,#072a34,#14484b);color:#fff9e9;padding:35px 0 27px}
+h1,h2,p{font-weight:400;margin:0}
+h1{font-size:clamp(46px,7vw,76px);line-height:1.12;letter-spacing:-.04em;margin:6px 0 12px}
+.hero p{max-width:740px;color:#e1ebe4}
+a{color:inherit;text-underline-offset:4px}
+.hero a,.hero .genre{color:#ffd08d}
+.genre,h4,button,nav,summary,.source,.links,footer{font:600 14px/1.45 "Segoe UI",sans-serif}
+.genre,h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#22625b}
+nav{background:#f2e9d9;position:sticky;top:0;z-index:1;border-bottom:1px solid #d9d0bd;padding:10px 0}
+nav .wrap,header,.links,.take{display:flex;align-items:center;gap:12px}
+nav .wrap{flex-wrap:wrap}
+button{color:#153c40;border:1px solid #b3bcb1;background:transparent;cursor:pointer;border-radius:5px;padding:6px 12px}
+button[aria-pressed=true]{background:#93392d;color:white;border-color:#93392d}
+button:hover,button:focus-visible,.links a:hover{outline:2px solid #dc9a52;outline-offset:2px}
+#all{margin-right:auto}
+header{flex-wrap:wrap}
+article{padding:27px 0 24px;border-bottom:1px solid #cdc7b8}
+.number{font-size:30px;color:#965135;font-style:italic;min-width:45px}
+h2{font-size:30px;line-height:1.25}
+h2 i{font-size:19px;color:#526663;margin-left:6px;display:inline-block}
+.links{margin-left:auto;gap:8px}
+.take{gap:0}
+.links a{color:#fffef2;background:#0c514f;border-radius:5px 0 0 5px;padding:9px 12px;text-decoration:none;font-variant-numeric:tabular-nums}
+.mark{border-radius:0 5px 5px 0;font:23px/1 "Segoe UI Symbol",sans-serif;padding:0;width:40px;height:38px}
+article>p{margin:13px 0 5px;max-width:79ch}
+.ear{color:#8b4027;font-style:italic;margin-bottom:10px}
+summary{cursor:pointer;color:#185655;padding:5px 0}
+details[open]{border-left:2px solid #dcc7a9;padding-left:16px;margin:10px 0 18px}
+details p,pre{font-size:16px;margin:9px 0}
+pre{font-family:Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+h4{margin:20px 0 6px;border-top:1px solid #ddd5c5;padding-top:12px}
+.line{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:7px 0;break-inside:avoid}
+.line i{color:#405c5c}
+.script{display:block;font:29px/1.23 Thimfora,Georgia,serif;overflow-wrap:anywhere}
+.reply{padding-left:16px;color:#1c716c}
+footer{padding:28px 0 60px;font-weight:400;max-width:85ch}
+footer p{margin-bottom:12px}
+#none{padding-top:24px}
+@media(max-width:760px){main,.wrap{width:91%}.links{width:100%;margin-left:0}h2{font-size:26px}.number{display:none}.line{display:block}.line i{font-size:16px}#all{margin-right:0}nav .wrap{gap:6px}.links a{padding:9px}nav button{font-size:12px}html{scroll-padding-top:100px}}
+@media print{nav,button{display:none}article{break-inside:avoid}.hero,.hero p,.hero a,.hero .genre{background:white;color:black}}
+</style>
+<div class="hero" id="top"><div class="wrap">
+<div class="genre">Vayrshemon &nbsp; / &nbsp; 20 performances &nbsp; / &nbsp; @TIME@</div>
+<h1>Ten songs</h1>
+<p>For the quick pulse and voices of <i>Palila Fāwe</i>, start with <a href="#song10">Nēshem</a> and <a href="#song01">Melomi</a>. For a change of color, try <a href="#song05">Vīlôwe</a> and <a href="#song06">Melsa</a>. Each A or B opens a full recording on Suno.</p>
+</div></div>
+<nav><div class="wrap"><a href="#top">↑ Top</a><button id="all" aria-pressed="false">Favorites · 0</button><button id="save">Save picks as text</button><span role="status" id="notice"></span></div></nav>
+<main>
+<p id="none" hidden>Mark a heart beside any take to keep it here.</p>
+@SONGS@
+<footer>
+<p>The two performances of each song came from one v6-mini request. A and B follow the order in the workspace when the song was created. The times are Suno’s display lengths. Tempos and musical details describe the arrangements requested. The words are the submitted compositions, with their original readings and meanings. The recordings may vary.</p>
+<p>Hearts are personal listening notes in this browser. They never send likes to Suno. Save a text copy to keep a list of links. Numbered inspirations refer to the Vayrshemon Idiom Inventory.</p>
+<p>16–17 December 2026 · Whitehorse &nbsp; / &nbsp; <a href="#top">Back to the beginning</a></p>
+</footer></main>
+<script>
+const all=document.getElementById('all'), none=document.getElementById('none'), note=document.getElementById('notice');
+const marks=Array.from(document.querySelectorAll('.mark'));
+const liked=b=>b.getAttribute('aria-pressed')==='true';
+const key='vayrshemon-ten-v1';
+const sync=()=>{
+ const count=marks.filter(liked).length;
+ all.textContent=liked(all)?'Show all · '+count+' picks':'Favorites · '+count;
+ for(const b of marks){b.textContent=liked(b)?'♥':'♡';b.parentElement.hidden=liked(all)&&!liked(b);b.parentElement.style.display=b.parentElement.hidden?'none':''}
+ for(const row of document.querySelectorAll('article'))row.hidden=liked(all)&&!row.querySelector('.mark[aria-pressed=true]');
+ none.hidden=!liked(all)||count>0;
+};
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');for(const b of marks)if(saved.includes(b.dataset.key))b.setAttribute('aria-pressed','true')}catch{}
+for(const b of [...marks,all])b.addEventListener('click',()=>{
+ b.setAttribute('aria-pressed',String(!liked(b)));sync();
+ note.textContent='';
+ try{localStorage.setItem(key,JSON.stringify(marks.filter(liked).map(x=>x.dataset.key)))}catch{note.textContent='Session only. Save a copy.'}
+});
+document.getElementById('save').addEventListener('click',()=>{
+ const text=marks.filter(liked).map(b=>b.dataset.label+'\n'+b.previousElementSibling.href).join('\n\n');
+ if(!text){note.textContent='Choose a heart first.';return}
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([text+'\n'],{type:'text/plain;charset=utf-8'}));link.download='Vayrshemon - My picks.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+});
+sync();
+</script></html>

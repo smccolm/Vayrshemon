@@ -1,10 +1,34 @@
 # Starting the next translation
 
+## Automation and artificial intelligence
+
+Naraphim approved four nouns on 16 December 2026. The AI calque means **robot + alien + baby**. Its parts are *irdãthsünal* + *vesnapô* + *nevpel*. The middle word concerns origin. The child is the head of the compound.
+
+| Analysis key | Transliteration 7 | Use |
+| --- | --- | --- |
+| `automaton` | irdajzhsünal | A device that moves by its own mechanism |
+| `robot` | irdãthsünal | An instrument that carries out a task |
+| `automation` | ef’irdãth | The process by which the task proceeds on its own |
+| `artificial_intelligence` | irdãthsünalvesnapônevpel | AI, robot + alien + baby |
+
+`tools.editorial_language.load_current()` verifies and applies the additions after opening the sealed 0.13 package. For another working vocabulary, call `tools.automation_register.load_into(language)`. The dictionary intake also reads the supplement’s `Working/dictionary-additions.json`. Use the complete lexical keys when compiling a later register, since the readings of individual roots can vary across the books. For example, the plural accusative is *irdãthsünalvesnapônevpelunget*. The catalogue accepts AI and A.I. and retains *Ai* as a separate older reading.
+
+[Open the supplement](../Saves/Automation%20and%20artificial%20intelligence/Open%20the%20supplement.html) for definitions, chart pronunciations, examples, the word-choice group and both native editions. The grammar source includes the four examples in its chapter on mechanisms. The idiom note traces the maritime image to “The gate keeps moon-time” (723). Preserve *irdajzh’na sünalun* in Hobbes, Introduction, Hobbes_0161_65.3. The usage examples in the supplement are new compositions.
+
+The source register is in `data/language/automation/`. The branch `automation-2026-12-16` in `Saves/Archive/Language Development - Automation/Automation.vayforge` carries the vocabulary, corpus, grammar, wiki and decision. Its local archive and parent are recorded in the supplement’s `Working/forge-reference.json`.
+
+The build sequence is `python -m tools.automation_register`, `python -m tools.automation_forge`, `python -m tools.automation_publication` and `python -m tools.automation_indexes`. The Forge step needs the local 0.13 project. The print step uses ReportLab and accepts `VAYRSHEMON_PDF_LIBS` for a separate installation. Rerun the index step after refreshing any base catalogue. Existing volume IDs and PDF folios stay fixed. Check with `python -m unittest tests.test_automation_register` and `node tools/automation_browser_check.cjs` with Playwright and an optional `CHROME_BIN`.
+
+## Other registers
+
 For Bacon’s philosophical prose, call `tools.bacon_register.load_into(language)`. The register in `data/language/bacon-prose/` connects 1,906 readings to the revised four-column manuscript, 54 word-choice groups, 19 idioms and images, and 12 grammar examples. The entries include reading-specific definitions, spoken forms and cited examples. Conflicting forms in a historical language instance keep their established keys. The loader assigns the later witness a separate key for use in examples. The underlying historical package stays sealed.
 
 Use `tools.translation_policy.display` on the display copy of a new translation and run `tools.translation_policy.validate_edition` before layout and at reopening. Preserve the raw witness separately. The proper-name check compares native readings with both the normalized name and words actually printed in that passage. London is *Nilomvaril*, from river and crown. Match the referent before adopting an earlier name.
 
 Open `Saves/The Advancement of Learning - Reference Supplement/Open the Bacon supplement.html` to search the entries, follow reciprocal links and open examples in context. See `Working/publication.json` there for publication identities and totals.
+
+
+For astronomical and physical prose, use `tools.astronomical_register.load_into(language)` after the mathematical register. The Galileo supplement in `data/language/astronomical-prose/` contains 1,289 source-cited entries and 19 constructions. The searchable register includes the native example, Transliteration 7 headword, English witness, construction gloss and passage locator. Its sense distinctions identify context-specific replacements. The independent language pin and inherited dictionary senses remain available. The published dictionary uses the source-specific definitions in `tools/galileo_reference_readings.txt` and the compiled intake in `Saves/Vayrshemon Dictionary/Working/galileo-senses.json.gz`. The thesaurus selections are in `tools/galileo_reference_groups.txt`. Rebuild the dictionary and thesaurus with `tools/conventional_reference.py` and their reader’s guides with `tools/conventional_reference_guide.py`. Use `tools/vayrshemon_idioms.py` and `tools/idiom_print.py` for the two idiom editions. `tools/galileo_reference_proof.py` checks the published articles and examples against the preceding editions.
 
 For mathematical prose, load the Dirichlet and abelian-field supplement with `tools.mathematical_register.load_into(language)`. The shared entries in `data/language/mathematical-prose/lexicon.json` give native slots, Transliteration 7 readings, meanings, derivation keys and manuscript examples. The companion `grammar.json` records the constructions for stipulation, quantified restrictions, mathematical operators, exact large quantities and abstract-object anaphora. The register distinguishes integral structure from integration and zeros of functions from the numeral zero. The first edition’s 1,347 provisional senses have source-based decisions in the monograph’s `Working/Editorial review/sense-decisions.json`. The shared register keeps the 1,328 reviewed meanings, documents the 19 retired readings and records additional mathematical distinctions. Keep an existing semantic identity for the same use, and record a distinct key, meaning, derivation and cited passage when a later work introduces a new one.
 

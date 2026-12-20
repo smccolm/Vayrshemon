@@ -82,6 +82,7 @@ class AuthoringSession(QObject):
         self.saved_revision=None
         self._saved_digest=None
         self.migrated_from=None
+        self.font_compatibility=[]
         self.durable_revision=-1
         self.recovery_error=None
         self.recovery_enabled=recovery
@@ -133,7 +134,7 @@ class AuthoringSession(QObject):
         did=identity('document')
         page=self.make_page(did,width,height)
         return dict(documentId=did,title=title,revision=self.revision,pages=[page],activeFrameId=page['frames'][0]['frameId'],
-                    fontSources=self.font_sources(),recipe=deepcopy(self.fonts.recipe),features={'kern':True,'liga':True},
+                    fontSources=self.font_sources(new=True),recipe=deepcopy(self.fonts.recipe),features={'kern':True,'liga':True},
                     view=dict(mode='color',baselines=False,origins=False,bounds=False,zoom=.8),styles=[])
 
     def make_page(self,did,width,height):
@@ -143,7 +144,10 @@ class AuthoringSession(QObject):
         frame=dict(frameId=identity('frame'),name='Body',x='18000000',y='18000000',width=fw,height=fh,overflow='show',content=blank_content(did,fw,fh))
         return dict(pageId=identity('page'),name='Page',width=w,height=h,margins={s:'18000000' for s in ('top','right','bottom','left')},frames=[frame])
 
-    def font_sources(self): return [dict(fontId=f.font_id,sha256=f.sha256,path=str(f.path)) for f in self.fonts.faces.values()]
+    def font_sources(self,*,new=False):
+        from .book_fonts import ROLES
+        return [dict(fontId=f.font_id,sha256=f.sha256,path=str(f.path)) for f in self.fonts.faces.values()
+                if not new or f.sha256 not in ROLES]
 
     def current_page(self):
         return next(page for page in self.state['pages'] if any(f['frameId']==self.state['activeFrameId'] for f in page['frames']))
@@ -387,6 +391,8 @@ class AuthoringSession(QObject):
                    state=state,sha256=digest(state),history=self.history[-256:],
                    savedPath=str(self.saved_path) if self.saved_path else None,savedHash=self.saved_hash,
                    savedDigest=self._saved_digest,migratedFrom=self.migrated_from)
+        if self.font_compatibility:
+            entry['fontCompatibility']=self.font_compatibility
         try:
             entry['checkpointId'] = uuid.uuid4().hex
             write_atomic(self.recovery_path,storage_payload(entry),limit=self.max_file_bytes)
@@ -435,12 +441,18 @@ class AuthoringSession(QObject):
             entry=read_checkpoint(path,self.max_file_bytes)
             if entry.get('recoveryVersion')!='0.1.0': raise ValueError('UNSUPPORTED_RECOVERY_VERSION')
             if digest(entry['state'])!=entry['sha256']: raise ValueError('RECOVERY_HASH_MISMATCH')
-            state=self.resolve_fonts(entry['state'],font_paths)
+            from .book_fonts import select
+            plan=select(self.fonts,entry['state'],font_paths)
+            state=self.resolve_fonts(plan.apply(deepcopy(entry['state'])),font_paths)
             self._restore(state)
+            self.font_compatibility=plan.details() or entry.get('fontCompatibility',[])
             self.revision=max(self.revision,state['revision'])+1
             self.saved_path=Path(entry['savedPath']) if entry.get('savedPath') else None
             self.saved_hash=entry.get('savedHash'); self._saved_digest=entry.get('savedDigest')
             self.migrated_from=entry.get('migratedFrom')
+            if self.font_compatibility and self.saved_path:
+                self.migrated_from=str(self.saved_path)
+                self.saved_path=self.saved_hash=None
             self.history=entry.get('history',[])[-256:]
             self._undo=[]; self._redo=[]; self._state=self.capture()
             self.checkpoint()
@@ -469,10 +481,22 @@ class AuthoringSession(QObject):
         if path.exists():
             if path!=self.saved_path: raise ValueError('SAVE_AS_TARGET_EXISTS')
             if file_hash(path)!=self.saved_hash: raise ValueError('DOCUMENT_CHANGED_ON_DISK')
-        state=self.capture(); self.validate(state)
+        state=self.capture()
+        self.validate(state)
         self.resolve_fonts(state)
         payload=dict(format='vayrshemon.document',formatVersion=self.file_version,state=state,history=self.history[-256:],engine=self.fingerprint())
         payload=self.prepare_save_payload(payload)
+        if self.font_compatibility:
+            # First verify the preview against the live document. Only then
+            # assign the copy its permanent identity and bind the preview to it.
+            state['documentId']=identity('document')
+            for page in state['pages']:
+                for frame in page['frames']:
+                    frame['content']['document']['documentId']=state['documentId']
+            if 'shellPreview' in payload:
+                from .saved_preview import state_hash
+                payload['shellPreview']['stateSha256']=state_hash(state)
+            self.validate(state)
         Draft202012Validator(self.document_schema).validate(payload)
         stored=storage_payload(payload)
         # Preview preparation may take time. Recheck the destination before
@@ -496,6 +520,11 @@ class AuthoringSession(QObject):
                     except FileExistsError:pass
                 finally:temporary.unlink(missing_ok=True)
         write_atomic(path,stored,replace=replacing,limit=self.max_file_bytes)
+        if self.font_compatibility:
+            self._restore(state)
+            self._state=self.capture()
+            self.font_compatibility=[]
+            self._undo=[]; self._redo=[]
         self.saved_path=path; self.saved_hash=file_hash(path)
         self._last_saved_preview=payload.get('shellPreview')
         self.saved_revision=self.revision; self._saved_digest=self.content_digest(state)
@@ -543,13 +572,11 @@ class AuthoringSession(QObject):
 
     def preflight(self,path):
         path,payload,state,migrated=self.read_file(path)
-        missing=[]
-        for source in state['fontSources']:
-            candidate=self.fonts.document_path(source['path'],source['sha256'])
-            try: found=candidate.is_file() and candidate.stat().st_size<=64*1024*1024 and hashlib.sha256(candidate.read_bytes()).hexdigest()==source['sha256']
-            except OSError: found=False
-            if not found: missing.append(source)
-        return dict(path=str(path),migrationRequired=migrated,missingFonts=missing,title=state['title'],pages=len(state['pages']))
+        from .book_fonts import select
+        plan=select(self.fonts,state)
+        return dict(path=str(path),migrationRequired=migrated or bool(plan.changes or plan.omitted),missingFonts=plan.missing,
+                    fontCompatibility=plan.details(),unusedFonts=plan.omitted,
+                    title=state['title'],pages=len(state['pages']))
 
     def resolve_fonts(self,state,font_paths=None,*,copy_state=True):
         if copy_state: state=deepcopy(state)
@@ -577,9 +604,14 @@ class AuthoringSession(QObject):
         self.report_open('Reading and checking document',5)
         path,payload,state,migrated=self.read_file(path)
         self.report_open('Resolving exact fonts',55)
+        from .book_fonts import select
+        plan=select(self.fonts,state,font_paths)
+        plan.apply(state)
         state=self.resolve_fonts(state,font_paths,copy_state=False)
         self.report_open('Preparing the visible page',65)
         self._restore(state,take_ownership=True)
+        self.font_compatibility=plan.details()
+        migrated=migrated or bool(plan.changes or plan.omitted)
         self.revision=max(self.revision,state['revision'])+1 if advance_revision else state['revision']
         self.saved_path=None if migrated else path
         self.saved_hash=None if migrated else file_hash(path)
@@ -587,14 +619,14 @@ class AuthoringSession(QObject):
         self.migrated_from=str(path) if migrated else None
         self.report_open('Preparing editing history',75)
         self._state=self.capture()
-        self._saved_digest=None if migrated else self.content_digest(self._state)
+        self._saved_digest=None if migrated and not (plan.changes or plan.omitted) else self.content_digest(self._state)
         self._undo=[]; self._redo=[]; self.history=payload.get('history',[])[-256:]
         self.report_open('Writing recovery checkpoint',90)
         self.checkpoint(snapshot=self._state); self.remember(path); self.changed.emit()
         self._last_opened_preview=payload.get('shellPreview')
         self.log.emit('persistence','DOCUMENT_OPENED',path=str(path),revision=self.revision,migrated=migrated)
         self.report_open('Document ready',100)
-        return dict(path=str(path),revision=self.revision,migrated=migrated)
+        return dict(path=str(path),revision=self.revision,migrated=migrated,fontCompatibility=self.font_compatibility)
 
     def report_open(self,stage,progress):
         self.log.emit('persistence','DOCUMENT_OPEN_PROGRESS',stage=stage,progress=progress)
@@ -603,6 +635,7 @@ class AuthoringSession(QObject):
 
     def new(self,title='Untitled',width=612,height=792):
         self._restore(self.new_state(title,width,height))
+        self.font_compatibility=[]
         self.revision+=1
         self.saved_path=None; self.saved_hash=None; self.saved_revision=None; self._saved_digest=None; self.migrated_from=None
         self._undo=[]; self._redo=[]; self.history=[]

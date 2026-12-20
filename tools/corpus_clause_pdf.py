@@ -34,7 +34,8 @@ def render(group):
     assert ed['sections']==olded['sections'] and len(new['pages'])==len(old['pages'])
     diff=[(n,pg,ed['pages'][pg['pageId']]) for n,pg in enumerate(new['pages'],1) if ed['pages'][pg['pageId']]!=olded['pages'][pg['pageId']]]
     assert all(spec['kind'] in ('opening','body') for n,p,spec in diff)
-    proof=Typesetter(next(f for f in new['fontSources'] if f['fontId']==pe.DRAMA_PUNCT)) if group!='bible' else None
+    from vayrshemon.book_fonts import proof_source
+    proof=Typesetter(proof_source(new)) if group!='bible' else None
     out=io.BytesIO();c=Canvas(out,pagesize=(612,792),pageCompression=1)
     if group=='bible':
         sys.path.insert(0,str(BP/'Authoring'))

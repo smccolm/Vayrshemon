@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Meridian and Porcelain</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;background:#f3efe6;color:#13293b;padding:36px 48px 35px;font-family:'Segoe UI',Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{padding-bottom:22px;border-bottom:1.3px solid #b5a482}
+h1{font:normal 56px/1 'Garamond',Georgia,serif;letter-spacing:-2px}
+#logo{width:113px;display:block}
+main{display:grid;grid-template-columns:1fr 1fr;gap:29px 50px;padding:29px 0 37px}
+figure{text-align:center}
+figure svg{display:block;width:100%}
+h2{font:normal 39px/1.1 'Garamond',Georgia,serif;letter-spacing:-.8px;margin:9px 0 6px}
+p{font-size:19px;color:#475b66;line-height:1.4}
+footer{border-top:1.3px solid #b5a482;padding-top:23px}
+footer p{font-size:20px}
+footer strong{font-weight:600;color:#152d3e;font-variant-numeric:tabular-nums}
+sub{font-size:13px;vertical-align:-4px}
+</style>
+<header><h1>Meridian &amp; Porcelain</h1><p>17 December 2026</p></header>
+<main>
+<figure><div></div><figcaption><h2>Meridian</h2><p>One rotation per day</p></figcaption></figure>
+<figure><div></div><figcaption><h2>Porcelain</h2><p>One rotation every twelve hours</p></figcaption></figure>
+</main>
+<footer>
+<p>Whitehorse &nbsp;·&nbsp; <strong>10:07:47</strong> &nbsp;·&nbsp; <strong>1,912B<sub>12</sub></strong> seconds since midnight</p>
+<p id="phase"></p>
+</footer>
+<script src="clock-core.js"></script>
+<script>
+const moon=lunarReading(new Date('2026-12-17T17:07:47Z'));
+document.getElementById('phase').textContent=moon.label;
+document.querySelectorAll('figure div').forEach((g,i)=>makeLunarClock(DialArt,1-i,'study'+i)(g)(36467,moon));
+</script>
+</html>

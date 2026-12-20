@@ -98,7 +98,7 @@ class RiemannVolume(LockeVolume):
         assert sc.digest(REFERENCE)==sc.read(REFERENCE.parent/'edition-manifest.json')['nativeSha256']
         self.state=sc.unpack(sc.read(REFERENCE))['state']
         self.prototype=self.state['pages'][0]
-        self.proof=sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId']==sc.pe.DRAMA_PUNCT))
+        self.proof=sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition=dict(version=1,layoutVersion=sc.pe.COLLECTED,typography=dict(sc.pe.COMPACT_TYPE),
                           languageVersion=ledger['languageVersion'],sourceSha256=summary['nativeSha256'],
                           ledgerSha256=summary['ledgerSha256'],pages={},verses=[],sections=[],assets={})
@@ -443,7 +443,7 @@ def build(*, update_title=False):
         from tools.wealth_print import replace_pdf_title
         replace_pdf_title(DEST/PDF,STAGE/PDF,artwork=TITLE_ART)
     manifest=dict(title=TITLE,sourceProgressiveSha256=summary['nativeSha256'],ledgerSha256=summary['ledgerSha256'],
-                  sourcePassages=summary['expectedPassages'],**check,nativeSha256=sc.digest(STAGE/NATIVE),
+                  sourcePassages=summary['expectedPassages'],**check,bookFonts=sc.book_fonts.receipt(state,preserve_issued=update_title), nativeSha256=sc.digest(STAGE/NATIVE),
                   pdfSha256=sc.digest(STAGE/PDF),nativePages=len(state['pages']),pdfPages=physical,
                   duplexSheets=(physical+1)//2,bodyStartsOnNativePage=volume.start_body,
                   contentsPages=volume.contents_pages,chapterFolios=volume.folios,saveReopenIdentical=True,

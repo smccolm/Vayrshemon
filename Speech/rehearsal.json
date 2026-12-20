@@ -1,0 +1,79 @@
+{
+  "scope": "CPU only, one local run. Timings are observations, not service limits.",
+  "loadVoiceSeconds": 0.767,
+  "books": [
+    {
+      "work": "Poetic Anthology",
+      "parallel": "833589911d5aafac8f04a85c32df64d15b730b6820ccc2543246de97bb3e3ffc",
+      "letter": "ac23858db448f13cac176984f8104a9396a443f75c74f4d9a24d705c0e9c4f29",
+      "renders": [
+        {
+          "card": "spoken",
+          "seconds": 23.708,
+          "cues": 6,
+          "audioSha256": "2566aefcd9cef61e462e513c365c6173015629de1cfeecbfd1ecb3a5a4bd1cf6",
+          "renderSeconds": 4.434,
+          "identicalWav": true
+        },
+        {
+          "card": "cadence",
+          "seconds": 25.988,
+          "cues": 6,
+          "audioSha256": "3a82ffc5c5274e928ae6c6fb794754adcd9b88978762d3050b7c0332baa5823a",
+          "renderSeconds": 4.373,
+          "identicalWav": true
+        },
+        {
+          "card": "springbok",
+          "seconds": 12.937,
+          "cues": 2,
+          "audioSha256": "02fc53b8d0b3e730d949eed00ac67fc51dd3e6c08319374718d386d06552140c",
+          "renderSeconds": 1.968,
+          "identicalWav": true
+        },
+        {
+          "card": "expressive",
+          "seconds": 22.709,
+          "cues": 6,
+          "audioSha256": "3780607d06c7e67c37ad59bd2ff7a1d42d6911076cdfed43bfa43c6431fe26ea",
+          "renderSeconds": 4.217,
+          "identicalWav": true
+        },
+        {
+          "card": "cradle",
+          "seconds": 11.595,
+          "cues": 2,
+          "audioSha256": "17801c6996a60f68bb9734253583ede4c200272657972606082225ed03f969ae",
+          "renderSeconds": 2.049,
+          "identicalWav": true
+        }
+      ],
+      "unchangedBooks": true
+    },
+    {
+      "work": "Comprehensive Vayrshemon Grammar",
+      "parallel": "46b6b3483b3f8efed0c3bdfdc1b2c35fe7591abb9d2fc6bef418a0c2f3a8eaa2",
+      "letter": "9b400718f0c1e1ec4ea0d17cabe84ae3c5e977b4a93255bf00be641046567c1f",
+      "renders": [
+        {
+          "card": "commands",
+          "seconds": 7.353,
+          "cues": 2,
+          "audioSha256": "5f9acf11867592d8f998240531b5b1cdffdbc8dc675fa026991dab5a4d1e5094",
+          "renderSeconds": 1.326,
+          "identicalWav": true
+        },
+        {
+          "card": "echo",
+          "seconds": 6.121,
+          "cues": 3,
+          "audioSha256": "ef4e01ba869c91cc7f6b4fafc91937596bece50d7d2c452d6c52d6fc14eed41d",
+          "renderSeconds": 1.218,
+          "identicalWav": true
+        }
+      ],
+      "unchangedBooks": true
+    }
+  ],
+  "loadExpressiveVoiceSeconds": 1.365
+}

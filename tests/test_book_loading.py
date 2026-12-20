@@ -1,5 +1,7 @@
 """Book loading must preserve validation and scan paragraph groups linearly."""
 from copy import deepcopy
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 from jsonschema import Draft202012Validator,ValidationError
@@ -22,10 +24,11 @@ def frame(fid,x,count=1,text='Structural test'):
 
 class BookLoadingTests(unittest.TestCase):
     def test_restore_scans_pairs_directly_and_preserves_mismatch_diagnostics(self):
-        state={'pages':[{'pageId':str(i),'frames':[frame(str(i)+'b',100),frame(str(i)+'a',0)]}
+        state={'documentId':'document.test-alignment','pages':[{'pageId':str(i),'frames':[frame(str(i)+'b',100),frame(str(i)+'a',0)]}
                         for i in range(1000)]}
         before=deepcopy(state)
         book=AlignmentScan()
+        book.root=Path(self.enterContext(tempfile.TemporaryDirectory()))
         with patch('vayrshemon.automatic_alignment.spread_frames',side_effect=AssertionError('Repeated page search')):
             book._restore(state,take_ownership=True)
             self.assertEqual(book.automatic_alignment['status'],'ready')

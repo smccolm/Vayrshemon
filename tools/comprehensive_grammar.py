@@ -11,7 +11,7 @@ import sys
 from tools.compose_historical_book import texts
 from tools.dictionary_corpus import ROOT, page_stream, sha
 from tools.dictionary_layout import FIELDS
-from tools.dictionary_lexicon import language_set
+from tools.dictionary_lexicon import language_set, save_gzip
 from tools.editorial_language import TOKEN, WORD
 from tools.unta_language import quantity
 from tools.vayrshemon_idioms import InventoryLayout, subject_guide, manuscript as idiom_manuscript
@@ -25,6 +25,7 @@ TITLE = NAME + ' - Four-Column Progressive Edition'
 FOLDER = ROOT / 'Saves' / TITLE
 WORK = FOLDER / 'Working'
 STAGE = ROOT / '.local/grammar-first'
+ROW_LEDGER = 'grammar-rows.json.gz'
 BOOKS = dict(prince='The Prince', locke='Two Treatises of Government', hobbes='Leviathan',
              milton='Paradise Lost', boyle='The Sceptical Chymist', dampier='A New Voyage Round the World')
 IDIOMS = ROOT / 'Saves/Vayrshemon Idiom Inventory - Four-Column Progressive Edition/Working'
@@ -166,6 +167,16 @@ def chapter_studies(lines):
         yield line
     yield '@ study'
     yield from studies[chapter]
+
+
+def grammar_source():
+    """Extend the mechanisms chapter without shifting the numbered studies."""
+    lines = (WORK/'grammar.txt').read_text(encoding='utf8').splitlines()
+    at = next(i for i,line in enumerate(lines) if line.startswith('# Reference A.'))
+    lines[at:at] = [line for title in SUPPLEMENTS for line in (WORK/(title+'.txt')).read_text(encoding='utf8').splitlines()]
+    at = next(i for i,line in enumerate(lines) if line.startswith('# Parts, clearances and the language of fit |'))
+    lines[at:at] = (WORK/'automation.txt').read_text(encoding='utf8').splitlines()
+    return list(chapter_studies(lines))
 
 
 def compile_book():
@@ -328,10 +339,7 @@ def compile_book():
                ['shared cases','same native','same gloss'],
                f'Dramatic 0.12 and 0.13. {values[0]} shared cases, {values[1]} with identical native wording and {values[2]} with identical construction gloss.')
     extensions['controls'] = controls
-    lines = (WORK/'grammar.txt').read_text(encoding='utf8').splitlines()
-    at = next(i for i,line in enumerate(lines) if line.startswith('# Reference A.'))
-    lines[at:at] = [line for title in SUPPLEMENTS for line in (WORK/(title+'.txt')).read_text(encoding='utf8').splitlines()]
-    lines = list(chapter_studies(lines))
+    lines = grammar_source()
     literary_pages=collate_literary_witnesses(lines)
     for line in lines:
         if not line.strip(): continue
@@ -511,7 +519,7 @@ def compile_book():
     ordinal = 0
     authored('section','list of thing:pl in chart_grammar',name,section)
     index_lines = [(line, filename=='chapter-study-index.txt') for filename in
-                   ('subject-index.txt','literary-index.txt','specialist-index.txt','chapter-study-index.txt')
+                   ('subject-index.txt','literary-index.txt','specialist-index.txt','automation-index.txt','chapter-study-index.txt')
                    for line in (WORK/filename).read_text(encoding='utf8').splitlines() if line.strip()]
     for line, in_study in sorted(index_lines,key=lambda item:item[0].casefold()):
         label,analysis,anchor = line.split(' | ')
@@ -523,6 +531,10 @@ def compile_book():
     return rows,witnesses,corpus
 
 
+def ledger_digest(rows):
+    return hashlib.sha256(json.dumps(rows, ensure_ascii=True, sort_keys=True).encode()).hexdigest()
+
+
 def publish():
     rows,witnesses,corpus=compile_book()
     print('Compiled',len(rows),'rows',flush=True)
@@ -530,7 +542,8 @@ def publish():
     STAGE.mkdir(parents=True,exist_ok=True)
     stage=STAGE/'publication.vay'
     target=FOLDER/(TITLE+'.vay')
-    receipt=WORK/'publication.json'
+    output=target.parent/'Working'
+    receipt=output/'publication.json'
     if target.exists() and (not receipt.exists() or sha(target)!=json.loads(receipt.read_bytes())['sha256']):
         raise ValueError('Existing book has independent edits.')
     sources=[*SOURCES.values(),LETTER_FILE,IDIOMS/'entries.json',IDIOMS/'idioms.txt',ROOT/'Inputs/Language Terms.jpg',
@@ -541,13 +554,17 @@ def publish():
     for sub in ['consolidated-0.10','later-dramatic-0.11','later-dramatic-0.12','later-dramatic-0.13']:
         sources.append(ROOT/'data/language'/sub/'grammar.md')
         sources.append(LANG_DATA/sub/'lexicon.json')
-    sources += [WORK/(title+'.txt') for title in (*SUPPLEMENTS,'literary-index','specialist-index','chapter-study-index')]
+    sources += [WORK/(title+'.txt') for title in (*SUPPLEMENTS,'literary-index','specialist-index','chapter-study-index','automation','automation-index')]
+    sources.append(LANG_DATA/'automation'/'lexicon.json')
     sources += sorted(WORK.glob('depth-*.txt'))
     sources.append(WORK/'specialist-sources.json')
     sources += [SOURCES[b].with_name('dictionary-additions.json') for b in ('dampier','boyle')]
     sources += [LANG_DATA/('later-dramatic-'+v)/'flow-cases.json' for v in ('0.12','0.13')]
     hashes={str(p.relative_to(ROOT)):sha(p) for p in sources}
-    digest=hashlib.sha256(json.dumps(rows,ensure_ascii=True,sort_keys=True).encode()).hexdigest()
+    # Capture the rows before either layout adds its own page numbers. Cited
+    # books can change between publication of this volume and a later printing.
+    digest=ledger_digest(rows)
+    save_gzip(STAGE/ROW_LEDGER, rows)
     layout=GrammarLayout(title=TITLE,document_id='document.comprehensive-grammar',id_prefix='grammar',column_names=COLUMNS,cache_root=STAGE)
     try:
         from tools.vayrshemon_thesaurus import locations
@@ -625,8 +642,10 @@ def publish():
         anchor=citation.pop('anchor')
         example,=(r for r in rows if r['kind']=='exposition' and r['source'].startswith(anchor))
         citation['pages']=[loc[example['id']],loc[example['id']]+1]
+    output.mkdir(parents=True,exist_ok=True)
     stage.replace(target)
-    write_atomic(WORK/'page-index.json',spreads)
+    (STAGE/ROW_LEDGER).replace(output/ROW_LEDGER)
+    write_atomic(output/'page-index.json',spreads)
     write_atomic(receipt,report)
     print('Published',report['pages'],'pages.',flush=True)
 

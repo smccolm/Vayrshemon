@@ -93,7 +93,7 @@ class LeviathanVolume(LockeVolume):
         assert sc.digest(sc.DEST) == sc.read(sc.DEST.parent / 'edition-manifest.json')['nativeSha256']
         self.state = sc.unpack(sc.read(sc.DEST))['state']
         self.prototype = self.state['pages'][0]
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId'] == sc.pe.DRAMA_PUNCT))
+        self.proof = sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition = dict(version=1, layoutVersion=sc.pe.COLLECTED, typography=dict(sc.pe.COMPACT_TYPE),
                             languageVersion=ledger['languageVersion'], sourceSha256=checksum,
                             ledgerSha256=sc.digest(WORK / 'ledger.json'), assets={}, pages={}, verses=[], sections=[])
@@ -362,7 +362,7 @@ def build():
     physical = render_duplex(state, STAGE / PDF, TITLE, use_printed_folios=True)
     table_pages = list(dict.fromkeys(int(r['pageId'].split('.')[-1]) for r in volume.table_geometry))
     sc.write(STAGE / 'edition-manifest.json', dict(
-        title=TITLE, author='Thomas Hobbes', nativeSha256=sc.digest(STAGE / NATIVE),
+        title=TITLE, author='Thomas Hobbes', bookFonts=sc.book_fonts.receipt(state), nativeSha256=sc.digest(STAGE / NATIVE),
         pdfSha256=sc.digest(STAGE / PDF), layoutReferenceSha256=sc.digest(sc.DEST),
         sourceProgressiveSha256=checksum, ledgerSha256=volume.edition['ledgerSha256'],
         englishSourceSha256=ledger['sourceSha256'], sourceWords=ledger['sourceWords'],

@@ -84,7 +84,8 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
                   bookmark_letter_openings=False, unta_page_labels=False):
     """Render and verify a collected-layout native book, including physical binding parity."""
     edition = state['printEdition']
-    proof = Typesetter(next(f for f in state['fontSources'] if f['fontId'] == pe.DRAMA_PUNCT))
+    from vayrshemon.book_fonts import proof_source
+    proof = Typesetter(proof_source(state))
     pdf=Canvas(str(staged),pagesize=(612,792),pageCompression=1,pdfVersion=(1,6))
     pdf.setTitle(title)
     pdf.setCreator('Vayrshemon Workbench')
@@ -154,7 +155,8 @@ def render_duplex(state, staged, title, *, use_printed_folios=False, section_top
             x,y,w,h=item['rect']
             image=edition['assets'][item['asset']]
             raw=BytesIO(base64.b64decode(image['png']))
-            alt = (title + '. Illustrated title page.').encode('utf-16-be').hex()
+            description = title + '. Illustrated title page.' if spec['kind']=='title' else page['name']
+            alt = description.encode('utf-16-be').hex()
             image_text = pe.illustrated_title_text(spec,text)
             actual = (' /ActualText <FEFF'+image_text.encode('utf-16-be').hex()+'>') if image_text else ''
             pdf.addLiteral('/Figure << /Alt <FEFF'+alt+'>'+actual+' >> BDC')

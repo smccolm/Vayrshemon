@@ -1,0 +1,47 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "173.166667",
+      "nb_frames": "5195"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "173.160000",
+      "nb_frames": "8118"
+    }
+  ],
+  "file": "Naraphim - Rô’nabūor.mp4",
+  "sha256": "af6609748ec980bb9784a55a8c485d751ddac600d07719fe097cc6991ccb10a4",
+  "audioCheck": {
+    "tests": 44,
+    "worstLagSamplesAt12kHz": 0,
+    "minimumCorrelation": 0.9995365738868713
+  },
+  "sampleFrames": 1732,
+  "uniqueCuesChecked": 119,
+  "columnChecks": 5508,
+  "problems": [],
+  "alignedRows": 42,
+  "minimumFullOpacityBeforeAttackSeconds": 0.6,
+  "transitions": 11,
+  "outroStart": 165.54999999999998,
+  "card": {
+    "rawFramePairsIdentical": 155,
+    "startFrames": [
+      0,
+      5013
+    ],
+    "region": "y 444 through 1079",
+    "meanDecodedAbsoluteDifference": 0.3335400587650188,
+    "worstFrameDecodedAbsoluteDifference": 1.0578720082110413
+  }
+}

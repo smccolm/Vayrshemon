@@ -126,20 +126,22 @@ def verify_column_stream(path, units, groups):
     return actual
 
 
-def publish(units, groups, metrics, proto, session, fill, frames):
+def publish(units, groups, metrics, proto, session, fill, frames, *,
+            book=BOOK, work=WORK, cache=CACHE, title=TITLE, source_sha=SOURCE_SHA,
+            section_samples=None, book_language=None, id_prefix="rh"):
     if len(groups) * 2 > 32768:
         raise ValueError("Native page limit")
-    stage = CACHE / "riemann-full.vay"
-    native = BOOK / (BOOK.name + ".vay")
+    stage = cache / (id_prefix+"-full.vay")
+    native = book / (book.name + ".vay")
     previous = None
     if native.exists():
-        receipt = json.loads((WORK / "layout-validation.json").read_bytes())
+        receipt = json.loads((work / "layout-validation.json").read_bytes())
         previous = sha256(native.read_bytes()).hexdigest()
-        if previous != receipt.get("sha256") or receipt.get("sourceSha256") != SOURCE_SHA:
+        if previous != receipt.get("sha256") or receipt.get("sourceSha256") != source_sha:
             raise ValueError("The native edition contains changes outside the last verified build")
-    proofdir = WORK / "Proofs"
+    proofdir = work / "Proofs"
     proofdir.mkdir(exist_ok=True)
-    streams = [CACHE / "pages-wire.tmp", CACHE / "pages-canonical.tmp"]
+    streams = [cache / "pages-wire.tmp", cache / "pages-canonical.tmp"]
     configs = {}
     index = []
     preview = None
@@ -153,10 +155,12 @@ def publish(units, groups, metrics, proto, session, fill, frames):
         "Chapter 298",
         "Chapter 299",
     }
-    tests.update(next(j for j, g in enumerate(groups) if units[g[0][0]]["chapter"] == s) for s in selected)
+    tests.update(next(j for j, g in enumerate(groups) if units[g[0][0]]["chapter"] == s)
+                 for s in (selected if section_samples is None else section_samples))
     checked = []
     sampled_error = 0.0
-    book_language = lang_state()
+    if book_language is None:
+        book_language = lang_state()
     docid = proto["documentId"]
     with streams[0].open("wb") as wire, streams[1].open("wb") as canonical:
         for j, g in enumerate(groups):
@@ -169,14 +173,14 @@ def publish(units, groups, metrics, proto, session, fill, frames):
             ff = frames(pp)
             for c, f in enumerate(ff):
                 old = f["frameId"]
-                new = f"frame.rh.{left + c // 2}.{c % 2}"
+                new = f"frame.{id_prefix}.{left + c // 2}.{c % 2}"
                 configs[new] = proto["typesetting"]["frames"][old]
                 f["frameId"] = new
                 f["content"]["document"]["documentId"] = docid
             for side, p in enumerate(pp):
                 num = left + side
                 p.update(
-                    pageId=f"page.rh.{num}",
+                    pageId=f"page.{id_prefix}.{num}",
                     name=f"{rows[0]['chapter']} · {rows[0]['reference']} – {rows[-1]['reference']}",
                 )
                 if num > 1:
@@ -227,7 +231,7 @@ def publish(units, groups, metrics, proto, session, fill, frames):
                     # on the reopened whole book so numbering has its true offset.
                     proof = proofdir / f"page-{left + side:05}.png"
                     staged_proof = (
-                        CACHE
+                        cache
                         / f"proof-{left + side:05}-{p['frames'][0]['content']['document']['stories'][0]['blocks'][0]['blockId']}.png"
                     )
                     pages.render(
@@ -245,7 +249,7 @@ def publish(units, groups, metrics, proto, session, fill, frames):
     core = dict(
         proto,
         language=book_language,
-        activeFrameId="frame.rh.1.0",
+        activeFrameId=f"frame.{id_prefix}.1.0",
         typesetting=dict(proto["typesetting"], frames=configs),
     )
 
@@ -299,11 +303,13 @@ def publish(units, groups, metrics, proto, session, fill, frames):
     del wire
     pagecount = verify_column_stream(stage, units, groups)
     digest = sha256(stage.read_bytes()).hexdigest()
-    with gzip.open(WORK / "line-measurements.json.gz", "wt", encoding="utf8", compresslevel=4) as file:
+    with gzip.open(work / "line-measurements.json.gz", "wt", encoding="utf8", compresslevel=4) as file:
         json.dump(metrics, file, separators=(",", ":"))
+    from vayrshemon.book_fonts import receipt as font_receipt
     report = dict(
-        book=TITLE,
-        sourceSha256=SOURCE_SHA,
+        bookFonts=font_receipt(proto),
+        book=title,
+        sourceSha256=source_sha,
         sha256=digest,
         pages=pagecount,
         spreads=len(groups),
@@ -315,11 +321,11 @@ def publish(units, groups, metrics, proto, session, fill, frames):
         maxSampleBaselineErrorPt=sampled_error,
         maxMeasuredRightExcessPx=max(c[3] for m in metrics.values() for c in m),
     )
-    (WORK / "page-index.json").write_bytes(encode(dict(spreads=index)))
+    (work / "page-index.json").write_bytes(encode(dict(spreads=index)))
     if (sha256(native.read_bytes()).hexdigest() if native.exists() else None) != previous:
         raise RuntimeError("Concurrent native edit")
     stage.replace(native)
-    (WORK / "layout-validation.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
+    (work / "layout-validation.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
     for path in streams:
         path.unlink(missing_ok=True)
     print("Saved", native, pagecount, digest, flush=True)

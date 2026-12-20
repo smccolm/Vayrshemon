@@ -105,6 +105,10 @@ class FontRegistry:
             return face
         record = self.records.get(identity)
         if not record:
+            from .book_fonts import catalog
+            for f in catalog(self.root).values():
+                if identity==f['fontId']:
+                    return self.register(f['path'],f['sha256'])
             raise ValueError('FONT_UNRESOLVED: register the exact file first: ' + identity)
         path=bundled_fonts.path(self.root,self.bundled[identity]) if identity in self.bundled else self.root/'Inputs'/record['asset']['path']
         return self.register(path, record['asset']['sha256'])
@@ -112,6 +116,8 @@ class FontRegistry:
     def document_path(self,path,sha256):
         """Resolve a recorded locator to the exact font bytes on this machine."""
         candidate=Path(path)
+        from .book_fonts import exact_path
+        candidate=exact_path(self.root, candidate, sha256)
         record=self.bundled.get('font:'+sha256+':0')
         if record and not candidate.exists():
             return bundled_fonts.path(self.root,record)

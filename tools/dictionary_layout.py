@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QApplication
 from tools.compose_historical_book import body, texts
 from tools.dictionary_corpus import BOOK, EDITION, ROOT, WORK, page_stream, read, sha
 from tools.dictionary_lexicon import load_gzip
-from vayrshemon import page_numbering, reading, saved_preview
+from vayrshemon import book_fonts, page_numbering, reading, saved_preview
 from vayrshemon.file_api import FileSession
 from vayrshemon.json_stream import write_atomic
 from vayrshemon.native_storage import MAX_FILE_BYTES, pack
@@ -48,7 +48,7 @@ class DictionaryLayout:
         session=self.session
         session.remember=lambda _:None
         session.log.emit=lambda *a,**kw:None
-        session.open(ROOT/'Saves/Archive/Black on white.vay',advance_revision=False)
+        self.literal=book_fonts.open_template(session)
         page_numbering.ensure_fonts(session)
         proto=session.capture()
         proto.update(documentId=document_id,title=title,revision=0)
@@ -66,14 +66,13 @@ class DictionaryLayout:
                 settings[frame['frameId']]=deepcopy(enabled)
         self.fonts=[session.fonts.faces['font:'+reading.SCRIPT_SHA+':0'],
                     *[reading.font(session,'transliteration')]*3]
-        self.literal=next(session.fonts.faces[f['fontId']] for f in self.proto['fontSources']
-                          if Path(f['path']).name.lower()=='times.ttf')
-        self.extra=session.fonts.register(Path(os.environ['WINDIR'])/'Fonts/malgun.ttf')
+        self.extra=session.fonts.register(book_fonts.signs_path())
         if self.extra.font_id not in {f['fontId'] for f in self.proto['fontSources']}:
             self.proto['fontSources'].append(dict(fontId=self.extra.font_id,sha256=self.extra.sha256,path=str(self.extra.path)))
         self.configs=self.proto['typesetting']['frames']
         self.engine=session.fingerprint()
-        template_id=sha(ROOT/'Saves/Archive/Black on white.vay')
+        template_id=sha(ROOT/'data/book-fonts/four-column.json')
+        template_id=hashlib.sha256((template_id+self.literal.sha256+self.extra.sha256+self.engine['qt']).encode()).hexdigest()
         geometry_hash=hashlib.sha256((inspect.getsource(self.shape)+inspect.getsource(self.spread)+inspect.getsource(body)).encode()).hexdigest()
         self.cache=cache_root/('spreads-'+geometry_hash[:12]+'-'+template_id[:8])
         self.cache.mkdir(parents=True,exist_ok=True)
@@ -241,7 +240,7 @@ class DictionaryLayout:
                 if texts(frame)!=[r[field] for r in rows[n:n+count]]:raise ValueError('Saved dictionary column mismatch')
             n+=count
         assert n==len(rows) and next(actual,None) is None
-        return dict(pages=len(pages_out),spreads=len(index),rows=n,sha256=sha(target),ledgerSha256=ledger_hash,
+        return dict(bookFonts=book_fonts.receipt(book),pages=len(pages_out),spreads=len(index),rows=n,sha256=sha(target),ledgerSha256=ledger_hash,
                     maxBaselineErrorPt=max_error,allFourSavedColumnsVerified=True),index
 
 

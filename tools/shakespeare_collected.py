@@ -23,6 +23,7 @@ from tools.shakespeare_project import POEMS, PROJECT as ORIGINAL_PROJECT, ROOT, 
 from vayrshemon.native_storage import unpack
 from vayrshemon.page_numbering import digits
 from vayrshemon import print_edition as pe
+from vayrshemon import book_fonts
 from vayrshemon.authoring import blank_content
 from vayrshemon.file_api import FileSession
 
@@ -198,6 +199,9 @@ class Typesetter(Proof):
                 break
             line.setLineWidth(width or 100000)
         layout.endLayout()
+        for run in layout.glyphRuns():
+            if run.rawFont().familyName() not in self.fonts.by_family or 0 in run.glyphIndexes():
+                raise ValueError('Unresolved print glyph in '+repr(text[:90]))
         return layout
 
     @lru_cache(maxsize=4096)
@@ -492,13 +496,13 @@ def number_contents(state, works, proof):
 
 
 def punctuation_source(works):
-    state=unpack(read(saved_source(works[0]['output'])))['state']
-    return next(f for f in state['fontSources'] if f['fontId']==pe.DRAMA_PUNCT)
+    return book_fonts.bundled('companion')
 
 
 def publish_state(state, works):
     if (DEST.parent/'FROZEN.json').exists():
         raise ValueError(f'The collected Letter edition is sealed: {DEST}')
+    book_fonts.receipt(state)
     pe.validate(state)
     stage=STAGE/DEST.name
     book=FileSession(ROOT,recovery=False)
@@ -595,7 +599,7 @@ if __name__ == '__main__':
         elif args.operation=='contents':
             state=unpack(read(DEST))['state']
             works=sources()
-            proof=Typesetter(next(f for f in state['fontSources'] if f['fontId']==pe.DRAMA_PUNCT))
+            proof=Typesetter(book_fonts.production_punctuation(state))
             number_contents(state,works,proof)
             publish_state(state,works)
         else:

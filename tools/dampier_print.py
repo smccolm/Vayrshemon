@@ -50,7 +50,7 @@ class DampierVolume(BoyleVolume):
         original = self.state['printEdition']
         assert original['layoutVersion'] == sc.pe.COLLECTED and original['typography'] == sc.pe.COMPACT_TYPE
         self.prototype = self.state['pages'][0]
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId'] == sc.pe.DRAMA_PUNCT))
+        self.proof = sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition = dict(version=1, layoutVersion=sc.pe.COLLECTED, typography=dict(original['typography']),
                             languageVersion=ledger['languageVersion'], sourceSha256=checksum,
                             ledgerSha256=sc.digest(WORK / 'ledger.json'), pages={}, verses=[], sections=[], assets={})
@@ -208,6 +208,7 @@ def build(*, update_title=False):
     assert summary_ids == summary_folios.keys()
     sc.write(STAGE / 'edition-manifest.json', dict(
         title=TITLE, author='William Dampier', translationStatus=ledger['status'], lastSection=volume.chapters[-1],
+        bookFonts=sc.book_fonts.receipt(state,preserve_issued=update_title),
         nativeSha256=sc.digest(STAGE / NATIVE), pdfSha256=sc.digest(STAGE / PDF), sourceProgressiveSha256=checksum,
         ledgerSha256=volume.edition['ledgerSha256'], englishSourceSha256=ledger['sourceSha256'],
         sourceUnits=len(ledger['units']), suppliedWords=ledger['sourceWords'], translatedWords=ledger['translatedSourceWords'],

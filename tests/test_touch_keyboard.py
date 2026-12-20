@@ -35,6 +35,7 @@ class KeyMappingTests(unittest.TestCase):
         registry.bundled = {}
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, WINDIR=directory):
             windows = Path(directory)
+            registry.root = windows
             current = windows/'Fonts/times.ttf'
             earlier = windows/'WinSxS/amd64_microsoft-windows-f..etype-timesnewroman_123/times.ttf'
             for file, data in [(current, b'current'), (earlier, b'published')]:

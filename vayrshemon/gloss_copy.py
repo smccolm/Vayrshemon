@@ -53,7 +53,10 @@ def create(book,project,version,test_id,directory):
             # Legacy non-ASCII slots may depict letters, not Unicode punctuation.
             if not c.isspace() and (c in '·()+-' or ord(c) not in roman.cmap):
                 if times is None:
-                    times=reading.font(s,'literal');call('fonts.load',path=str(times.path),sha256=times.sha256);call('paint.bind',**reading.roman_binding(times.font_id))
+                    from .book_fonts import companion_id
+                    times=s.fonts.resolve(companion_id())
+                    call('fonts.load',path=str(times.path),sha256=times.sha256)
+                    call('paint.bind',**reading.roman_binding(times.font_id))
                 gloss.require(ord(c) in times.cmap,'PUNCTUATION_UNSUPPORTED')
                 fallback.append(dict(sourceUtf16=[offset,end],scalar=ord(c),fontSha256=times.sha256))
             offset=end

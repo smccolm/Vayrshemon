@@ -1,0 +1,768 @@
+{
+  "book": "Hail Mary",
+  "languageVersion": "0.13 with KJV 285 names",
+  "editionLabel": "Four-column progressive edition",
+  "sourceLabel": "Traditional English prayer",
+  "status": "complete",
+  "sourceSha256": "6656ef0cd7827ef92d155d6662146f595f0a0dcb00cf773ee078e1c606df715f",
+  "parent": {
+    "version": "0.13",
+    "package": "data/language/later-dramatic-0.13",
+    "manifestSha256": "a470c9fa0afbcb67b5e2513c6255be67d8617b5f7bc7ff2dc05436f359283f13",
+    "forgeHead": "79767b9725864b57d06dfdd6b5707ac79657d7dc981ae16adb70543036c3646c",
+    "forgeProject": "Saves/Archive/Language Development 0.13/Vayrshemon 0.13.vayforge",
+    "guide": "docs/CURRENT_LANGUAGE.md",
+    "registers": [
+      {
+        "path": "data/language/automation/lexicon.json",
+        "sha256": "890bd4d89bec4e8b67534c07648869443eaaab3080a8402ec8211507e79107f7"
+      }
+    ]
+  },
+  "decisions": "The traditional English Catholic prayer. Luke 1:28 supplies the greeting and the singular familiar address. John 1:14 supplies the exact phrase for full of grace. Both blessings retain the predicate of Luke 1:42. Yeshūa stands in apposition to the fruit of the womb. The petition uses the imperative of 1 Thessalonians 5:25. The sinners are the people praying, each with a mortal hour. Plural we and its possessive refer to the same people. The final optative means So may it be. No new roots or change to the historical Bible.",
+  "bible": {
+    "path": "Saves\\KJV Bible v0.10-kjv.285\\complete-translation-ledger.json",
+    "sha256": "0c4bad4b39c499f015f423c4907eb70169b2ff2374d135cc5946b373ff6e64b9",
+    "clauses": {
+      "Luke 1:28": [
+        "greeting:excl",
+        "lord with thou be:pr",
+        "thou among woman:pl bless:psv:adj be:pr"
+      ],
+      "Luke 1:30": [
+        "kjv_mary_jesus",
+        "god"
+      ],
+      "Luke 1:31": [
+        "kjv_jesus_matthew",
+        "thy/womb"
+      ],
+      "Luke 1:35": [
+        "holy",
+        "of god"
+      ],
+      "Luke 1:42": [
+        "thou among woman:pl bless:psv:adj be:pr and fruit of thy/womb bless:psv:adj be:pr"
+      ],
+      "Luke 1:43": [
+        "mother of"
+      ],
+      "John 1:14": [
+        "full of grace"
+      ],
+      "1 Thessalonians 5:25": [
+        "pray:imp"
+      ],
+      "Matthew 6:13": [
+        "amen."
+      ]
+    }
+  },
+  "units": [
+    {
+      "id": "mari.1",
+      "chapter": 1,
+      "reference": "Hail Mary 1",
+      "start": 0,
+      "end": 26,
+      "source": "Hail, Mary, full of grace,",
+      "analysis": "greeting:excl, kjv_mary_jesus, full of grace,",
+      "initial": true,
+      "text": "Tahm’hÅ, Mari, plesten i farprod,",
+      "gloss": "greeting(excl.), · Mary, · full · of · grace,",
+      "keys": [
+        "greeting",
+        "kjv_mary_jesus",
+        "full",
+        "of",
+        "grace"
+      ],
+      "transliteration": "Tahm’hÅ, Mari, plesten i farprod,"
+    },
+    {
+      "id": "mari.2",
+      "chapter": 1,
+      "reference": "Hail Mary 2",
+      "start": 27,
+      "end": 49,
+      "source": "the Lord is with thee.",
+      "analysis": "lord with thou be:pr.",
+      "initial": false,
+      "text": "arvenek rÇnÓ nel r×owya.",
+      "gloss": "lord · with · you(fam.sg.) · be(prs.).",
+      "keys": [
+        "lord",
+        "with",
+        "thou",
+        "be"
+      ],
+      "transliteration": "arvenek rÇnÓ nel r×owya."
+    },
+    {
+      "id": "mari.3",
+      "chapter": 1,
+      "reference": "Hail Mary 3",
+      "start": 50,
+      "end": 79,
+      "source": "Blessed art thou among women,",
+      "analysis": "thou among woman:pl bless:psv:adj be:pr,",
+      "initial": true,
+      "text": "Nel gurin salenaun prodfÅwim’na r×owya,",
+      "gloss": "you(fam.sg.) · among · woman(pl.) · bless(pass.,adj.) · be(prs.),",
+      "keys": [
+        "thou",
+        "among",
+        "woman",
+        "bless",
+        "be"
+      ],
+      "transliteration": "Nel gurin salenaun prodfÅwim’na r×owya,"
+    },
+    {
+      "id": "mari.4",
+      "chapter": 1,
+      "reference": "Hail Mary 4",
+      "start": 80,
+      "end": 124,
+      "source": "and blessed is the fruit of thy womb, Jesus.",
+      "analysis": "and fruit of thy/womb, kjv_jesus_matthew, bless:psv:adj be:pr.",
+      "initial": false,
+      "text": "ãÑ venam i nel’vorpel, YeÛça, prodfÅwim’na r×owya.",
+      "gloss": "and · fruit · of · thy-womb, · Yeshūa, · bless(pass.,adj.) · be(prs.).",
+      "keys": [
+        "and",
+        "fruit",
+        "of",
+        "womb",
+        "thou",
+        "kjv_jesus_matthew",
+        "bless",
+        "be"
+      ],
+      "transliteration": "ãÑ venam i nel’vorpel, YeÛça, prodfÅwim’na r×owya."
+    },
+    {
+      "id": "mari.5",
+      "chapter": 1,
+      "reference": "Hail Mary 5",
+      "start": 125,
+      "end": 150,
+      "source": "Holy Mary, Mother of God,",
+      "analysis": "holy kjv_mary_jesus, mother of god,",
+      "initial": true,
+      "text": "Prodna Mari, mela i prodvar,",
+      "gloss": "holy · Mary, · mother · of · god,",
+      "keys": [
+        "holy",
+        "kjv_mary_jesus",
+        "mother",
+        "of",
+        "god"
+      ],
+      "transliteration": "Prodna Mari, mela i prodvar,"
+    },
+    {
+      "id": "mari.6",
+      "chapter": 1,
+      "reference": "Hail Mary 6",
+      "start": 151,
+      "end": 205,
+      "source": "pray for us sinners, now and at the hour of our death.",
+      "analysis": "for wepl sin:ag:pl pray:imp, now and at hour of ourpl/death.",
+      "initial": false,
+      "text": "t× lym prodmurlametsßlumun prodwÏße, ven ãÑ ni ventin i lym’n×nen.",
+      "gloss": "for · we(pl.) · sin(agt.,pl.) · pray(imp.), · now · and · at · hour · of · ourpl-death.",
+      "keys": [
+        "for",
+        "wepl",
+        "sin",
+        "pray",
+        "now",
+        "and",
+        "at",
+        "hour",
+        "of",
+        "death",
+        "wepl"
+      ],
+      "transliteration": "t× lym prodmurlametsßlumun prodwÏße, ven ãÑ ni ventin i lym’n×nen."
+    },
+    {
+      "id": "mari.7",
+      "chapter": 1,
+      "reference": "Hail Mary 7",
+      "start": 206,
+      "end": 211,
+      "source": "Amen.",
+      "analysis": "amen.",
+      "initial": true,
+      "text": "Kom r×’ne.",
+      "gloss": "so-be(opt.).",
+      "keys": [
+        "amen"
+      ],
+      "transliteration": "Kom r×’ne."
+    }
+  ],
+  "lexicon": {
+    "amen": {
+      "form": "kom r×’ne",
+      "meaning": "Native ratifying assent: so may it be. Assertion and titular contexts use separate native entries.",
+      "origin": "0.10-kjv.279 native-vocabulary correction: Lexicalized ratification, so may it be; assertion/title contexts receive distinct keys.",
+      "pos": "root",
+      "semanticId": "lex.amen",
+      "status": "authored",
+      "derivationKeys": [
+        "so",
+        "be"
+      ],
+      "roman": "kom rē’ne",
+      "historicalForms": [
+        {
+          "version": "0.10-kjv.278",
+          "form": "amen",
+          "roman": "amen",
+          "status": "superseded by native-vocabulary correction"
+        },
+        {
+          "version": "0.10 dramatic",
+          "form": "amen",
+          "roman": "amen",
+          "status": "superseded editorial form"
+        }
+      ],
+      "evidence": "Authored native correction, not a claim of ancient attestation.",
+      "register": "0.10-kjv.279",
+      "note": "Current form supersedes the old borrowing rationale. Lexicalized ratification, so may it be; assertion/title contexts receive distinct keys. 0.11 adopts the native correction. The superseded 0.10 project spelling is an editorial artifact, not a fictional sound change.",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "amen",
+        "form": "kom r×’ne"
+      },
+      "development": "native-vocabulary-repair"
+    },
+    "among": {
+      "form": "gurin",
+      "meaning": "among; within a plurality",
+      "origin": "0.8 collective interior",
+      "pos": "adposition",
+      "semanticId": "lex.among",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "gurin",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "among",
+        "form": "gurin"
+      },
+      "development": "inherited-stable"
+    },
+    "and": {
+      "form": "ãÑ",
+      "meaning": "and; additive coordination",
+      "origin": "chart-1.t2.r0 adapted by Venik identities",
+      "pos": "conjunction",
+      "semanticId": "lex.and",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "oich",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "and",
+        "form": "ãÑ"
+      },
+      "development": "inherited-stable"
+    },
+    "at": {
+      "form": "ni",
+      "meaning": "at, local setting without necessarily being inside",
+      "origin": "new location ni extended",
+      "pos": "adposition",
+      "semanticId": "lex.at",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "ni",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "at",
+        "form": "ni"
+      },
+      "development": "inherited-stable"
+    },
+    "be": {
+      "form": "r×",
+      "meaning": "be (copular verb)",
+      "origin": "forge.be",
+      "pos": "verb",
+      "semanticId": "lex.be",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "rē",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "be",
+        "form": "r×"
+      },
+      "development": "inherited-stable"
+    },
+    "bless": {
+      "form": "prodfÅw",
+      "meaning": "bless, invoke or confer sacred good",
+      "origin": "belief plus give; conventional sacred sense",
+      "pos": "verb",
+      "semanticId": "lex.bless",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "prodfāw",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "bless",
+        "form": "prodfÅw"
+      },
+      "development": "inherited-stable"
+    },
+    "death": {
+      "form": "n×nen",
+      "meaning": "death, cessation of life",
+      "origin": "die n×n with abstract ending",
+      "pos": "noun",
+      "semanticId": "lex.death",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "nēnen",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "death",
+        "form": "n×nen"
+      },
+      "development": "inherited-stable"
+    },
+    "for": {
+      "form": "t×",
+      "meaning": "for; purpose, benefit, intended result",
+      "origin": "chart-1.t0.r313 adapted",
+      "pos": "adposition",
+      "semanticId": "lex.for",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "tē",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "for",
+        "form": "t×"
+      },
+      "development": "inherited-stable"
+    },
+    "fruit": {
+      "form": "venam",
+      "meaning": "fruit, especially date; also productive result",
+      "origin": "Extension of date/age pun family",
+      "pos": "noun",
+      "semanticId": "lex.fruit",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "venam",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "fruit",
+        "form": "venam"
+      },
+      "development": "inherited-stable"
+    },
+    "full": {
+      "form": "plesten",
+      "meaning": "full, filled to capacity",
+      "origin": "fill root with state extension",
+      "pos": "modifier",
+      "semanticId": "lex.full",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "plesten",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "full",
+        "form": "plesten"
+      },
+      "development": "inherited-stable"
+    },
+    "god": {
+      "form": "prodvar",
+      "meaning": "god, divine being; singular capitalized culturally in English source",
+      "origin": "believe plus sovereign-state root",
+      "pos": "noun",
+      "semanticId": "lex.god",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "prodvar",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "god",
+        "form": "prodvar"
+      },
+      "development": "inherited-stable"
+    },
+    "grace": {
+      "form": "farprod",
+      "meaning": "grace, divine favour; honorific gracious standing",
+      "origin": "good plus belief family",
+      "pos": "noun",
+      "semanticId": "lex.grace",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "farprod",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "grace",
+        "form": "farprod"
+      },
+      "development": "inherited-stable"
+    },
+    "greeting": {
+      "form": "tahm",
+      "meaning": "greeting, salutation",
+      "origin": "Nominal use of inherited greet",
+      "pos": "noun",
+      "semanticId": "lex.greeting",
+      "status": "authored",
+      "derivationKeys": [
+        "greet"
+      ],
+      "roman": "tahm",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "greeting",
+        "form": "tahm"
+      },
+      "development": "inherited-stable"
+    },
+    "holy": {
+      "form": "prodna",
+      "meaning": "holy, set apart as sacred",
+      "origin": "believe plus relational adjective",
+      "pos": "modifier",
+      "semanticId": "lex.holy",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "prodna",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "holy",
+        "form": "prodna"
+      },
+      "development": "inherited-stable"
+    },
+    "hour": {
+      "form": "ventin",
+      "meaning": "hour, one twenty-fourth of a day in the source culture",
+      "origin": "new conventional time measure; no base-twelve reinterpretation",
+      "pos": "noun",
+      "semanticId": "lex.hour",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "ventin",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "hour",
+        "form": "ventin"
+      },
+      "development": "inherited-stable"
+    },
+    "kjv_jesus_matthew": {
+      "form": "yeÛça",
+      "meaning": "Jesus,the named child of Mary and the later baptized and teaching figure in Matthew;name kept separate from the supplied naming explanation and from Old Testament namesakes. Supplied local relationship retained without invented etymology, namesake merger or outside harmonization.",
+      "pos": "proper",
+      "origin": "Matthew1–4",
+      "semanticId": "lex.kjv_jesus_matthew",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "yeshūa",
+      "historicalForms": [],
+      "register": "0.10-kjv.187",
+      "evidence": "Authored archaic extension; not a claim of ancient attestation.",
+      "note": "",
+      "usageScope": "historical-reference",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "kjv_jesus_matthew",
+        "form": "jesus"
+      },
+      "development": "historical-reference",
+      "nameWitness": "0.10-kjv.285"
+    },
+    "kjv_mary_jesus": {
+      "form": "mari",
+      "meaning": "Mary,the mother of Jesus and wife of Joseph in this narrative;no other Mary is merged by name alone. Supplied local relationship retained without invented etymology, namesake merger or outside harmonization.",
+      "pos": "proper",
+      "origin": "Matthew1–4",
+      "semanticId": "lex.kjv_mary_jesus",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "mari",
+      "historicalForms": [],
+      "register": "0.10-kjv.187",
+      "evidence": "Authored archaic extension; not a claim of ancient attestation.",
+      "note": "",
+      "usageScope": "historical-reference",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "kjv_mary_jesus",
+        "form": "mari"
+      },
+      "development": "historical-reference"
+    },
+    "lord": {
+      "form": "arvenek",
+      "meaning": "lord, titled superior",
+      "origin": "arven noble plus title element, 0.8",
+      "pos": "noun",
+      "semanticId": "lex.lord",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "arvenek",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "lord",
+        "form": "arvenek"
+      },
+      "development": "inherited-stable"
+    },
+    "mother": {
+      "form": "mela",
+      "meaning": "mother; literal or socially adopted maternal parent",
+      "origin": "0.8 new kinship root",
+      "pos": "noun",
+      "semanticId": "lex.mother",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "mela",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "mother",
+        "form": "mela"
+      },
+      "development": "inherited-stable"
+    },
+    "now": {
+      "form": "ven",
+      "meaning": "now, speech time",
+      "origin": "0.8 temporal deictic",
+      "pos": "adverb",
+      "semanticId": "lex.now",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "ven",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "now",
+        "form": "ven"
+      },
+      "development": "inherited-stable"
+    },
+    "of": {
+      "form": "i",
+      "meaning": "of, association or possession when a bound possessor would be unclear",
+      "origin": "new genitive linker related to possessive clitic",
+      "pos": "adposition",
+      "semanticId": "lex.of",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "i",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "of",
+        "form": "i"
+      },
+      "development": "inherited-stable"
+    },
+    "pray": {
+      "form": "prodwÏß",
+      "meaning": "pray, address a sacred request",
+      "origin": "prayer verbal use",
+      "pos": "verb",
+      "semanticId": "lex.pray",
+      "status": "authored",
+      "derivationKeys": [
+        "prayer"
+      ],
+      "roman": "prodwÏō",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "pray",
+        "form": "prodwÏß"
+      },
+      "development": "inherited-stable"
+    },
+    "sin": {
+      "form": "prodmurlamet",
+      "meaning": "sin, offence against sacred law",
+      "origin": "sacred plus wrong",
+      "pos": "noun",
+      "semanticId": "lex.sin",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "prodmurlamet",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "sin",
+        "form": "prodmurlamet"
+      },
+      "development": "inherited-stable"
+    },
+    "thou": {
+      "form": "nel",
+      "meaning": "you, singular intimate or downward address",
+      "origin": "0.8 dramatic branch: related familiar second person; social value contextual",
+      "pos": "pronoun",
+      "semanticId": "lex.thou",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "nel",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "thou",
+        "form": "nel"
+      },
+      "development": "inherited-stable"
+    },
+    "wepl": {
+      "form": "lym",
+      "meaning": "we, several speakers considered individually",
+      "origin": "Extension of ly; contrasted with collective ly, not replacement of archived chart",
+      "pos": "pronoun",
+      "semanticId": "lex.wepl",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "lym",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "wepl",
+        "form": "lym"
+      },
+      "development": "inherited-stable"
+    },
+    "with": {
+      "form": "rÇnÓ",
+      "meaning": "with; means, proximity, inherent accompaniment",
+      "origin": "chart-1.t0.r303 adapted",
+      "pos": "adposition",
+      "semanticId": "lex.with",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "rãnth",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "with",
+        "form": "rÇnÓ"
+      },
+      "development": "inherited-stable"
+    },
+    "woman": {
+      "form": "salena",
+      "meaning": "woman; adult female person",
+      "origin": "Related to sßlum human; lexicalized distinct stem, 0.8",
+      "pos": "noun",
+      "semanticId": "lex.woman",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "salena",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "woman",
+        "form": "salena"
+      },
+      "development": "inherited-stable"
+    },
+    "womb": {
+      "form": "vorpel",
+      "meaning": "womb, organ in which a child develops",
+      "origin": "body plus child",
+      "pos": "noun",
+      "semanticId": "lex.womb",
+      "status": "authored",
+      "derivationKeys": [],
+      "roman": "vorpel",
+      "historicalForms": [],
+      "evidence": "authored or inherited; provenance in origin",
+      "usageScope": "later-standard",
+      "historicalWitness": {
+        "version": "0.10-kjv.280",
+        "key": "womb",
+        "form": "vorpel"
+      },
+      "development": "inherited-stable"
+    }
+  }
+}

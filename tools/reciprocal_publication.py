@@ -120,6 +120,7 @@ def volume(kind,num,edition=COMBINED):
 
 def render_volume(kind,num,edition=COMBINED):
     from PySide6.QtWidgets import QApplication
+    from tools.engraved_title import FONT_SHA256, place
     from tools.dictionary_layout import DictionaryLayout
     from tools import shakespeare_collected as sc
     from tools.comprehensive_grammar_print import lines_for
@@ -134,10 +135,13 @@ def render_volume(kind,num,edition=COMBINED):
     stamp=hashlib.sha256(json.dumps(ledger[kind=='print' and 'print' or 'rows'],ensure_ascii=False).encode('utf8')).hexdigest()
     receipts=edition.work/'Publication';receipts.mkdir(exist_ok=True);receipt=receipts/f'{kind}-{num:02d}.json'
     native=folder/(stub+'.vay');pdf=folder/(stub+' - Duplex Print.pdf')
+    if 'language' in ledger:
+        stamp=hashlib.sha256(stamp.encode()+json.dumps(ledger['language'],sort_keys=True).encode()).hexdigest()
+    engraved=edition.key in ('conventionaldictionary','conventionalthesaurus','automation')
     if receipt.exists():
         old=json.loads(receipt.read_text('utf8'))
-        title_current=(kind!='print' or edition.key!='conventionaldictionary' or
-                       old.get('titleSetting',{}).get('font')=='Thimfora Engraved 09 Charcoal Etching')
+        title_current=(kind!='print' or not engraved or
+                       old.get('titleSetting',{}).get('fontSha256')==FONT_SHA256)
         if title_current and old['ledger']==stamp and native.exists() and old['sha256']==sha(native) and (kind!='print' or pdf.exists() and sha(pdf)==old['pdfSha256']):return (kind,num,'already checked')
     stage=edition.stage/(kind+f'-{num:02d}');stage.mkdir(exist_ok=True)
     app=QApplication.instance() or QApplication([])
@@ -181,7 +185,7 @@ def render_volume(kind,num,edition=COMBINED):
             return face
         v.session.fonts.resolve=resolve_for_composition
         try:
-            report,idx=v.build(ledger['rows'],stage/native.name,stamp)
+            report,idx=v.build(ledger['rows'],stage/native.name,stamp,language_data=ledger.get('language'))
             for identity in verified:resolve_face(identity)
         finally:v.session.finish()
         file=FileSession(ROOT,source_fonts=False,recovery=False)
@@ -194,7 +198,10 @@ def render_volume(kind,num,edition=COMBINED):
         folios=[g['leftPage'] for g in idx for ident in g['ids'] if (ident in head_rows if head_rows else re.fullmatch(r'w\d+\.0',ident))]
         assert len(folios)==meta['heads']
     else:
-        v=ThesaurusVolume(language.initial(),dict(sha256=stamp),title=label,document_id=f'document.{edition.key}.letter.{num}',ledger_sha=stamp)
+        initial=language.initial()
+        if 'language' in ledger:
+            language.append_revision(initial,ledger['language'],edition.title,preserve_lexicon_order=True)
+        v=ThesaurusVolume(initial,dict(sha256=stamp),title=label,document_id=f'document.{edition.key}.letter.{num}',ledger_sha=stamp)
         v.start_body=3;v.new_page('title',label);v.label('title',meta['title']+' '+digit(num),42,300)
         v.guide_paragraph(meta['guide'],363);v.new_page('blank','Blank')
         expected={};tops={};report={};rows=ledger['print'];current=None;sheet=[];bottom=88
@@ -222,8 +229,7 @@ def render_volume(kind,num,edition=COMBINED):
                 sheet.append((ln,y));bottom=y+ln.ink.height()
         if sheet:draw(sheet)
         v.finish_page();v.state['activeFrameId']=v.state['pages'][0]['frames'][0]['frameId']
-        if edition.key=='conventionaldictionary':
-            from tools.engraved_title import place
+        if engraved:
             report['titleSetting']=place(v.state,[meta['title']+' '+digit(num)],center_y=284,has_caption=True)
         by_page={p['pageId']:sc.pe.text_of(p) for p in v.state['pages']}
         for k,r in v.records.items():

@@ -231,7 +231,7 @@ def build(ledger=None):
     template=ROOT/'Saves/Paradise Lost - Letter Print Edition/Paradise Lost.vay'
     state=sc.unpack(sc.read(template))['state']
     v=sc.Volume.__new__(sc.Volume)
-    v.proof=proof=sc.Typesetter(next(f for f in state['fontSources'] if f['fontId']==sc.pe.DRAMA_PUNCT))
+    v.proof=proof=sc.Typesetter(sc.book_fonts.production_punctuation(state))
     v.state=state
     v.prototype=state['pages'][4]
     v.records={};v.page=None;v.start_body=3
@@ -328,7 +328,7 @@ def build(ledger=None):
 
 def export_verified_pages(state,canonical,total,stats,section_tops):
     count=render_duplex(state,STAGE/PDF,'Vayrshemon Dictionary',use_printed_folios=True,section_tops=section_tops)
-    sc.write(STAGE/'edition-manifest.json',dict(nativeSha256=sha(STAGE/NATIVE),pdfSha256=sha(STAGE/PDF),
+    sc.write(STAGE/'edition-manifest.json',dict(bookFonts=sc.book_fonts.receipt(state), nativeSha256=sha(STAGE/NATIVE),pdfSha256=sha(STAGE/PDF),
         pages=len(state['pages']),physicalPages=count,sections=len(state['printEdition']['sections']),
         headwords=stats['headwords'],definitions=total,articleSha256=canonical,bindingBlank=1,
         pagination=stats,nativeReopenVerified=True,allDefinitionAndExampleFragmentsVerified=True,

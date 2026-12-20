@@ -11,12 +11,13 @@ from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = Path(os.environ.get('VAY_READER_CACHE',str(ROOT / 'Reader' / '.local'))).resolve()
-CACHE_VERSION = 2
+CACHE_VERSION = 4
 
 
 @lru_cache(maxsize=1)
 def engine_key():
     files=[ROOT/'Reader'/n for n in ('render.py','storage.py')]+[ROOT/'vayrshemon'/n for n in ('typesetting.py','studio_typesetting.py','paint.py','roman_paint.py','monochrome.py','pages.py','page_numbering.py','print_edition.py','frame.py','session.py')]
+    files.extend(ROOT/'vayrshemon'/name for name in ('book_fonts.py','fonts.py'))
     return hashlib.sha256(b''.join(p.read_bytes() for p in sorted(files))).hexdigest()[:20]
 
 
@@ -137,7 +138,8 @@ def build(path, progress=lambda *args: None):
         sections=[dict(name=s.get('book',s.get('name',str(i+1))),page=ids.get(s.get('pageId'),s.get('pageNumber',1))) for i,s in enumerate(edition.get('sections',[]))]
     from vayrshemon.print_edition import contents_links
     from vayrshemon.page_view import starts_with_recto
-    meta = dict(version=CACHE_VERSION, source=source, sha256=sha, pageCount=count, coverFirst=starts_with_recto(state), contentsLinks=contents_links(state),
+    from vayrshemon.book_fonts import unused_extras
+    meta = dict(version=CACHE_VERSION, source=source, sha256=sha, unusedFonts=unused_extras(state), pageCount=count, coverFirst=starts_with_recto(state), contentsLinks=contents_links(state),
                 title=state['title'], pageMode=payload.get('shellPreview',{}).get('pageMode','one'),
                 initialPage=frame_pages.get(state.get('activeFrameId'),1), state=global_state,
                 headers=headers, sections=sections)
@@ -178,6 +180,10 @@ class BookIndex:
         try:
             self.meta=unpack(self.connection.execute("SELECT value FROM metadata WHERE key='book'").fetchone()[0])
             if self.meta['version']!=CACHE_VERSION: raise ValueError('Reading index needs rebuilding')
+            from vayrshemon.fonts import FontRegistry
+            from vayrshemon.book_fonts import select
+            self.selection=select(FontRegistry(ROOT,None),self.meta['state'],extras=self.meta['unusedFonts'])
+            self.render_key=self.meta['sha256']+self.selection.key
         except Exception:self.connection.close();raise
     def __enter__(self): return self
     def __exit__(self,*args): self.close()

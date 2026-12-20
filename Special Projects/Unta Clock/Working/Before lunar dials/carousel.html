@@ -1,0 +1,83 @@
+<div id="unta-clock-studies">
+  <style>
+    #unta-clock-studies .dial-field{width:min(100%,450px);padding:10px 0;margin:auto;box-sizing:border-box}
+    #unta-clock-studies .dial-field svg{display:block;width:100%;height:auto}
+    #unta-clock-studies .dial-field.outlined svg path[fill="var(--core)"]{fill:none}
+    #unta-clock-studies .test-time{max-width:520px;margin:12px auto 0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+    #unta-clock-studies .test-time input{grid-column:1 / -1}
+  </style>
+  <div class="viz-carousel viz-dotted-background" aria-label="Unta clock faces">
+    <section data-variant="Meridian">
+      <div class="dial-field" aria-label="Meridian"></div>
+    </section>
+    <section data-variant="Porcelain" hidden>
+      <div class="dial-field" aria-label="Porcelain"></div>
+    </section>
+    <section data-variant="Regulator" hidden>
+      <div class="dial-field" aria-label="Regulator"></div>
+    </section>
+    <section data-variant="Signal" hidden>
+      <div class="dial-field" aria-label="Signal"></div>
+    </section>
+  </div>
+  <div class="test-time">
+    <label for="unta-hands" class="tabular-nums"><span id="unta-civil"></span> <span aria-hidden="true"> · </span> <span id="unta-count"></span><sub>12</sub> s</label>
+    <button id="unta-live" type="button" class="btn" aria-pressed="false">Live</button>
+    <input class="form-range" aria-label="Time of day" id="unta-hands" type="range" value="36467" min="0" max="86399" step="1">
+  </div>
+</div>
+<script>
+(()=>{
+/* SOURCE */
+const root=document.getElementById('unta-clock-studies');
+const nodes=['Porcelain','Meridian','Regulator','Signal'].map(name=>root.querySelector('[data-variant="'+name+'"] .dial-field'));
+const draw=nodes.map((node,i)=>makeUntaClock(UntaPaths,i,'untaFace'+i)(node));
+const slider=root.querySelector('#unta-hands');
+const live=root.querySelector('#unta-live');
+const plain=root.querySelector('#unta-civil');
+const base=root.querySelector('#unta-count');
+let seconds=36467,realtime=false;
+function display(t){
+  seconds=t;
+  slider.value=String(t);
+  const n=t.toString(12).padStart(5,'0').toUpperCase();
+  plain.textContent=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(a=>String(a).padStart(2,'0')).join(':');
+  base.textContent=n.slice(0,1)+','+n.slice(1);
+  slider.setAttribute('aria-valuetext',plain.textContent);
+  live.setAttribute('aria-pressed',String(realtime));
+  draw.forEach(fn=>fn(t));
+}
+function now(){
+  const d=new Date();
+  return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();
+}
+function persist(){
+  if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:null,privateContent:{realtime,seconds:realtime?null:seconds}}).catch(()=>{});
+}
+function read(state){
+  const snapshot=state?.privateContent;
+  realtime=snapshot?.realtime===true;
+  const t=snapshot?.seconds;
+  display(realtime?now():Number.isInteger(t)&&t>=0&&t<86400?t:36467);
+}
+slider.addEventListener('input',()=>{realtime=false;display(slider.valueAsNumber)});
+slider.addEventListener('change',persist);
+live.addEventListener('click',()=>{realtime=!realtime;display(realtime?now():seconds);persist()});
+read(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{
+  const data=e.detail?.globals;
+  if(data && 'widgetState' in data)read(data.widgetState);
+});
+setInterval(()=>{if(realtime){const t=now();if(t!==seconds)display(t)}},200);
+if(globalThis.Tweak){
+  nodes.forEach((node,i)=>{
+    const opt={accent:['#ba3426','#ffb957','#ff7252','#ee512e'][i],outline:false};
+    const paint=()=>{node.style.setProperty('--unta-accent',opt.accent);node.classList.toggle('outlined',opt.outline)};
+    paint();
+    const panel=new Tweak({container:node,onChange:paint});
+    panel.addColorPicker(opt,'accent',{label:['Seconds hand','Day pointer','Fan pointer','Seconds panel'][i],reference:'--unta-accent'});
+    panel.addToggle(opt,'outline',{label:'Hollow numerals'});
+  });
+}
+})();
+</script>

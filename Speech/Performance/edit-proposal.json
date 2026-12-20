@@ -1,0 +1,102 @@
+{
+  "format": "vayrshemon.performance.change.draft.1",
+  "status": "Design example only. The released study stays untouched.",
+  "method": "score.preview",
+  "params": {
+    "base": {
+      "study": "expressive",
+      "sourceSha256": "ac23858db448f13cac176984f8104a9396a443f75c74f4d9a24d705c0e9c4f29",
+      "unit": "hinelullaby.8",
+      "unitSha256": "f6a13fbc018ae005cee75677e16ee7513a55fc01de919193401eb44f3a44cc78",
+      "masterSha256": "3780607d06c7e67c37ad59bd2ff7a1d42d6911076cdfed43bfa43c6431fe26ea",
+      "rateHz": 24000,
+      "cueScalarRange": [
+        19,
+        37
+      ],
+      "cueSampleRange": [
+        423240,
+        462120
+      ]
+    },
+    "target": {
+      "unitScalarRange": [
+        27,
+        29
+      ],
+      "expectedText": "ai",
+      "region": "reviewed-voiced-core",
+      "occurrence": 2
+    },
+    "purpose": "Call a little later into the vowel without raising the level. Does the second call still catch her attention?",
+    "requires": [
+      "reviewed-boundaries",
+      "relative-f0-curve",
+      "protected-voicing",
+      "exact-exterior"
+    ],
+    "changes": [
+      {
+        "lane": "pitch.deltaCents",
+        "domain": "fraction-of-target-voiced-core",
+        "interpolation": "shape-preserving-cubic",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.22,
+            -18
+          ],
+          [
+            0.68,
+            42
+          ],
+          [
+            0.9,
+            10
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "locks": [
+      "text",
+      "phone-order",
+      "unvoiced-samples",
+      "duration",
+      "voice",
+      "level-automation",
+      "outside-approved-window"
+    ],
+    "comparison": {
+      "alternatives": [
+        "unchanged",
+        "candidate"
+      ],
+      "audition": "three-calls",
+      "gain": "shared",
+      "order": "blinded"
+    },
+    "fallback": "report-unavailable"
+  },
+  "expectedToday": {
+    "state": "blocked",
+    "reasons": [
+      "No reviewed vowel boundaries in the phrase receipt.",
+      "The current group renderer cannot promise sample isolation or an exact pitch contour."
+    ],
+    "writes": 0
+  },
+  "measuredBefore": {
+    "source": "../Listening/calls.json",
+    "cueDurationMs": 1620,
+    "voicedMedianHz": 186.5,
+    "estimatedPitchPeakMsFromCueStart": 755,
+    "rmsDbFS": -22.47
+  }
+}

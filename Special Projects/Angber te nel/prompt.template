@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Āngbēr tē nel · The Moon for You</title>
+<style>
+@font-face{font-family:Thimfora;src:url(data:font/ttf;base64,@FONT@) format("truetype")}
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#192e40;font:18px/1.52 Georgia,serif}
+header{background:linear-gradient(118deg,#111d34,#20465c);color:#fff8e9;padding:34px 0}
+header>div,main{width:min(92%,860px);margin:auto}
+h1,h2,h3,p,pre{margin:0}
+h1{font:normal clamp(29px,4.8vw,43px)/1.25 Georgia,serif}
+.native{font:30px/1.3 Thimfora,Georgia,serif;overflow-wrap:anywhere}
+header .native{color:#f7dba6;font-size:clamp(46px,8vw,80px)}
+header p{color:#cbe3ee;font-style:italic;font-size:21px}
+h2,h3,button,nav,summary,small{font:600 14px/1.5 "Segoe UI",sans-serif}
+small,h3{letter-spacing:.12em;text-transform:uppercase}
+small{color:#cbe3ee;font-size:12px}
+nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{padding:20px 0}
+a,summary{color:#1a5b69;text-underline-offset:4px}
+button{border:1px solid #205c67;border-radius:5px;background:#205c67;color:white;padding:6px 15px;cursor:pointer}
+button:hover{background:#143441}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c88631;outline-offset:3px}
+main{padding-bottom:44px}
+section,details{border-top:1px solid #cdd2cd;padding:17px 0}
+pre{font:17px/1.5 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px}
+#title{font-size:25px}
+#lyrics{max-height:44vh;overflow:auto;padding:14px 20px;background:white;border-left:3px solid #cfae73}
+summary{cursor:pointer;font-size:17px}
+details p{margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center;margin-top:13px}
+.row i{color:#526371}
+.echo,.echo i{color:#195e62}
+#status:empty{display:none}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142e44;color:white;padding:9px 16px;border-radius:5px;font:15px "Segoe UI",sans-serif}
+@media(max-width:620px){.row{display:block}.row i{font-size:16px}h3{font-size:12px}}
+@media print{button,nav,#status{display:none}#lyrics{max-height:none;overflow:visible}.row{break-inside:avoid}header,header .native,header p,small{background:none;color:#142e44}}
+</style>
+<header><div>
+<small>Vayrshemon &nbsp; · &nbsp; A lullaby for two women</small>
+<div class="native" aria-hidden="true">@NATIVE@</div>
+<h1>Āngbēr tē nel</h1><p>The Moon for You</p>
+</div></header>
+<main>
+<nav><a href="#reading">Read the song in both languages ↓</a><a href="https://suno.com/create" target="_blank" rel="noopener">Open Suno Create ↗</a></nav>
+<p>Use the separate lyrics and style fields. Try v6-mini first to hear the same model that sang <i>Palila Fāwe</i>. The lyrics below are spelled for singing.</p>
+@FIELDS@
+<details id="reading" open>
+<summary>Thimfora · Transliteration 7 · English</summary>
+<p>A mother reaches down for a pail. Her daughter puts a hand over hers. There is someone asleep in the water.</p>
+@SHEET@
+</details>
+<details>
+<summary>What to listen for</summary>
+<p>The Vayrshemon Idiom Inventory gives “Leave the moon in the bucket” at 22. You could explain the reflection to the child. You could also fetch another pail. The answering lullaby draws on 95, “A cradle in the old voice.”</p>
+<p>Listen for the silver moving from a thumb to a head of hair. The first image comes from <i>Palila Fāwe I</i> at 0:58 and <i>II</i> at 0:49. The hands exchange places. So do the singers. <i>Pelena</i> and <i>rô’mela</i> have three syllables apiece. The second singer can give the first one back her very tune.</p>
+<p>Does the mother sound as though she still remembers their game when she asks <i>Oich āngbēr?</i> Leave the daughter time to smile before she answers. On the last <i>Tē nel</i>, listen for the gentle fall from C to B over G, the sound at 5:29 in <i>Palila Fāwe I</i>. The harmony can widen even as the voices grow quieter.</p>
+<p>Prompt prepared 16 December 2026 in Whitehorse. The melody, harmonies and pause are performance directions. The phonetic spellings follow the earlier song and the project’s vowel guide. <a href="https://suno.com/release-notes/lyrics-improvements-on-web">Suno’s guide to section labels</a> informed the division of the two parts.</p>
+</details>
+<div id="status" role="status"></div>
+</main>
+<script>
+const statusLine=document.getElementById('status');
+let timer;
+for (const button of document.querySelectorAll('button[data-for]')) {
+  button.addEventListener('click',async()=>{
+    const field=document.getElementById(button.dataset.for);
+    let copied=false;
+    try {await navigator.clipboard.writeText(field.textContent);copied=true}
+    catch {
+      field.focus();
+      const range=document.createRange(), select=window.getSelection();
+      range.selectNodeContents(field);
+      select.removeAllRanges();
+      select.addRange(range);
+      try {copied=document.execCommand('copy')} catch {}
+      if(copied)select.removeAllRanges();
+    }
+    statusLine.textContent=copied ? field.id[0].toUpperCase()+field.id.slice(1)+' copied' : 'Text selected. Press Ctrl+C to copy.';
+    clearTimeout(timer);
+    timer=setTimeout(()=>statusLine.textContent='',2600);
+  });
+}
+document.querySelector('a[href="#reading"]').addEventListener('click',()=>{
+  document.getElementById('reading').open=true;
+});
+</script>
+</html>

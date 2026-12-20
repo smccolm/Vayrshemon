@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-19",
+  "version": "book-fonts-1",
+  "platform": "Windows 11",
+  "qt": "6.8.3",
+  "manifestSha256": "59d27a0bd3e357fd9859117956775e726ee6dc30e4f49cded564228a0a894426",
+  "specimenSha256": "79fcb06b170e4a17260b44d931d40e13542b7baf75c314db59dd1e20a8905895",
+  "rebuildByteIdentical": true,
+  "library": {
+    "bundle": "book-fonts-1",
+    "files": 375,
+    "pages": 454962,
+    "roles": {
+      "companion": {
+        "sha256": "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0",
+        "declaredIn": 374,
+        "usedIn": 298,
+        "distinct": 481,
+        "occurrences": 25276069,
+        "missing": []
+      },
+      "signs": {
+        "sha256": "de2398a82d8a9fcc22160a67a13d820981d1aa7236f95b7b3691d6bd3405cb5f",
+        "declaredIn": 180,
+        "usedIn": 40,
+        "distinct": 1016,
+        "occurrences": 3628,
+        "missing": []
+      }
+    }
+  },
+  "libraryHashesUnchanged": 375,
+  "scope": "Native style runs and estimated Letter marks. Individual Qt character checks and sampled renderings do not establish historical equivalence for every page.",
+  "packaging": {
+    "verifiedFontPackaging": true,
+    "matchingSpecimen": true,
+    "withoutInputs": true,
+    "languageArchiveIncluded": false,
+    "installerRun": false
+  },
+  "trials": {
+    "issuedBooksReplaced": false,
+    "progressive": {
+      "bookFonts": {
+        "version": "book-fonts-1",
+        "fonts": [
+          "182d49f4e1677afd607696ad9506fbdb377e6d1d77fd5e53974ca74a0d378325",
+          "2e195f255b0f53042a0a05b693f94bafa41505dbaab475d7379549ccdaff59dd",
+          "9ba7c6f12d40ea8a0aafb8f07a69f8b65b424e374c6da95235a45edeb6292c52",
+          "a9bb4075285df9acf2bf75c08446d44cfd83b29f6940937671cc07bd68f9f6cc",
+          "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0",
+          "de2398a82d8a9fcc22160a67a13d820981d1aa7236f95b7b3691d6bd3405cb5f"
+        ],
+        "roles": {
+          "companion": "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0",
+          "signs": "de2398a82d8a9fcc22160a67a13d820981d1aa7236f95b7b3691d6bd3405cb5f"
+        }
+      },
+      "pages": 490,
+      "spreads": 245,
+      "rows": 1795,
+      "sha256": "fdda96e41e082dfacb3d9dcd221bf9f833ecb0489c8f8ed57819f724d384ca29",
+      "ledgerSha256": "3ffa2e6d1bf96d810fdaab24ba28c68aebd3a0002be3a548fa43663c01bd8ea6",
+      "maxBaselineErrorPt": 5.684341886080801e-13,
+      "allFourSavedColumnsVerified": true,
+      "pageAssignmentsIdentical": false,
+      "changedSpreads": [
+        15,
+        17,
+        21,
+        23,
+        25,
+        39,
+        41,
+        153,
+        155,
+        327,
+        329,
+        331,
+        333,
+        345,
+        347,
+        349
+      ],
+      "openingsVerified": 51,
+      "rowsMoved": 20,
+      "sourceSha256": "d615d5fe63c670a085adb684fd19dd8953e971f4aec3b2a0c677e589937c2041",
+      "windowsControl": {
+        "fontSha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+        "measuredGroups": 345,
+        "equalRowCounts": true,
+        "equalParagraphSettings": true,
+        "alignmentErrorsMatchToPt": 1e-06
+      }
+    },
+    "letter": {
+      "bookFonts": {
+        "version": "book-fonts-1",
+        "fonts": [
+          "182d49f4e1677afd607696ad9506fbdb377e6d1d77fd5e53974ca74a0d378325",
+          "2e195f255b0f53042a0a05b693f94bafa41505dbaab475d7379549ccdaff59dd",
+          "88f6b390506c3e2648d3b3b2033cf02c97ac7bb5cf97a3ed2a658088c6fd9661",
+          "9ba7c6f12d40ea8a0aafb8f07a69f8b65b424e374c6da95235a45edeb6292c52",
+          "a9bb4075285df9acf2bf75c08446d44cfd83b29f6940937671cc07bd68f9f6cc",
+          "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0"
+        ],
+        "roles": {
+          "companion": "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0"
+        }
+      },
+      "nativeSha256": "c0635aeaa1fcb260a23c0a4ee1486d0a82718b4a2c5a5a31b8db3926c4400fba",
+      "pdfSha256": "1f0769ee466f5073a3c6fe61b93fac9c5c96a3e62579d156573e73b68c041e1b",
+      "sourceSha256": "d615d5fe63c670a085adb684fd19dd8953e971f4aec3b2a0c677e589937c2041",
+      "nativePages": 135,
+      "physicalPages": 136,
+      "bindingBlank": 1,
+      "duplexSheets": 68,
+      "bodyFolios": 130,
+      "idioms": 844,
+      "examples": 847,
+      "nativeReopenIdentical": true,
+      "sourceRowsVerified": 1744,
+      "linkedSubjectDestinationsVerified": 51,
+      "pdfTextAndGeometryVerified": true,
+      "titleArtwork": {
+        "file": "Inputs/Print artwork/Vayrshemon Idiom Inventory Title Page - Approved.png",
+        "sha256": "fc69bfe344f0ff031b94817094f982c95d4a123cc994fc5e75a956ef71197a0a",
+        "rectPt": [
+          37.35270541082167,
+          39.39779559118239,
+          536.6452905811623,
+          694.9118236472946
+        ],
+        "pixels": [
+          3306,
+          4281
+        ]
+      },
+      "savedLines": 5145,
+      "changedLineRecords": 0,
+      "pagesWithReflow": [],
+      "pagesWithDifferentInkOrPosition": [],
+      "allPageTextIdentical": true,
+      "allNativeImageAssetsIdentical": true,
+      "approvedTitlePixelsIdentical": true,
+      "dimensions": [
+        3306,
+        4281
+      ],
+      "changedPhysicalPagesAt72dpi": [
+        115,
+        123
+      ],
+      "visualCheckAt216dpi": {
+        "115": "parentheses",
+        "123": "square brackets"
+      }
+    }
+  },
+  "applications": {
+    "method": "Reader versus Workbench. White, black and colour, single and facing pages. Each second read used the frame cache.",
+    "pixelComparisons": 168,
+    "results": [
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "bfa6c31f9c543a7953f2c07ee51d84784f7f7edfdaee218c4016c8a3fc0a5ce6",
+        "pages": 135,
+        "unchanged": true,
+        "compatibility": [
+          {
+            "original": "font:0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804:0",
+            "effective": "font:ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0:0",
+            "face": "VayrshemonCompanion-Regular.ttf",
+            "role": "companion",
+            "reason": "bundled",
+            "evidence": "font identity and coverage",
+            "reviewBeforePrint": true
+          }
+        ],
+        "effectiveKey": "437a4b70358e1ac2d30c75e95e023f145b5deb98c7c3eb6c00fd8adbd5d74981",
+        "masked": true,
+        "testedPages": [
+          1,
+          68,
+          135
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.373
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "bfa6c31f9c543a7953f2c07ee51d84784f7f7edfdaee218c4016c8a3fc0a5ce6",
+        "pages": 135,
+        "unchanged": true,
+        "compatibility": [],
+        "effectiveKey": "55c5428d9eb640fd3d2f0acf4b551112c3e280c6ce023ab58a3c804fecb9f726",
+        "masked": false,
+        "testedPages": [
+          1,
+          68,
+          135
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.452
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "c0635aeaa1fcb260a23c0a4ee1486d0a82718b4a2c5a5a31b8db3926c4400fba",
+        "pages": 135,
+        "unchanged": true,
+        "compatibility": [],
+        "effectiveKey": "fa8fc7f0a1305050f534e0508f54f0fce96311d601161d64ff05a12d77de5490",
+        "masked": false,
+        "testedPages": [
+          1,
+          4,
+          6,
+          68,
+          131,
+          135
+        ],
+        "identicalChecks": 36,
+        "maxWarmMs": 0.582
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "d5fb01068c9a4b60e48b2520dd5c514b77eaf0d3205a7ccc0ebb0b06f214f525",
+        "pages": 135,
+        "unchanged": true,
+        "compatibility": [
+          {
+            "original": "font:931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5:0",
+            "effective": "font:ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0:0",
+            "face": "VayrshemonCompanion-Regular.ttf",
+            "role": "companion",
+            "reason": "bundled",
+            "evidence": "font identity and coverage",
+            "reviewBeforePrint": true
+          }
+        ],
+        "effectiveKey": "6972c3770faf7df17eb85054c75168f1b257731e4e5211639600b35a383688e7",
+        "masked": true,
+        "testedPages": [
+          1,
+          68,
+          135
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.685
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "d5fb01068c9a4b60e48b2520dd5c514b77eaf0d3205a7ccc0ebb0b06f214f525",
+        "pages": 135,
+        "unchanged": true,
+        "compatibility": [
+          {
+            "original": "font:931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5:0",
+            "effective": "font:0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804:0",
+            "face": "times.ttf",
+            "role": "companion",
+            "reason": "supported-revision",
+            "evidence": "font identity and coverage",
+            "reviewBeforePrint": true
+          }
+        ],
+        "effectiveKey": "b6ddd01ef3bf087e5eaff672302c3055d825097c0280f268dec9ca53b0c21929",
+        "masked": false,
+        "testedPages": [
+          1,
+          68,
+          135
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.418
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory - Four-Column Progressive Edition.vay",
+        "sha256": "d615d5fe63c670a085adb684fd19dd8953e971f4aec3b2a0c677e589937c2041",
+        "pages": 490,
+        "unchanged": true,
+        "compatibility": [
+          {
+            "original": "font:931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5:0",
+            "effective": "font:0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804:0",
+            "face": "times.ttf",
+            "role": "companion",
+            "reason": "supported-revision",
+            "evidence": "font identity and coverage",
+            "reviewBeforePrint": true
+          }
+        ],
+        "effectiveKey": "958828fab40df8eeb315852d8b6e1aea3aa9c0adbafe6a045ff75ba1e66d8347",
+        "masked": false,
+        "testedPages": [
+          1,
+          246,
+          490
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.477
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory - Four-Column Progressive Edition.vay",
+        "sha256": "d615d5fe63c670a085adb684fd19dd8953e971f4aec3b2a0c677e589937c2041",
+        "pages": 490,
+        "unchanged": true,
+        "compatibility": [
+          {
+            "original": "font:931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5:0",
+            "effective": "font:ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0:0",
+            "face": "VayrshemonCompanion-Regular.ttf",
+            "role": "companion",
+            "reason": "bundled",
+            "evidence": "font identity and coverage",
+            "reviewBeforePrint": true
+          },
+          {
+            "original": "font:7a183cf1c6c56b9609fcc16eda8b5229fbc11758a21e669ec00343239b02192f:0",
+            "effective": null,
+            "face": null,
+            "reason": "unused-declaration",
+            "evidence": "no active reference",
+            "reviewBeforePrint": false
+          }
+        ],
+        "effectiveKey": "979fd9a8a4dd4bbd5ff53d6af4e0e6e2fa245d86917c44d5155ee770a5691679",
+        "masked": true,
+        "testedPages": [
+          1,
+          246,
+          490
+        ],
+        "identicalChecks": 18,
+        "maxWarmMs": 0.382
+      },
+      {
+        "file": "four.vay",
+        "sha256": "fdda96e41e082dfacb3d9dcd221bf9f833ecb0489c8f8ed57819f724d384ca29",
+        "pages": 490,
+        "unchanged": true,
+        "compatibility": [],
+        "effectiveKey": "3389b6ca0ccf7c0483e99247eda547acf72dbcde554762a0066123dd1a5a048d",
+        "masked": false,
+        "testedPages": [
+          1,
+          15,
+          245,
+          490
+        ],
+        "identicalChecks": 24,
+        "maxWarmMs": 0.509
+      }
+    ]
+  },
+  "unavailableWindowsFonts": {
+    "method": "Reader with Times and Malgun unavailable. Single and facing pages, white paper. New and cached renders. Source hash rechecked.",
+    "checks": 64,
+    "results": [
+      {
+        "file": "The Advancement of Learning - Four-Column Progressive Edition.vay",
+        "sha256": "eb5c75a441812c9a296d3d1d2dca42617e972f799b90855798cfa5ddb03b93df",
+        "pages": 2212,
+        "testedPages": [
+          1,
+          108,
+          1107,
+          2212
+        ],
+        "checks": 8,
+        "maxWarmMs": 0.511
+      },
+      {
+        "file": "The Canterbury Tales - Four-Column Progressive Edition.vay",
+        "sha256": "f6e41d1f60e45e2c8acfb6c3bd1e369ee6d68e852d9549702ad213665a0076d0",
+        "pages": 5904,
+        "testedPages": [
+          1,
+          2953,
+          5904
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.424
+      },
+      {
+        "file": "Gimōvīv lilangsōlum’na - Four-Column Progressive Edition.vay",
+        "sha256": "2f8788e866ba16adfc2f5e848b15a50d2ff2bc3e12ebba2e3d8a74e040f531d0",
+        "pages": 8468,
+        "testedPages": [
+          1,
+          208,
+          4235,
+          8468
+        ],
+        "checks": 8,
+        "maxWarmMs": 0.522
+      },
+      {
+        "file": "The Riemann Hypothesis for Dirichlet Characters and Abelian Number Fields - Four-Column Progressive Edition.vay",
+        "sha256": "771b09b0eaf7af967d1ff295b01291970c75160c1857270b4cf31e64c2d901f7",
+        "pages": 23070,
+        "testedPages": [
+          1,
+          11536,
+          23070
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.391
+      },
+      {
+        "file": "The Collected Works of William Shakespeare.vay",
+        "sha256": "9b21992c749c261a327d1a6081ad402ec57c11331ea2ff6b164421bdba169fb7",
+        "pages": 2141,
+        "testedPages": [
+          1,
+          1071,
+          2141
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.339
+      },
+      {
+        "file": "Volume 01.vay",
+        "sha256": "8021e8caa70c3b4509fcff11c0302376993e9b7b799eec7fcf4d40a913946bad",
+        "pages": 926,
+        "testedPages": [
+          1,
+          464,
+          926
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.431
+      },
+      {
+        "file": "Volume 02.vay",
+        "sha256": "745f03d51ce443bcbe4a64db7ccb0831e6ee4f34b3e985978724fe3963b52b86",
+        "pages": 816,
+        "testedPages": [
+          1,
+          409,
+          816
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.479
+      },
+      {
+        "file": "KJV Bible.vay",
+        "sha256": "10dea6a6a59069f5b2c94197dced0bc427174561966bb1d644b0161ac9bd2f15",
+        "pages": 22130,
+        "testedPages": [
+          1,
+          11066,
+          22130
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.393
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory - Four-Column Progressive Edition.vay",
+        "sha256": "d615d5fe63c670a085adb684fd19dd8953e971f4aec3b2a0c677e589937c2041",
+        "pages": 490,
+        "testedPages": [
+          1,
+          246,
+          490
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.49
+      },
+      {
+        "file": "Vayrshemon Idiom Inventory.vay",
+        "sha256": "bfa6c31f9c543a7953f2c07ee51d84784f7f7edfdaee218c4016c8a3fc0a5ce6",
+        "pages": 135,
+        "testedPages": [
+          1,
+          68,
+          135
+        ],
+        "checks": 6,
+        "maxWarmMs": 0.479
+      }
+    ]
+  },
+  "regressions": {
+    "passed": 63,
+    "skipped": 1,
+    "reason": "Missing private fixture for the individual Alls Well That Ends Well play",
+    "offscreenFontDirectory": "data/book-fonts",
+    "modules": [
+      "test_book_fonts",
+      "test_bundled_fonts",
+      "test_touch_keyboard",
+      "test_book_loading",
+      "test_reader",
+      "test_native_storage",
+      "test_parallel_translation",
+      "test_native_print_edition",
+      "test_comprehensive_grammar_print",
+      "test_book_documents",
+      "test_m6.ReliabilityTests.test_release_integrity_activation_and_rollback"
+    ]
+  },
+  "letterTemplates": {
+    "checkedInMemory": 18,
+    "unchangedOnDisk": 18,
+    "historicalBibleExcluded": true
+  }
+}

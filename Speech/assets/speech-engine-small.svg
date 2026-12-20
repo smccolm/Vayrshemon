@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="480" height="480" viewBox="0 0 24 24">
+  <title>Speech Engine · small taskbar mark</title>
+  <defs>
+    <path id="tooth" d="M8 5 L9.3 3.4 9.7 1.15 Q9.82 .5 10.5 .5 H13.5 Q14.18 .5 14.3 1.15 L14.7 3.4 16 5Z"/>
+    <linearGradient id="enamel" gradientUnits="userSpaceOnUse" x1="12" x2="12" y1="1" y2="23">
+      <stop stop-color="#ff2024"/>
+      <stop offset="1" stop-color="#b3000a"/>
+    </linearGradient>
+  </defs>
+  <g fill="#dc080f">
+    <use xlink:href="#tooth" fill="#fd1e22"/>
+    <use xlink:href="#tooth" transform="rotate(45 12 12)" fill="#f0171c"/>
+    <use xlink:href="#tooth" transform="rotate(90 12 12)"/>
+    <use xlink:href="#tooth" transform="rotate(135 12 12)" fill="#be030c"/>
+    <use xlink:href="#tooth" transform="rotate(180 12 12)" fill="#b3000a"/>
+    <use xlink:href="#tooth" transform="rotate(225 12 12)" fill="#be030c"/>
+    <use xlink:href="#tooth" transform="rotate(270 12 12)"/>
+    <use xlink:href="#tooth" transform="rotate(315 12 12)" fill="#f0171c"/>
+    <circle cx="12" cy="12" r="9.2" fill="url(#enamel)"/>
+  </g>
+  <rect x="7.65" y="4.5" width="8.7" height="10.7" rx="4.35"
+        fill="#81000b" stroke="#fff" stroke-width="1.3"/>
+  <g stroke="#fff" fill="none" stroke-linecap="round">
+    <path d="M9.5 9v2 M14.5 9v2" stroke-width="1.1"/>
+    <path d="M12 7.5v5" stroke-width="1.65"/>
+    <path d="M5.4 11a6.6 6.6 0 0 0 13.2 0 M12 18v2 M9.5 20.2h5" stroke-width="1.6"/>
+  </g>
+</svg>

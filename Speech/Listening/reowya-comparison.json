@@ -1,0 +1,104 @@
+{
+  "status": "Proposed listening alternative",
+  "source": "door",
+  "audioSha256": "75fa35a67ccece036bd02fa026538ad970eddcdd81abd85e7d2988145de97dc9",
+  "previewAudioSha256": "7d70503b7a15eb06b75cad1e11b428431c7fb05f209a29a6b04248711452a8e4",
+  "comparisonSha256": "5fac5c0b22509abf46a283243d66cc0a613d0f6ccddeb39b7737fbde2ed96cc1",
+  "rateHz": 24000,
+  "comparisonCut": [
+    0,
+    65000
+  ],
+  "cue": 0,
+  "word": "rēowya",
+  "originalInput": "dɑɾˈeɪɛl ˈeɪɛlmjuː ɾˈiːowjɑ.",
+  "change": {
+    "cue": 0,
+    "interpretation": null,
+    "measurements": {
+      "after": {
+        "flags": [],
+        "pcmSha256": "5e194c30f2039d58d7a61afb09f308880c7cce011924035a63d081e7cc4cfb2d",
+        "peakDb": -10.5,
+        "rmsDb": -25.39,
+        "seconds": 0.894
+      },
+      "before": {
+        "flags": [],
+        "pcmSha256": "5ce1c1f6fee1a33e7d10e97a506d922810a71a693f4f77894a2130487b5bfb58",
+        "peakDb": -8.92,
+        "rmsDb": -25.39,
+        "seconds": 0.894
+      },
+      "fadeSamples": 96,
+      "index": 2,
+      "padSamples": 817,
+      "preservedExterior": true,
+      "shiftSamples": 0,
+      "synthesisStart": 35100,
+      "word": "rēowya",
+      "wordRange": [
+        36595,
+        58050
+      ]
+    },
+    "patch": {},
+    "reason": "Give rēowya a softer r and ease ē into o with a light glide. Listen for the hard attack and the extra s. Both marks share this word preview.",
+    "scope": "word",
+    "score": {
+      "knots": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          8,
+          0,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          0,
+          0.94
+        ],
+        [
+          12,
+          0.35,
+          0.04,
+          0.91
+        ],
+        [
+          14,
+          0.4,
+          0.08,
+          0.85
+        ],
+        [
+          16,
+          0.23,
+          0.09,
+          0.86
+        ],
+        [
+          18,
+          0,
+          0,
+          1
+        ],
+        [
+          29,
+          0,
+          0,
+          1
+        ]
+      ],
+      "phones": "dɑɾˈeɪɛl ˈeɪɛlmjuː ɹˈiːjowjɑ.",
+      "speed": 0.76
+    },
+    "synthesisStart": 35100
+  }
+}

@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QApplication
 from Reader import storage
 from Reader.app import Window
 from Reader.render import Engine, read_image
-from tools.bacon_print import STAGE, NATIVE, PDF, REFERENCE, sc
+from tools.bacon_print import ARCHIVE, DEST, STAGE, NATIVE, PDF, REFERENCE, TITLE_ART, APPROVED_SHA, sc
 from tools import engraved_title
 from tools.bacon_proof import read
 from tools.riemann_print_proof import workbench_links
@@ -39,22 +39,55 @@ def check_design(state, m):
     title = sc.pe.text_of(state["pages"][0])
     assert setting["sizePt"] == 60 and len(setting["nativeLines"]) == 2
     assert title == " ".join(setting["nativeLines"])
-    assert engraved_title.verify(state, title) == setting["assetSha256"]
     first = ed["pages"][state["pages"][0]["pageId"]]
     assert not first["lines"] and first["kind"] == "title"
+    assert sc.pe.illustrated_title_text(first, title) == title
     (placement,) = first["images"]
     x, y, w, h = placement["rect"]
-    assert abs(x + w / 2 - 306) < 0.001 and abs(y + h / 2 - 301) < 0.001
+    plate = m["titleArtwork"]
+    assert plate["sha256"] == placement["asset"] == sc.digest(TITLE_ART) == APPROVED_SHA
+    assert placement["rect"] == plate["rectPt"] and 0 <= x <= 612-w and 0 <= y <= 792-h
+    assert b64decode(ed["assets"][APPROVED_SHA]["png"], validate=True) == TITLE_ART.read_bytes()
     family, stamps = engraved_title.engraved_lines(setting["nativeLines"], 60)
     assert family == setting["font"] == "Thimfora Engraved 09 Charcoal Etching"
-    with Image.open(BytesIO(b64decode(ed["assets"][placement["asset"]]["png"]))) as pixels:
-        assert pixels.width == max(stamp.width for stamp in stamps)
-        expected = Image.new("L", pixels.size, 255)
-        assert pixels.height == sum(s.height for s in stamps) + 100
+    with Image.open(TITLE_ART) as full:
+        assert full.size == tuple(plate["pixels"]) == (4408, 5708)
+        assert abs(w / h - full.width / full.height) < 1e-6
+        expected = Image.new("L", (max(s.width for s in stamps), sum(s.height for s in stamps) + 100), 255)
+        left, top = (full.width - expected.width) // 2, 579 * 4
+        pixels = full.crop((left, top, left + expected.width, top + expected.height))
         for stamp, dy in zip(stamps, (0, pixels.height - stamps[1].height), strict=True):
             expected.paste(stamp.convert("L"), ((pixels.width - stamp.width) // 2, dy), stamp.getchannel("A"))
         assert expected.tobytes() == pixels.tobytes()
     return title
+
+
+def compare_previous(state, bound, m):
+    if "previousPdfSha256" not in m:
+        return {}
+    prior = next(p for p in (DEST, ARCHIVE)
+                 if (p / NATIVE).is_file() and sc.digest(p / NATIVE) == m["previousNativeSha256"])
+    assert sc.digest(prior / PDF) == m["previousPdfSha256"]
+    before = sc.unpack(sc.read(prior / NATIVE))["state"]
+    assert before["pages"] == state["pages"] and before["language"] == state["language"]
+    old, new = before["printEdition"], state["printEdition"]
+    pid = state["pages"][0]["pageId"]
+    assert engraved_title.verify(before, sc.pe.text_of(state["pages"][0])) == m["titleTypography"]["assetSha256"]
+    # Compare every layout field except the single plate and its asset dictionary.
+    assert set(old["assets"]) == {m["titleTypography"]["assetSha256"]}
+    assert set(new["assets"]) == {APPROVED_SHA}
+    old["pages"][pid]["images"] = new["pages"][pid]["images"]
+    assert dict(old, assets=new["assets"]) == new
+    with PdfReader(prior / PDF) as original:
+        assert original.page_labels == bound.page_labels
+        assert bound.get_destination_page_number(bound.open_destination) == 1
+        for i, (a, b) in enumerate(zip(original.pages, bound.pages, strict=True)):
+            assert a.mediabox == b.mediabox
+            assert a.indirect_reference.idnum == b.indirect_reference.idnum
+            if i != 1:
+                assert a.get_contents().get_data() == b.get_contents().get_data(), i+1
+    return dict(identicalSubsequentNativePages=len(state["pages"])-1,
+                identicalOtherPdfDrawingStreams=len(bound.pages)-1)
 
 
 def reader_links(engine, expected):
@@ -133,6 +166,7 @@ def prove():
     with PdfReader(pdf) as bound:
         assert len(bound.pages) == m["nativePages"] + 1 == m["pdfPages"]
         coverage = check_printed_text(state, bound)
+        unchanged = compare_previous(state, bound, m)
         for n in (0, 2):
             assert not bound.pages[n].images and not bound.pages[n].extract_text().strip()
         stream = bound.pages[1].get_contents().get_data()
@@ -140,7 +174,10 @@ def prove():
             title.encode("utf-16-be").hex().encode()
         ]
         (img,) = bound.pages[1].images
-        raw = b64decode(ed["assets"][m["titleTypography"]["assetSha256"]]["png"])
+        x, y, w, h = m["titleArtwork"]["rectPt"]
+        assert any(op == b"cm" and max(abs(float(a)-b) for a,b in zip(row, (w,0,0,h,x,792-y-h))) < .001
+                   for row,op in bound.pages[1].get_contents().operations)
+        raw = b64decode(ed["assets"][APPROVED_SHA]["png"])
         with Image.open(BytesIO(raw)) as original:
             assert (
                 img.image.size == original.size
@@ -240,7 +277,10 @@ def prove():
             workbenchContentsClicks=clicks,
             pdfContentsLinks=number_links,
             engravedTitlePixelsMatch=True,
-            titlePageContainsOnlyTitle=True,
+            approvedTitleSha256=APPROVED_SHA,
+            titlePixelsCompared=m["titleArtwork"]["pixels"],
+            searchableNativeTitlePreserved=True,
+            **unchanged,
             galileoTypographyAndMarginsMatch=True,
             renderedNativePages=selected,
             readerAndPdfInkBoundsMatch=True,

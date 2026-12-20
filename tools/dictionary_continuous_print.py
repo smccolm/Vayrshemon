@@ -60,6 +60,7 @@ def remove_volume_marker(page, spec, volume):
 
 def assemble(book):
     catalogue = json.loads((book.work/'volumes.json').read_text('utf8'))
+    engraved = book.key in ('conventionaldictionary','conventionalthesaurus')
     source_ledger = sha(book.work/'volumes.json')
     ranges, expected_records = [], set()
     for meta in catalogue:
@@ -87,7 +88,7 @@ def assemble(book):
             volume.finish_page()
             state, edition = volume.state, volume.edition
         assert original['typography']==edition['typography']
-        if book.key=='conventionaldictionary':
+        if engraved:
             title_spec=original['pages'][incoming['pages'][0]['pageId']]
             assert set(original['assets'])=={i['asset'] for i in title_spec['images']}
             assert incoming['fontSources'][:len(state['fontSources'])]==state['fontSources']
@@ -146,7 +147,7 @@ def assemble(book):
     assert len(expected_records)==sum(v['printParagraphs'] for v in catalogue)
     # Validate each source definition and example, including split fragments,
     # before packing them into the native format's page-sized text records.
-    if book.key=='conventionaldictionary':
+    if engraved:
         from tools.engraved_title import place
         place(state,[catalogue[0]['title']],center_y=284,has_caption=True)
     sc.pe.validate(state)

@@ -2,8 +2,8 @@
 
 Text remains in ordinary native frames for search/copy. A sealed layout refers
 to their exact scalar spans; it is not a PDF wrapper or a page screenshot.
-Only the two supplied front-matter images are raster assets. Body text uses
-the original TTF outlines, shaped lazily one visible page at a time.
+Title artwork and source facsimiles are stored as raster assets. Body text
+uses the original TTF outlines, shaped lazily one visible page at a time.
 """
 import base64
 import hashlib
@@ -18,10 +18,14 @@ from .session import SCALE
 from .page_numbering import BINDING, FONT_IDS, MASTER, digits
 from .monochrome import color_paper, palette
 from .roman_paint import PROFILE_ID
+from .book_fonts import companion_id, TIMES, TIMES_9818, font_id
 
 PUNCTUATION='-()[]'
 ROMAN='font:9ba7c6f12d40ea8a0aafb8f07a69f8b65b424e374c6da95235a45edeb6292c52:0'
-DRAMA_PUNCT='font:931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5:0'
+DRAMA_PUNCT=font_id(TIMES)
+# A second, separately pinned Times New Roman supplied by serviced Windows.
+# Older documents still require their original font bytes at registration.
+DRAMA_PUNCT_9818=font_id(TIMES_9818)
 COLLECTED='letter-collected.1'
 LETTER_TYPE=dict(bodySizePt=36,leadingPt=28,verseSizePt=24,verseGapPt=4)
 COMPACT_TYPE=dict(bodySizePt=26,leadingPt=18,verseSizePt=18,verseGapPt=2)
@@ -49,7 +53,7 @@ PAGE=obj(dict(kind={'enum':['title','blank','frontispiece','contents','opening',
 SCHEMA=obj(dict(version={'const':1},layoutVersion={'enum':['letter-native.1','letter-compact.1',COLLECTED]},languageVersion={'type':'string'},
     typography=obj({key:{'type':'number','minimum':1,'maximum':100} for key in LETTER_TYPE},tuple(LETTER_TYPE)),
     sourceSha256=HASH,ledgerSha256=HASH,
-    assets={'type':'object','maxProperties':8,'additionalProperties':obj(dict(png={'type':'string','maxLength':16777216},width={'type':'integer','minimum':1,'maximum':8192},height={'type':'integer','minimum':1,'maximum':8192}),('png','width','height'))},
+    assets={'type':'object','maxProperties':32,'additionalProperties':obj(dict(png={'type':'string','maxLength':16777216},width={'type':'integer','minimum':1,'maximum':8192},height={'type':'integer','minimum':1,'maximum':8192}),('png','width','height'))},
     pages={'type':'object','maxProperties':32768,'additionalProperties':PAGE},
     verses={'type':'array','maxItems':40000,'items':obj(dict(id={'type':'string'},sha256=HASH,fragments={'type':'array','minItems':1,'maxItems':100,'items':SPAN}),('id','sha256','fragments'))},
     sections={'type':'array','maxItems':40000,'items':obj(dict(name={'type':'string'},number={'type':'integer','minimum':1},pageId={'type':'string'}),('name','number','pageId'))}),
@@ -194,6 +198,14 @@ def font(book,size):
     return result
 
 
+def literal_font_id(registered):
+    if companion_id() in registered:
+        return companion_id()
+    if DRAMA_PUNCT not in registered and DRAMA_PUNCT_9818 in registered:
+        return DRAMA_PUNCT_9818
+    return DRAMA_PUNCT
+
+
 def text_formats(book,text,size,prefix=0,verse_size=24,dramatic=False):
     ranges=[]
     if prefix:
@@ -206,12 +218,20 @@ def text_formats(book,text,size,prefix=0,verse_size=24,dramatic=False):
     else:
         punctuation=PUNCTUATION
     if any(c in punctuation for c in text):
-        face=book.fonts.resolve(DRAMA_PUNCT if dramatic else ROMAN);punct=QFont(face.family);punct.setPixelSize(round(size*4/9))
+        # Previously opened books may still have other faces in the session cache.
+        declared=getattr(book,'state',{}).get('fontSources',())
+        ids={r['fontId'] for r in declared} or book.fonts.faces
+        face=book.fonts.resolve(literal_font_id(ids) if dramatic else ROMAN);punct=QFont(face.family);punct.setPixelSize(round(size*4/9))
         punct.setHintingPreference(QFont.HintingPreference.PreferNoHinting);punct.setStyleStrategy(QFont.StyleStrategy.NoFontMerging)
+        offset=0
         for i,c in enumerate(text):
-            if c not in punctuation:continue
-            if ord(c) not in face.cmap and c!='-':raise ValueError('PRINT_PUNCTUATION_FONT_MISSING')
-            fmt=QTextCharFormat();fmt.setFont(punct);span=QTextLayout.FormatRange();span.start=i;span.length=1;span.format=fmt;ranges.append(span)
+            length=2 if ord(c)>65535 else 1
+            if c in punctuation:
+                if ord(c) not in face.cmap and (dramatic or c!='-'):
+                    raise ValueError(f'PRINT_PUNCTUATION_FONT_MISSING: U+{ord(c):04X} at {i}')
+                fmt=QTextCharFormat();fmt.setFont(punct)
+                span=QTextLayout.FormatRange();span.start=offset;span.length=length;span.format=fmt;ranges.append(span)
+            offset+=length
     return ranges
 
 
@@ -258,6 +278,8 @@ def shape(book,text,size=36,prefix=0,verse_size=24,dramatic=False,word_gap=0,*,c
     path=QPainterPath();glyphs=[]
     for run in spaced_runs(layout,word_gap):
         raw = run.rawFont()
+        if dramatic and raw.familyName() not in book.fonts.by_family:
+            raise ValueError('PRINT_FONT_SUBSTITUTION: '+raw.familyName())
         if color_glyphs is not None:
             fid = book.fonts.by_family[raw.familyName()].font_id
             binding = book.paint_renderer.binding(fid)
@@ -267,7 +289,7 @@ def shape(book,text,size=36,prefix=0,verse_size=24,dramatic=False,word_gap=0,*,c
                     binding = BINDING
                 else:
                     binding = dict(fontId=fid, kind='derived', enabled=True)
-                    if fid in (ROMAN, DRAMA_PUNCT):
+                    if fid in (ROMAN, DRAMA_PUNCT, DRAMA_PUNCT_9818, companion_id()):
                         binding['profile'] = PROFILE_ID
         for gid,pos in zip(run.glyphIndexes(),run.positions()):
             if not gid:raise ValueError('PRINT_MISSING_GLYPH')

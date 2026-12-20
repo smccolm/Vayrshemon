@@ -22,11 +22,13 @@ def digest(data): return hashlib.sha256(data).hexdigest()
 def build(root,out):
     root=Path(root).resolve()
     names=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=root).decode().split('\0')
-    folders={'vayrshemon','tools','data','schemas','tests','docs','requirements'}
+    folders={'vayrshemon','tools','data','schemas','tests','docs','requirements','Reader'}
     top={'setup.bat','launch.bat','installed.bat','README.md','AGENTS.md','CHANGELOG.md'}
     files={}
     for name in sorted(set(filter(None,names))):
         p=PurePosixPath(name)
+        if p.parts[0]=='Reader' and (len(p.parts)!=2 or p.suffix.lower() not in ('.py','.bat','.cs','.md')):
+            continue
         if not (p.parts[0] in folders or name in top): continue
         path=root/name
         if path.is_symlink() or not path.is_file(): continue
@@ -61,6 +63,10 @@ def verify(bundle):
         for name,data in files.items():
             if manifest['files'][name]!=dict(sha256=digest(data),bytes=len(data)): raise ValueError('RELEASE_HASH_MISMATCH: '+name)
         required={'setup.bat','tools/setup.ps1','requirements-m6.txt','vayrshemon/__main__.py'}
+        if 'vayrshemon/book_fonts.py' in files:
+            required.update('data/book-fonts/'+name for name in ('manifest.json','OFL.txt','four-column.json',
+                'VayrshemonCompanion-Regular.ttf','VayrshemonSourceSigns-Regular.ttf'))
+            required.update(('Reader/render.py','Reader/storage.py','Reader/app.py'))
         # Retain installation of prior M6 bundles for rollback. M7 adds an
         # explicit requirement chain rather than replacing historical files.
         if tuple(int(v) for v in manifest['application'].split('.')[:2]) >= (0,8):

@@ -202,7 +202,11 @@ class Window(QMainWindow):
         bottom.addWidget(QLabel('Page'));self.page_entry=QLineEdit('1');self.page_entry.setFixedWidth(64);self.page_entry.setAccessibleName('Page number');self.page_entry.returnPressed.connect(self.entry_navigate);bottom.addWidget(self.page_entry)
         self.total_label=QLabel('of 0');bottom.addWidget(self.total_label);self.next=self.button('>',lambda:self.navigate(direction='next'),'Next page or spread');bottom.addWidget(self.next);bottom.addStretch();self.detail=QLabel('');bottom.addWidget(self.detail);outer.addLayout(bottom)
         self.setCentralWidget(host)
-        file=self.menuBar().addMenu('File');self.menu_action(file,'Open…',self.choose_open,'Ctrl+O');self.menu_action(file,'Close',self.close_document,'Ctrl+W');self.menu_action(file,'Open in Workbench',self.open_workbench);file.addSeparator();self.menu_action(file,'Exit',self.close,'Alt+F4')
+        file=self.menuBar().addMenu('File');self.menu_action(file,'Open…',self.choose_open,'Ctrl+O');self.menu_action(file,'Close',self.close_document,'Ctrl+W');self.menu_action(file,'Open in Workbench',self.open_workbench)
+        from vayrshemon.book_fonts import show_issued_pdf
+        self.issued_pdf=self.menu_action(file,'Open verified print PDF',lambda:show_issued_pdf(self,self.source))
+        self.issued_pdf.setVisible(False)
+        file.addSeparator();self.menu_action(file,'Exit',self.close,'Alt+F4')
         view=self.menuBar().addMenu('View');self.menu_action(view,'Fit Height',lambda:self.fit('height'));self.menu_action(view,'Fit Width',lambda:self.fit('width'));self.menu_action(view,'Fullscreen',self.fullscreen,'F11')
         nav=self.menuBar().addMenu('Navigate');self.menu_action(nav,'Go to page',self.focus_page,'Ctrl+G');self.menu_action(nav,'Find text…',self.find_dialog,'Ctrl+F');self.menu_action(nav,'Bookmarks…',self.bookmarks_dialog,'Ctrl+B');self.menu_action(nav,'Copy current page text',self.copy_text,'Ctrl+Shift+C')
         help=self.menuBar().addMenu('Help');self.menu_action(help,'Performance',self.performance_dialog);self.menu_action(help,'Open logs',lambda:os.startfile(str(LOCAL/'logs')));self.menu_action(help,'About',lambda:QMessageBox.information(self,'Vayrshemon Reader','Vayrshemon Reader 1.0.0\nRead-only native books. Shared original typography.\nReading preferences are separate from your .vay files.'))
@@ -255,7 +259,12 @@ class Window(QMainWindow):
         self.fit_mode=pref.get('fit','height');self.zoom=float(pref.get('zoom',.7));self.update_fit()
         self.book_box.clear()
         for section in self.meta['sections']:self.book_box.addItem(str(section['name']),section['page'])
-        self.book_box.setVisible(bool(self.meta['sections']));self.setWindowTitle(self.source.stem+' — Reader')
+        from vayrshemon.book_fonts import notice
+        details=notice(self.index.selection.details())
+        self.issued_pdf.setVisible(bool(details))
+        self.book_box.setVisible(bool(self.meta['sections']))
+        self.canvas.setToolTip(details)
+        self.setWindowTitle(self.source.stem+(' — Compatibility view' if details else '')+' — Reader')
         self.workers=[Worker(self,path),Worker(self,path,True)]
         self.canvas.layout_pages();self.sync();self.schedule();self.perf.record('index_attach',(time.perf_counter()-started)*1000,pageCount=self.meta['pageCount'])
     def visible(self):
@@ -289,7 +298,7 @@ class Window(QMainWindow):
         for n in self.visible():
             key=self.key(n)
             if key not in self.images and key not in self.decoding:
-                path=frame_path(self.meta['sha256'],n,self.palette,self.mode,scale)
+                path=frame_path(self.index.render_key,n,self.palette,self.mode,scale)
                 if path.exists():
                     try:self.load_image(key,path)
                     except (OSError,ValueError,zlib.error):pass
@@ -338,7 +347,7 @@ class Window(QMainWindow):
         if epoch!=self.epoch or self.closed:return
         self.decoding.discard(key)
         if error:
-            path=frame_path(self.meta['sha256'],*key)
+            path=frame_path(self.index.render_key,*key)
             path.unlink(missing_ok=True);self.schedule();return
         self.remember_image(key,image);self.perf.record('frame_decode',elapsed,pixels=image.width()*image.height());self.canvas.viewport().update()
     def presented(self):
@@ -425,6 +434,8 @@ class Window(QMainWindow):
     def performance_dialog(self):
         dialog=QDialog(self);dialog.setWindowTitle('Reader performance');layout=QVBoxLayout(dialog);text=QPlainTextEdit();text.setReadOnly(True);text.setPlainText(json.dumps(self.perf.summary(),indent=2));layout.addWidget(text);dialog.resize(640,560);dialog.exec()
     def close_document(self,record=True):
+        self.issued_pdf.setVisible(False)
+        self.canvas.setToolTip('')
         started=time.perf_counter();self.save_preferences();self.render_timer.stop();self.pref_timer.stop()
         if self.indexer and self.indexer.state()!=QProcess.ProcessState.NotRunning:self.indexer.kill();self.indexer.waitForFinished(1000)
         self.indexer=None

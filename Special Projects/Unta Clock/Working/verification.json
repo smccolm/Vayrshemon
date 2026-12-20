@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-17",
+  "source": "Inputs\\Origins_3_Unta_2.jpg",
+  "sourceSHA256": "5063e63fc6bae5a9e88c97d2b285bd9d10ac5c79a2a2f0c3c8d37f3c4719d24a",
+  "font": "data\\runtime-fonts\\Thimfora_79.ttf",
+  "fontSHA256": "a9bb4075285df9acf2bf75c08446d44cfd83b29f6940937671cc07bd68f9f6cc",
+  "method": "Binarize original and unfilled render at 128. Align tight boxes to nearest integer pixel within two pixels. For each digit the matching native outline has the best ink intersection over union of the twelve. Compare saved SVG paths with these contours before color infill.",
+  "agreement": {
+    "0": {
+      "inkIoU": 0.74464,
+      "maxDistancePx": 1.414
+    },
+    "1": {
+      "inkIoU": 0.89685,
+      "maxDistancePx": 1.0
+    },
+    "2": {
+      "inkIoU": 0.87576,
+      "maxDistancePx": 1.0
+    },
+    "3": {
+      "inkIoU": 0.8548,
+      "maxDistancePx": 1.0
+    },
+    "4": {
+      "inkIoU": 0.8998,
+      "maxDistancePx": 1.0
+    },
+    "5": {
+      "inkIoU": 0.84932,
+      "maxDistancePx": 1.414
+    },
+    "6": {
+      "inkIoU": 0.78029,
+      "maxDistancePx": 1.0
+    },
+    "7": {
+      "inkIoU": 0.87793,
+      "maxDistancePx": 1.414
+    },
+    "8": {
+      "inkIoU": 0.79565,
+      "maxDistancePx": 1.0
+    },
+    "9": {
+      "inkIoU": 0.79615,
+      "maxDistancePx": 1.0
+    },
+    "A": {
+      "inkIoU": 0.81118,
+      "maxDistancePx": 1.414
+    },
+    "B": {
+      "inkIoU": 0.75182,
+      "maxDistancePx": 1.0
+    },
+    "heading": {
+      "inkIoU": 0.86614,
+      "maxDistancePx": 3.0
+    }
+  },
+  "checks": {
+    "secondsCheckedPerFace": 86400,
+    "elapsedMs": 469,
+    "midnightPlayback": true,
+    "offlineDownload": true,
+    "viewportWidths": [
+      1460,
+      1101,
+      1024,
+      721,
+      546,
+      425,
+      390,
+      320
+    ]
+  },
+  "files": {
+    "Meridian.png": "c49b0f01baebb9ecc06c158ee02fc0ca6910765c661e9a543068aecefd59f869",
+    "Meridian.svg": "ab7749a9e7e91c6d44d335dd2513dc799fe15d4015aa6ce4f188ebea9b62b275",
+    "Porcelain.png": "4044cc282f0ea3e2da73bf14d99b3d48173663d183bb7fe847acca9b31749fdc",
+    "Porcelain.svg": "d4cef7901dd95715c7c67e72b26b4eb312b85ab3946b2ac13ae4b24b19a3ff3a",
+    "Unta clock faces.png": "bd04290c4da99e5811ccc4a54841b1f8909cf12dc2e7d142fd5d12cff9e93e99",
+    "Unta clocks.html": "cab00da5655649b7dd33e22e979027cc8a60114090784b30217481db34dae262"
+  },
+  "lunar-check": {
+    "radiusPx": 120,
+    "ignoredAntialiasMarginPx": 2,
+    "inside": 43748,
+    "changed": 0
+  },
+  "phase-test": {
+    "events": [
+      {
+        "publishedUTC": "2026-12-09T00:52",
+        "actual": "2026-12-09T00:52:31.284Z",
+        "deltaSeconds": 31.284
+      },
+      {
+        "publishedUTC": "2026-12-17T05:42",
+        "actual": "2026-12-17T05:43:14.883Z",
+        "deltaSeconds": 74.883
+      },
+      {
+        "publishedUTC": "2026-12-24T01:28",
+        "actual": "2026-12-24T01:28:45.040Z",
+        "deltaSeconds": 45.04
+      },
+      {
+        "publishedUTC": "2026-12-30T18:59",
+        "actual": "2026-12-30T19:00:07.341Z",
+        "deltaSeconds": 67.341
+      }
+    ],
+    "tests": [
+      {
+        "iso": "2026-12-09T00:52Z",
+        "k": 0.0016167219785618303,
+        "tilt": -95.7825905907167,
+        "illuminationFromPath": [
+          0.0016029642037437577,
+          0.0016029642037437577
+        ]
+      },
+      {
+        "iso": "2026-12-12T21:00Z",
+        "k": 0.12663621779869616,
+        "tilt": 11.278901070866738,
+        "illuminationFromPath": [
+          0.1266060304504816,
+          0.1266060304504816
+        ]
+      },
+      {
+        "iso": "2026-12-17T05:42Z",
+        "k": 0.5012361959386504,
+        "tilt": 23.3555459502718,
+        "illuminationFromPath": [
+          0.5010528817251038,
+          0.5010528817251038
+        ]
+      },
+      {
+        "iso": "2026-12-20T17:00Z",
+        "k": 0.8418789187597843,
+        "tilt": 13.626558109919488,
+        "illuminationFromPath": [
+          0.8415370667631663,
+          0.8415370667631663
+        ]
+      },
+      {
+        "iso": "2026-12-24T01:28Z",
+        "k": 0.99885294895912,
+        "tilt": -90.9738491506534,
+        "illuminationFromPath": [
+          0.998457432844916,
+          0.998457432844916
+        ]
+      },
+      {
+        "iso": "2026-12-27T08:00Z",
+        "k": 0.8485835213429522,
+        "tilt": 161.26166730010854,
+        "illuminationFromPath": [
+          0.8482680933864577,
+          0.8482680933864577
+        ]
+      },
+      {
+        "iso": "2026-12-30T18:59Z",
+        "k": 0.5013901245380881,
+        "tilt": 156.68335124543952,
+        "illuminationFromPath": [
+          0.5011252400116494,
+          0.5011252400116494
+        ]
+      },
+      {
+        "iso": "2027-01-03T20:30Z",
+        "k": 0.13917476629150694,
+        "tilt": 172.5981809439794,
+        "illuminationFromPath": [
+          0.1391839311779116,
+          0.1391839311779116
+        ]
+      }
+    ],
+    "reference": "Astropy 6.1.3 built-in ephemeris",
+    "days": 365,
+    "medianIlluminationErrorPP": 0.002765685040714061,
+    "maximumIlluminationErrorPP": 0.005433454624650835,
+    "maxTiltErrorDeg": 0.039872824272492835,
+    "maxAreaErrorPP": 0.03955161142040753
+  },
+  "metal-test": {
+    "closedMeshes": 13,
+    "bevelFacets": 541,
+    "control": {
+      "points": 2755,
+      "medianPx": 0.25,
+      "p95Px": 0.75,
+      "withinTwoPx": 2682,
+      "probe": "Strongest local RGB transition across each exterior normal. Includes a projecting gold side and cast shadow."
+    },
+    "lightingStudy": {
+      "points": 2755,
+      "medianPx": 0.75,
+      "p95Px": 4.5,
+      "withinTwoPx": 2572,
+      "probe": "Strongest local RGB transition across each exterior normal. Includes a projecting gold side and cast shadow."
+    },
+    "vectorRelief": {
+      "points": 2755,
+      "medianPx": 0.75,
+      "p95Px": 4.25,
+      "withinTwoPx": 2590,
+      "probe": "Strongest local RGB transition across each exterior normal. Includes a projecting gold side and cast shadow."
+    },
+    "meshProbes": {
+      "ground": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Cube": 49
+        },
+        "camera_z": 72.0,
+        "blender_z_ratio": 1.008064572983969,
+        "reference_estimated_z_ratio": 1.0083305649634422
+      },
+      "zero": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 00": 49
+        },
+        "camera_z": 71.42399597167969,
+        "blender_z_ratio": 1.0,
+        "reference_estimated_z_ratio": 1.0,
+        "redraw_estimated_z_ratio": 1.0
+      },
+      "one": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 01": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9968809127838351,
+        "redraw_estimated_z_ratio": 0.9940387945077109
+      },
+      "two": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 02": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9976804831465412,
+        "redraw_estimated_z_ratio": 0.9856792170653209
+      },
+      "three": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 03": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.991686233813607,
+        "redraw_estimated_z_ratio": 0.9876232741015689
+      },
+      "four": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 04": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 1.0000581100553023,
+        "redraw_estimated_z_ratio": 1.0019673422008122
+      },
+      "five": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 05": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9979065809723338,
+        "redraw_estimated_z_ratio": 0.995198273684673
+      },
+      "six": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 06": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9957425385146247,
+        "redraw_estimated_z_ratio": 0.9861966764647385
+      },
+      "seven": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 07": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9984345425367319,
+        "redraw_estimated_z_ratio": 0.9840393923975259
+      },
+      "eight": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 08": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 1.0028586204638588,
+        "redraw_estimated_z_ratio": 0.9960852452588761
+      },
+      "nine": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 09": 49
+        },
+        "camera_z": 71.49678039550781,
+        "blender_z_ratio": 1.001019047210086,
+        "reference_estimated_z_ratio": 1.0035791680079975,
+        "redraw_estimated_z_ratio": 0.988873351888254
+      },
+      "ten": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 10": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 0.9980060023058893,
+        "redraw_estimated_z_ratio": 0.9834393672617501
+      },
+      "eleven": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 11": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 1.0009522163929323,
+        "redraw_estimated_z_ratio": 0.9799423219356012
+      },
+      "separator": {
+        "hits": 49,
+        "total": 49,
+        "objects": {
+          "Form 12": 49
+        },
+        "camera_z": 71.42400360107422,
+        "blender_z_ratio": 1.000000106818366,
+        "reference_estimated_z_ratio": 1.002976211903202,
+        "redraw_estimated_z_ratio": 0.9896444060493435
+      }
+    }
+  }
+}

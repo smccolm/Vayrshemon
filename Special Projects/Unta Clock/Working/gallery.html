@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian and Porcelain</title>
+<style>
+:root{--paper:#f5f2eb;--ink:#152c3b;--quiet:#53636a;--brass:#967142;--rule:#cec6b6;--spot:#ab3824;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:'Segoe UI',Arial,sans-serif}
+main{margin:auto;max-width:1240px;padding:22px clamp(18px,4vw,64px) 42px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:12px 0 22px;border-bottom:1px solid var(--rule)}
+.date-block{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#calendar{font-variant-numeric:tabular-nums;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:6px 8px;border-radius:4px;max-width:100%}
+#phase{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+#phase-controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:16px}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.04em}
+h2{font-size:clamp(26px,2.2vw,36px);line-height:1.26;letter-spacing:-.025em}
+.strap{font-size:11px;text-transform:uppercase;font-weight:650;color:var(--brass);letter-spacing:.16em}
+.readouts{display:flex;gap:28px}
+.readouts div{display:grid;gap:4px}
+.readouts output{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+sub{font:65% 'Segoe UI',Arial,sans-serif;vertical-align:-.28em;letter-spacing:0}
+.controls,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.controls{padding:16px 0 4px}
+button,input,a{font:inherit}
+button,a{touch-action:manipulation}
+button{background:transparent;border:1px solid var(--rule);border-radius:5px;color:inherit;padding:9px 14px;cursor:pointer;font-size:14px}
+button:hover{background:#e7e3da}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--spot);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#now:before{content:"";display:inline-block;vertical-align:2px;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor}
+#now[aria-pressed=true]:before{background:#f2ba6b}
+.track{min-width:160px;flex:1;display:grid;gap:2px;padding:0 10px}
+#time{width:100%;margin:0;accent-color:var(--spot);cursor:ew-resize}
+.stamps{display:flex;justify-content:space-between;color:var(--quiet);font-variant-numeric:tabular-nums;font-size:12px}
+.stamps button{border:0;background:none;font-size:12px;padding:2px;color:var(--quiet)}
+.stamps button:hover{text-decoration:underline}
+nav{gap:1vw;border-bottom:1px solid var(--rule);margin:6px 0 0}
+nav button{border-radius:0;border:0;border-bottom:3px solid transparent;padding:12px 4px;color:var(--quiet)}
+nav button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--spot);font-weight:600}
+#collection{display:grid;gap:clamp(14px,2vw,32px);grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 34px}
+article{min-width:0}
+.face{display:block;padding:0;border:0;width:100%;border-radius:0}
+.face:hover{background:transparent}
+.face svg{display:block;width:100%;height:auto;transition:transform .23s ease}
+.face:hover svg{transform:scale(1.018)}
+.face svg,header svg,#key svg{overflow:visible}
+.caption{padding:14px 4px 0}
+.caption p{max-width:54ch;font-size:15px;line-height:1.55;color:var(--quiet);margin:8px 0 12px}
+.files{display:flex;gap:18px}
+.files a{font-weight:600;color:var(--brass);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#collection.focus{display:block;max-width:965px;margin:16px auto 28px}
+#collection.focus article:not([hidden]){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(228px,1fr);align-items:center;gap:clamp(14px,4vw,52px)}
+.focus .caption h2{font-size:38px}
+.focus .caption p{font-size:17px}
+details{border-top:1px solid var(--rule);padding:20px 0 0}
+summary{cursor:pointer;font-size:16px;font-weight:500}
+#key{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:22px 0;gap:18px 6px}
+#key div{display:grid;justify-items:center;gap:7px}
+#key svg{width:34px;height:38px}
+#key span{color:var(--quiet);font-size:14px}
+.note{line-height:1.6;font-size:15px;color:var(--quiet);max-width:85ch}
+@media(max-width:1100px){#collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 5vw}.caption p{max-width:53ch}.controls{gap:6px}}
+@media(max-width:895px){header{align-items:flex-start;flex-direction:column;gap:14px;padding:0 0 15px}.readouts{width:100%;justify-content:space-between;gap:6px}.readouts output{font-size:21px}.strap{font-size:10px}#key{grid-template-columns:repeat(6,minmax(0,1fr))}#collection.focus article:not([hidden]){display:block}.track{order:1;flex-basis:100%;margin:14px 0 0;padding:0}.controls{justify-content:space-between}.controls button{padding:10px 12px}nav{justify-content:space-between;gap:2px}nav button{font-size:13px;padding:12px 1px}.focus .caption h2{font-size:29px}}
+@media(max-width:545px){#collection{grid-template-columns:1fr}.readouts{flex-wrap:wrap}.caption p,.focus .caption p{font-size:15px}.face{max-width:420px;margin:auto}}
+@media(max-width:382px){main{padding:14px 11px 26px}nav button{font-size:12px}.controls button{padding:9px 8px}.strap{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.face svg{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Meridian &amp; Porcelain</h1>
+  <div class="readouts">
+    <div><span class="strap">Local time</span><output id="civil" aria-live="off"></output></div>
+    <div><span class="strap">Seconds since midnight</span><output id="elapsed" aria-live="off"></output></div>
+  </div>
+</header>
+<div id="phase-controls">
+  <div class="date-block">
+    <label for="calendar" class="strap">Local date</label>
+    <input id="calendar" type="date" min="1600-01-01" max="2400-12-31">
+  </div>
+  <output id="phase" aria-live="off"></output>
+</div>
+<div class="controls">
+  <button type="button" id="now" aria-pressed="false">Live</button>
+  <button type="button" id="play" aria-pressed="false">Play</button>
+  <div class="track">
+    <input type="range" id="time" aria-label="Time of day" min="0" max="86399" step="1" value="36467">
+    <div class="stamps"><button data-time="0">00:00</button><button data-time="21600">06:00</button><button data-time="43200">12:00</button><button data-time="64800">18:00</button><button data-time="86399">23:59:59</button></div>
+  </div>
+  <button type="button" data-time="36467">Sample</button>
+  <button type="button" data-time="86395">Last 5 seconds</button>
+</div>
+<nav aria-label="Select clock"><button aria-pressed="true">Both</button><button>Meridian</button><button>Porcelain</button></nav>
+<section id="collection" aria-label="Lunar clocks">
+  <article><button class="face" aria-label="Enlarge Meridian"></button><div class="caption"><h2>Meridian</h2>
+    <p>The gold pointer travels once around the dial each day. Midnight is at the bottom and noon at the top. The center counts seconds since midnight in base twelve.</p></div></article>
+  <article><button class="face" aria-label="Enlarge Porcelain"></button><div class="caption"><h2>Porcelain</h2>
+    <p>The hands follow a twelve-hour dial. A gold rim surrounds each blue numeral. The small disk below the hands follows the Moon throughout the day and night.</p></div></article>
+</section>
+<details>
+  <summary>How to read the dials</summary>
+  <div id="key"></div>
+  <p class="note">A day holds 4,2000<sub>12</sub> seconds, or 86,400 in decimal. The upright triangle separates groups of four digits. A and B stand for ten and eleven in the readout above.</p>
+  <p class="note">Live follows the local clock. Choose a date and time to see the Moon at that instant. Both disks use celestial north at the top. The bright side points toward the Sun as seen from Earth’s center. The percentage describes the sunlit area. Eclipses and local horizon tilt are outside this model.</p>
+  <p class="note">The clocks calculate positions offline with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross.</p>
+</details>
+</main>
+<script>
+/* SOURCE */
+const names=['Meridian','Porcelain'];
+const get=id=>document.getElementById(id);
+const clocks=[...document.querySelectorAll('article')];
+const tabs=[...document.querySelectorAll('nav button')];
+const update=clocks.map((article,i)=>makeLunarClock(DialArt,1-i,'dial'+i)(article.querySelector('.face')));
+const range=get('time'), calendar=get('calendar');
+let current=0, moment=new Date(), mode='pause', epoch=0,origin=0,focus=-1;
+function show(d) {
+  if(!Number.isFinite(d.getTime()))return;
+  moment=d;
+  current=localSecond(d);
+  const time=civilText(current);
+  const n=current.toString(12).toUpperCase().padStart(5,'0');
+  get('civil').textContent=time;
+  get('elapsed').innerHTML=n[0]+','+n.slice(1)+'<sub>12</sub>';
+  range.value=current;
+  range.setAttribute('aria-valuetext',time);
+  if(calendar.value!==dateKey(d))calendar.value=dateKey(d);
+  const phase=lunarReading(d);
+  get('phase').textContent=phase.label;
+  update.forEach(draw=>draw(current,phase));
+}
+function run(){
+  if(mode==='pause')return;
+  const d=mode==='live'?new Date():new Date(origin+performance.now()-epoch);
+  if(Math.floor(d.getTime()/1000)!==Math.floor(moment.getTime()/1000))show(d);
+}
+function choose(next){
+  mode=next;epoch=performance.now();origin=moment.getTime();
+  get('now').setAttribute('aria-pressed',mode==='live');
+  get('play').setAttribute('aria-pressed',mode==='play');
+  get('play').textContent=mode==='play'?'Pause':'Play';
+  if(mode==='live')show(new Date());
+}
+get('now').onclick=()=>choose(mode==='live'?'pause':'live');
+get('play').onclick=()=>choose(mode==='play'?'pause':'play');
+calendar.onfocus=()=>choose('pause');
+calendar.onchange=()=>{
+  choose('pause');
+  if(!calendar.value || !calendar.validity.valid){calendar.value=dateKey(moment);return}
+  show(atSecond(calendar.value,current));
+};
+range.oninput=()=>{choose('pause');show(atSecond(dateKey(moment),+range.value))};
+document.querySelectorAll('button[data-time]').forEach(btn=>btn.onclick=()=>{
+  choose('pause');show(atSecond(dateKey(moment),+btn.dataset.time));
+  if(current===86395)choose('play');
+});
+function select(index){
+  focus=index;
+  get('collection').classList.toggle('focus',index!==-1);
+  clocks.forEach((article,i)=>{
+    article.hidden=index!==-1 && i!==index;
+    article.querySelector('.face').setAttribute('aria-label',index===i?'Show all faces':'Enlarge '+names[i]);
+  });
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',index===i-1));
+}
+tabs.forEach((button,j)=>button.onclick=()=>select(j-1));
+clocks.forEach((article,i)=>{
+ const btn=article.querySelector('.face');
+ btn.onclick=()=>select(focus===i?-1:i);
+ const a=document.createElement('a');
+ a.textContent='Save this face as SVG';a.href='#';
+ a.onclick=ev=>{
+   ev.preventDefault();
+   const body=nativeSnapshot(btn.firstElementChild);
+   const url=URL.createObjectURL(new Blob([body],{type:'image/svg+xml;charset=utf-8'}));
+   const dest=document.createElement('a');
+   dest.download=names[i]+' '+dateKey(moment)+' '+get('civil').textContent.replaceAll(':','-')+'.svg';
+   dest.href=url;dest.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ };
+ const actions=document.createElement('div');actions.className='files';actions.append(a);article.lastElementChild.append(actions);
+});
+get('key').innerHTML=DialArt.numerals.map((d,i)=>'<div><svg aria-hidden="true" viewBox="0 0 229 258"><path fill="currentColor" transform="translate(-20 288) scale(1 -1)" d="'+d+'"/></svg><span>'+i+(i>9?' / '+(i===10?'A':'B'):'')+'</span></div>').join('');
+choose('live');setInterval(run,120);
+</script>
+</body>
+</html>

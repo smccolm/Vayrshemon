@@ -1,0 +1,54 @@
+{
+  "version": "book-fonts-1",
+  "fontTools": "4.51.0",
+  "fonts": [
+    {
+      "role": "companion",
+      "file": "VayrshemonCompanion-Regular.ttf",
+      "sha256": "ce724f55e33997520ca4ba91c49877ee3aaec4749b4bb38e8daaaf2c96af1bb0",
+      "bytes": 598544,
+      "version": "1.000",
+      "coverage": 4108,
+      "license": "OFL-1.1",
+      "proof": "book-fonts-1-companion",
+      "sources": [
+        {
+          "file": "data/book-fonts/sources/Tinos-Regular.ttf",
+          "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61"
+        },
+        {
+          "file": "data/book-fonts/sources/NotoNaskhArabic-Regular.ttf",
+          "sha256": "4a23dc5dea7f846fb274f7ebb256d25063bc432e2cb810fc9eeb964a3d7ae217"
+        }
+      ]
+    },
+    {
+      "role": "signs",
+      "file": "VayrshemonSourceSigns-Regular.ttf",
+      "sha256": "de2398a82d8a9fcc22160a67a13d820981d1aa7236f95b7b3691d6bd3405cb5f",
+      "bytes": 1873732,
+      "version": "1.000",
+      "coverage": 3548,
+      "license": "OFL-1.1",
+      "proof": "book-fonts-1-signs",
+      "sources": [
+        {
+          "file": "data/document-fonts/NotoSerifJP-Ogura.ttf",
+          "sha256": "0922bf1b9a1e1ea8e8c1fb363db2a70e4e359b776265a4f3f839ea3723a26b1c"
+        },
+        {
+          "file": "data/document-fonts/NotoSerifSC-Shijing.ttf",
+          "sha256": "1c9d204b47d837ba70292d4d792e50e708187e1524439e8df53942c5151f30c1"
+        },
+        {
+          "file": "data/document-fonts/NotoSerifSC-NorthernBallads.ttf",
+          "sha256": "e41252473ea1c369688082b445aca4bc28cea938e3dc0f824eb078d323ca016f"
+        },
+        {
+          "file": "data/document-fonts/NotoSerifTC-Anthology.ttf",
+          "sha256": "d90986ef63c466a4d683fc9f7b56e72ae7f1ca7e2621321ebf66da730d24e878"
+        }
+      ]
+    }
+  ]
+}

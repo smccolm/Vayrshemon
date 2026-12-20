@@ -62,7 +62,7 @@ class SmithVolume(LockeVolume):
         assert sc.digest(REFERENCE) == sc.read(hobbes.DEST / 'edition-manifest.json')['nativeSha256']
         self.state = sc.unpack(sc.read(REFERENCE))['state']
         self.prototype = self.state['pages'][0]
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId'] == sc.pe.DRAMA_PUNCT))
+        self.proof = sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition = dict(version=1, layoutVersion=sc.pe.COLLECTED, typography=dict(sc.pe.COMPACT_TYPE),
                             languageVersion=ledger['languageVersion'], sourceSha256=checksum,
                             ledgerSha256=sc.digest(WORK / 'ledger.json'), assets={}, pages={}, verses=[], sections=[])
@@ -479,6 +479,7 @@ def build(*, update_title=False):
     else:
         tables = {k: [page_numbers[pid] for pid in pages] for k, pages in volume.table_pages.items()}
     sc.write(STAGE / 'edition-manifest.json', dict(title=TITLE, author='Adam Smith',
+             bookFonts=sc.book_fonts.receipt(state,preserve_issued=update_title),
              nativeSha256=sc.digest(STAGE / NATIVE), pdfSha256=sc.digest(STAGE / PDF),
              sourceProgressiveSha256=checksum, englishSourceSha256=ledger['sourceSha256'],
              ledgerSha256=volume.edition['ledgerSha256'], layoutReferenceSha256=sc.digest(REFERENCE),

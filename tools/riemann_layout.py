@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QApplication
 from tools.compose_historical_book import body
 from tools.riemann_source import BOOK, WORK, TITLE, ROOT, CACHE
 from vayrshemon.file_api import FileSession
-from vayrshemon import page_numbering, reading
+from vayrshemon import book_fonts, page_numbering, reading
 from vayrshemon.typesetting import Composition, frame_rect
 from vayrshemon.numbering_contracts import new_document_defaults
 from vayrshemon.session import SCALE
@@ -37,7 +37,7 @@ def setup():
     session = FileSession(ROOT, source_fonts=False, recovery=False)
     session.remember = lambda *a, **kw: None
     session.log.emit = lambda *a, **kw: None
-    session.open(ROOT / "Saves/Archive/Black on white.vay", advance_revision=False)
+    literal = book_fonts.open_template(session)
     page_numbering.ensure_fonts(session)
     from vayrshemon import language
 
@@ -57,16 +57,11 @@ def setup():
         session.fonts.faces["font:" + reading.SCRIPT_SHA + ":0"],
         *[reading.font(session, "transliteration")] * 3,
     ]
-    literal = next(
-        session.fonts.faces[f["fontId"]]
-        for f in proto["fontSources"]
-        if Path(f["path"]).name.lower() == "times.ttf"
-    )
     engine = session.fingerprint()
     inputs = [
         Path(__file__),
         ROOT / "tools/compose_historical_book.py",
-        ROOT / "Saves/Archive/Black on white.vay",
+        ROOT / "data/book-fonts/four-column.json",
         ROOT / "vayrshemon/typesetting.py",
     ]
     metrics_signature = stamp(
@@ -83,7 +78,7 @@ def frames(pages_):
     return [f for p in pages_ for f in sorted(p["frames"], key=lambda f: int(f["x"]))]
 
 
-def fill(rows, margins=None):
+def fill(rows, margins=None, *, extra_font=None):
     state = dict(proto, pages=deepcopy(proto["pages"]))
     for c, f in enumerate(frames(state["pages"])):
         body(
@@ -92,6 +87,7 @@ def fill(rows, margins=None):
             fonts[c],
             literal,
             c,
+            extra_font=extra_font,
             tracking=[r.get("tracking", [0] * 4)[c] for r in rows],
         )
         f["name"] = LABELS[c]

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Canterbury Tales · Line comparisons</title>
+<style>
+@font-face{font-family:T;src:url(data:font/ttf;base64,@@FONT@@) format('truetype')}
+:root{color-scheme:light;--red:#832f26;--muted:#5e6058;--rule:#d6cdb8;--ink:#222e29;--green:#26554a;--gold:#ad7437}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 70px;max-width:1750px;background:#fbf9f3;color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+header{padding:30px 0 18px;border-top:5px solid var(--green);border-bottom:1px solid var(--rule)}
+h1{font:normal clamp(34px,5vw,62px)/1.12 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+small,.cap,summary{font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--green)}
+.cap{letter-spacing:.14em;text-transform:uppercase}
+p{margin:.55em 0;max-width:94ch}a{color:var(--green);text-underline-offset:.25em}
+details{margin:12px 0;color:var(--muted);font-size:15px}
+summary{cursor:pointer;width:fit-content}
+nav{position:sticky;top:0;z-index:1;padding:15px 0 9px;background:#fbf9f3;border-bottom:2px solid var(--green)}
+.bar,form,.meta,.foot{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+input,button,select{padding:9px 12px;border:1px solid #bbb7a7;background:white;border-radius:4px;font:inherit;color:var(--ink);min-width:0;max-width:100%}
+button{background:var(--green);color:#fff;border-color:var(--green);cursor:pointer}
+button:hover{background:#173e34}button:disabled{opacity:.45;cursor:default}
+#search{flex:1 1 260px}#jump{width:112px}
+#status{flex:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta{margin:10px 0 0;font-size:14px}.meta button{padding:4px 12px}
+article{border-bottom:1px solid var(--rule);padding:22px 0}
+article:target{box-shadow:-5px 0 var(--gold);padding-left:14px}
+article a{font-weight:700;font-size:14px}
+.line{font:20px/1.5 Georgia,serif;white-space:pre-wrap;color:var(--red);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1.1fr 1fr 1.15fr 1.15fr;gap:24px;margin:12px 0}
+.grid+.grid{border-top:1px dotted var(--rule);padding-top:16px}
+.grid div{overflow-wrap:anywhere}
+.grid p{font:18px/1.55 Georgia,serif;margin:.42em 0}
+.grid .native{font:40px/1.38 T,serif}
+.grid .gloss{font:16.5px/1.5 Georgia,serif;color:#45483c}
+.grid .source{color:var(--red)}
+.grid small{display:block;border-bottom:1px dotted var(--rule);padding-bottom:4px}
+label{font-size:14px;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;color:#775328;background:#f2ebdc;padding:3px 6px;border-radius:3px}
+.comment{font-size:15px;border-left:2px solid var(--gold);padding-left:13px}
+#empty{margin:30px 0}.foot{margin-top:24px;justify-content:space-between}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}nav{position:static}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:9px}input,button,select{font-size:14px}.grid .native{font-size:36px}#status{flex-basis:100%}}
+</style>
+<header><div class="cap">Geoffrey Chaucer &nbsp; / &nbsp; Line comparisons</div>
+<h1>The Canterbury Tales</h1>
+<p id="totals"></p>
+<p>Computer-assisted Vayrshemon draft. The comparison checks every nonblank line against the reopened book. Selected lines have reading notes. Word senses, grammar and provisional vocabulary still need literary review, particularly in <i>Gamelyn</i>.</p>
+<details><summary>How to read this comparison</summary>
+<p>Numbers refer to physical lines of the cleaned TXT, including blank lines in the count. Each verse has its own row. For prose, the red line above a row gives the exact source line. The columns show every complete passage that touches it, so the same passage may appear on adjacent rows. Page numbers are the positions of the facing pages in the book.</p>
+<p>Every saved column was checked against its reading record. The program also checked source offsets, word order in the source record, native spellings and inflections against the analysis, name forms, number values and functions, and negative forms. These tests can detect omissions and inconsistencies. They cannot establish the intended sense of every word. The construction gloss follows native word order and is not a separate English translation.</p>
+<p><a href="#checked">Read the 108 reviewed lines</a> to compare the old and current readings. The review changed 107 flagged lines and confirmed the idiom at TXT 22823. Eight connected verses complete their sentences or clarify their context.</p>
+<p>“Revised” compares the native wording with the first draft where the boundaries match. “Regrouped” marks prose formerly divided at TXT line endings. “Inferred” means a word lacked a direct contextual tag match. The earlier edition’s tags remain available even where a new reading supersedes them.</p>
+<p>The wording comes from the supplied file. The grammatical comparison used <a href="https://wordhoard.northwestern.edu/userman/corpora.html">Northwestern’s WordHoard</a>. Selected readings were checked against <a href="https://www.gutenberg.org/ebooks/43097">Skeat’s glossary</a>. The appendix uses local readings and spelling comparisons.</p>
+<p><a href="../../@@BOOK@@">Native manuscript</a> &nbsp; · &nbsp; <a href="../proof.json">Reopening checks</a> &nbsp; · &nbsp; <a href="review-summary.json">Review counts</a> &nbsp; · &nbsp; <a href="../name-register.json">Names</a> &nbsp; · &nbsp; <a href="../dictionary-additions.json">Working vocabulary</a></p>
+</details></header>
+<nav><div class="bar">
+<input id="search" type="search" placeholder="Search Middle English, transliteration or gloss" aria-label="Search text">
+<select id="section" aria-label="Section"><option value="">All sections</option></select>
+<select id="filter" aria-label="Reading filter"><option value="">All readings</option></select>
+<form id="go"><input type="number" min="1" id="jump" placeholder="TXT line" required aria-label="TXT line number"><button>Go</button></form>
+<button id="reset">Reset</button></div>
+<div class="meta"><span id="status" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div></nav>
+<main id="rows"></main>
+<div class="foot"><a href="#go" id="top">Back to search</a><button id="more">Next lines</button></div>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), [s,lines,records]=JSON.parse($('data').textContent);
+const fmt=n=>n.toLocaleString('en-US');
+const labels={checked:'Reviewed flags',corrected:'Corrected lines',confirmed:'Confirmed reading',context:'Connected verses',note:'Earlier reading note',changed:'Revised',regrouped:'Regrouped prose',inferred:'Inferred',rare:'Pending fallback',phrase:'Whole-phrase reading',prefix:'Prefix check',negative:'Negative',number:'Quantity',name:'Native name',new:'Working vocabulary',appendix:'Appendix'};
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const normal=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
+const pageSize=20;
+let hits=lines, start=0, timer;
+$('totals').textContent=[fmt(s.lines)+' source lines',fmt(s.words)+' words',fmt(s.units)+' aligned passages',fmt(s.pages)+' pages'].join('   ·   ');
+$('jump').max=lines[lines.length-1][0];
+for(const group of new Set(lines.map(line=>line[3]))) $('section').add(new Option(group,group));
+for(const [key,title] of Object.entries(labels)) $('filter').add(new Option(title+'  ('+fmt(s.filters[key]||0)+')',key));
+function block(id){
+ const [native,roman,gloss,src,p,ref]=records[id];
+ return '<div class="grid">'+[['Vayrshemon · p. '+p,native,'native'],['Transliteration 7',roman,'roman'],['Construction gloss · p. '+(p+1),gloss,'gloss'],['Source · '+ref,src,'source']].map(([title,t,c])=>'<div><small>'+esc(title)+'</small><p class="'+c+'">'+esc(t)+'</p></div>').join('')+'</div>';
+}
+function row([i,raw,ids,chapter,kind,flags,earlier,note]){
+ const tags=flags.filter(x=>['corrected','confirmed','context','changed','regrouped','rare','inferred'].includes(x)).map(x=>'<span class="tag">'+labels[x]+'</span>').join('');
+ const prior=ids.filter(id=>s.previousReadings?.[id]).map(id=>'<div><small>TXT '+esc(records[id][5])+'</small><p>'+esc(s.previousReadings[id][0])+'</p><p>'+esc(s.previousReadings[id][1])+'</p></div>').join('');
+ const before=prior?'<details><summary>Before the 108-line review</summary>'+prior+'</details>':earlier.length?'<details><summary>First draft for TXT line '+i+'</summary><p>'+esc(earlier[0])+'</p><p>'+esc(earlier[1])+'</p></details>':'';
+ return '<article id="L'+i+'"><div class="bar"><a href="#L'+i+'">TXT '+i+'</a> <small>'+esc(chapter)+' &nbsp; / &nbsp; '+kind+'</small>'+tags+'</div>'+(kind==='prose'?'<p class="line">'+esc(raw)+'</p>':'')+ids.map(block).join('')+(note?'<p class="comment">'+esc(note)+'</p>':'')+before+'</article>';
+}
+function paint(top=true){
+ const end=Math.min(start+pageSize,hits.length);
+ $('status').textContent=hits.length?fmt(start+1)+'–'+fmt(end)+' of '+fmt(hits.length)+' lines':'No matching lines';
+ $('prev').disabled=start===0;
+ $('more').disabled=$('next').disabled=end===hits.length;
+ $('rows').innerHTML=hits.length?hits.slice(start,end).map(row).join(''):'<p id="empty">Try a different word or reset the filters.</p>';
+ if(top)window.scrollTo(0,Math.max(0,document.querySelector('nav').offsetTop));
+}
+function filter(){
+ const q=normal($('search').value.trim()), section=$('section').value, feature=$('filter').value;
+ hits=lines.filter(([n,source,ids,g,k,flags])=>(!section||section===g)&&(!feature||flags.includes(feature))&&(!q||normal(source).includes(q)||ids.some(id=>normal(records[id][1]+' '+records[id][2]).includes(q))));
+ start=0;paint();
+}
+function clearFields(){clearTimeout(timer);$('search').value=$('section').value=$('filter').value='';hits=lines;}
+function go(i){
+ clearFields();
+ start=lines.findIndex(line=>line[0]>=i);
+ if(start<0)start=lines.length-1;
+ const real=lines[start][0];$('jump').value=real;
+ if(location.hash!=='#L'+real)history.replaceState(null,'','#L'+real);
+ paint();
+ if(i!==real)$('status').textContent+=' · Blank line '+i+' skipped';
+}
+$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(filter,140)};
+$('section').onchange=$('filter').onchange=filter;
+$('prev').onclick=()=>{start=Math.max(0,start-pageSize);paint()};
+$('next').onclick=$('more').onclick=()=>{if(start+pageSize<hits.length)start+=pageSize;paint()};
+$('go').onsubmit=e=>{e.preventDefault();go(+$('jump').value)};
+$('reset').onclick=()=>{clearFields();$('jump').value='';start=0;history.replaceState(null,'',location.href.split('#')[0]);paint()};
+$('top').onclick=e=>{e.preventDefault();window.scrollTo(0,0);$('search').focus()};
+function fromHash(){if(/^#L\d+$/.test(location.hash))go(+location.hash.slice(2));else if(location.hash==='#checked'){clearFields();$('filter').value='checked';filter()}else paint(false)}
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></html>

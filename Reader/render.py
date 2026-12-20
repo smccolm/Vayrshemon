@@ -73,8 +73,10 @@ class ReadingBook:
         self.index=index; self.root=ROOT; self.log=QuietLog(); self.revision=0; self.window=None
         self.meta=index.meta; self.state=deepcopy(self.meta['state']); self.state['pages']=[dict(p,frames=[]) for p in self.meta['headers']]
         self.fonts=SnapshotFonts(ROOT,self.log)
+        self.selection = index.selection
+        self.selection.apply(self.state)
         for source in self.state['fontSources']:
-            self.fonts.register(self.fonts.document_path(source['path'],source['sha256']),source['sha256'])
+            self.fonts.register(source['path'],source['sha256'])
         self.fonts.recipe=deepcopy(self.state['recipe'])
         # Setup/tests validate the installed schemas themselves. Reading needs
         # the document validator, not recursive meta-validation of 30 unrelated
@@ -108,6 +110,10 @@ class ReadingBook:
             if self.state.get('printEdition'):self.state['printEdition']['pages']={}
             for n in sorted(group):
                 item=record if n==number else self.index.page(n)
+                self.selection.page(item['page'])
+                if self.selection.changes:
+                    from vayrshemon.book_fonts import _map_fields
+                    _map_fields(item['frames'],self.selection.changes)
                 page=item['page'];self.state['pages'][n-1]=page
                 self.state['typesetting']['frames'].update(item['frames'])
                 if item['printPage']:self.state['printEdition']['pages'][page['pageId']]=item['printPage']
@@ -158,7 +164,7 @@ class Engine:
         if palette not in ('white','black','color') or view not in ('one','two'):raise ValueError('Invalid reading mode')
         if not math.isfinite(scale) or not .1<=scale<=4:raise ValueError('Zoom out of range')
         scale=round(scale,3)
-        path=frame_path(meta['sha256'],number,palette,view,scale)
+        path=frame_path(self.index.render_key,number,palette,view,scale)
         if path.exists():
             os.utime(path,None)
             return dict(path=str(path),cached=True,milliseconds=(time.perf_counter()-started)*1000,number=number,palette=palette,view=view,scale=scale)

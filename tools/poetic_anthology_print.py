@@ -11,9 +11,10 @@ from PySide6.QtWidgets import QApplication
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, FloatObject, NameObject, NullObject
 
-from tools import shakespeare_collected as sc
+from tools import engraved_title, shakespeare_collected as sc
 from tools.compose_historical_book import texts
 from tools.idiom_print import IdiomVolume
+from tools.paradise_lost_print import embed_title_plate, title_art_metadata
 from tools.poetic_anthology import BOOK, ROOT, TARGET, TITLE, WORK
 from tools.shakespeare_collected_pdf import render_duplex
 
@@ -24,6 +25,9 @@ NATIVE = TITLE + ".vay"
 PDF = TITLE + " - Duplex Print.pdf"
 NOTICE = "Song license.txt"
 MANIFEST = "edition-manifest.json"
+TITLE_ART = ROOT / "Inputs/Print artwork/Poetic Anthology Title Page - Approved.png"
+APPROVED_SHA = "1d96b26011d69ab669881a1718dfc8307300d439522a57b903f31bbf60c9113f"
+LETTERING_SHA = "16d28587101b97aece408ac48321d06323fbb177d55b6a1d440ffbe3c66a5e22"
 TOP = sc.TOP + 1
 BOTTOM = 792 - sc.BOTTOM - 1
 WIDTH = sc.MEASURE
@@ -32,7 +36,13 @@ HANG = 12
 
 def material():
     receipt = sc.read(WORK / "publication-check.json")
-    assert sc.digest(TARGET) == receipt["nativeSha256"]
+    current = sc.digest(TARGET)
+    if current != receipt["nativeSha256"]:
+        # The anthology's original publication receipt predates the case review.
+        review = ROOT / "Saves/Archive/Editorial reviews/Library capitalization/verified-publications.json"
+        progressive = sc.read(review)["books"]["poems"]["progressive"]
+        assert TARGET == ROOT / progressive["path"] and current == progressive["sha256"]
+        receipt = dict(receipt, nativeSha256=current)
     state = sc.unpack(sc.read(TARGET))["state"]
     ledger = sc.read(WORK / "ledger.json")["units"]
     units = {u["id"]: u["text"] for u in ledger}
@@ -335,6 +345,38 @@ def check_native(state, units, works, groups, sections):
     return len(wanted)
 
 
+def engrave_title_page(state):
+    """Keep the two original sizes and ink centres on the unnumbered recto."""
+    page = state["pages"][0]
+    spec = state["printEdition"]["pages"][page["pageId"]]
+    title, subtitle = sc.pe.text_of(page).splitlines()
+    top, bottom = spec["lines"]
+    assert (top["start"],top["end"]) == (0,len(title))
+    assert bottom["start"] == len(title)+1 and bottom["end"] == len(title)+1+len(subtitle)
+    _,y,_,height = top["bounds"]
+    info = engraved_title.place(state,[title],size=top["sizePt"],center_y=y+height/2,has_caption=True)
+    lower = engraved_title.engrave_byline(state)
+    assert lower["byline"] == subtitle and lower["bylineFontSha256"] == info["fontSha256"]
+    # Register both new styles before the editor lays out the saved preview.
+    content = page["frames"][0]["content"]
+    for style in content["document"]["styles"]:
+        content.setdefault("styleFeatures",{}).setdefault(style["styleId"],dict(state["features"]))
+    return dict(info,assetSha256=lower["assetSha256"],nativeLines=[title,subtitle],
+                subtitleSizePt=lower["bylineSizePt"])
+
+
+def place_approved_title(state):
+    """Keep the two searchable lines and fit the complete Old Pond plate inside the Letter margins."""
+    page = state["pages"][0]
+    edition = state["printEdition"]
+    title = edition["pages"][page["pageId"]]
+    assert title["kind"] == "title" and not title["lines"]
+    assert engraved_title.verify(state, sc.pe.text_of(page)) == LETTERING_SHA
+    assert sc.digest(TITLE_ART) == APPROVED_SHA
+    embed_title_plate(edition, title, TITLE_ART)
+    return title_art_metadata(state, artwork=TITLE_ART)
+
+
 def check_heading_positions(state, works, sections):
     """Measure each saved title/date line against its own page's text column."""
     pages = state["pages"]
@@ -346,9 +388,15 @@ def check_heading_positions(state, works, sections):
     assert sc.pe.text_of(pages[0])=="\n".join(
         sc.pe.text_of(pages[0])[span["start"]:span["end"]]
         for key in ("front.title","front.subtitle") for span in fragments[key] if span["pageId"]==title_id)
-    assert len(title_page["lines"])==2
-    for line in title_page["lines"]:
-        x,_,width,_ = line["bounds"]
+    assert not title_page["lines"]
+    image, = title_page["images"]
+    if image["asset"] == APPROVED_SHA:
+        assert sc.pe.illustrated_title_text(title_page,sc.pe.text_of(pages[0])) == sc.pe.text_of(pages[0])
+        assert sc.digest(TITLE_ART) == APPROVED_SHA
+        assert title_art_metadata(state,artwork=TITLE_ART)["pixels"] == [4111,5320]
+    else:
+        engraved_title.verify(state,sc.pe.text_of(pages[0]))
+        x,_,width,_ = image["rect"]
         assert abs(x+width/2-306)<.001
 
     count, max_error = 0, 0.
@@ -419,6 +467,8 @@ def build(document_id="document.poetic-anthology.letter", target_pages=None):
     volume = AnthologyVolume(language,{"sha256":receipt["nativeSha256"]},title=TITLE,
                              document_id=document_id,ledger_sha=sc.digest(WORK/"ledger.json"))
     sections,tops,stats = volume.compose_book(units,works,groups)
+    stats["titleTypography"] = engrave_title_page(volume.state)
+    stats["titleArtwork"] = place_approved_title(volume.state)
     if target_pages is not None:
         assert stats["titlePages"] + stats["contentsPages"] + stats["bodyPages"] == target_pages, stats
     print(stats,flush=True)
@@ -448,7 +498,7 @@ def build(document_id="document.poetic-anthology.letter", target_pages=None):
         finish_pdf(saved,tmp/PDF,sections)
         shutil.copyfile(BOOK/NOTICE,tmp/NOTICE)
         assert sc.digest(TARGET)==receipt["nativeSha256"]
-        report = dict(title=TITLE,sourceSha256=receipt["nativeSha256"],nativeSha256=sc.digest(tmp/NATIVE),
+        report = dict(title=TITLE,sourceSha256=receipt["nativeSha256"],bookFonts=sc.book_fonts.receipt(saved), nativeSha256=sc.digest(tmp/NATIVE),
                       pdfSha256=sc.digest(tmp/PDF),noticeSha256=sc.digest(tmp/NOTICE),physicalPages=count,
                       sourceUnitsChecked=records,sourceLines=receipt["sourceLines"],nativeReopenIdentical=True,
                       pdfTextAndGeometryVerified=True,linkedTitles=len(sections),embeddedSourceNotices=True,

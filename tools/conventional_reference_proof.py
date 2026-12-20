@@ -9,9 +9,11 @@ import shutil
 from tools import shakespeare_collected as sc
 from tools.compose_historical_book import texts
 from tools.conventional_reference import SOURCE,edition,write_json,reference_nodes
-from tools.dictionary_corpus import page_stream,sha
+from tools.dictionary_corpus import ROOT,page_stream,sha
 from tools.dictionary_lexicon import load_gzip
 from tools.dictionary_rows import collate
+from tools.engraved_title import verify as verify_engraved_title
+from tools.reciprocal_publication import digit
 from tools.reciprocal_verify import stamp
 
 
@@ -31,8 +33,10 @@ def body_proofs(state):
     return proofs
 
 
-def printed_pages(path, *, complete_bodies=None,first_entry=None,number_rows=()):
+def printed_pages(path, *, complete_bodies=None,first_entry=None,number_rows=(),expected_title=None):
     state=sc.unpack(sc.read(path))['state']
+    if expected_title is not None:
+        verify_engraved_title(state,expected_title)
     numbers={p['pageId']:i+2 for i,p in enumerate(state['pages'])}
     if number_rows:
         records={r['id']:r['fragments'] for r in state['printEdition']['verses']}
@@ -83,6 +87,18 @@ def catalogue(book,volumes,words,groups,summary):
         rows.append('<tr><th>'+name+'</th><td>'+escape(m['first'])+' – '+escape(m['last'])+'</td><td><a href="Four-Column Progressive Edition/'+name+'.vay">Four-column .vay</a></td><td><a href="Letter Print Edition/'+name+'.vay">Print .vay</a></td><td><a href="Letter Print Edition/'+name+' - Duplex Print.pdf">PDF</a></td></tr>')
     other='Thesaurus' if kind=='Dictionary' else 'Dictionary'
     page=PAGE.replace('BOOKTITLE',escape(book.title)).replace('OTHERBOOK',other).replace('ISDICTIONARY',str(kind=='Dictionary').lower()).replace('SUMMARY',escape(summary)).replace('VOLUMEROWS',''.join(rows))
+    if kind=='Dictionary' and (ROOT/'data/language/astronomical-prose/Open the Galileo register.html').is_file():
+        from tools.galileo_reference import INTAKE, QUOTATIONS, entries
+        from tools.galileo_portal import connect, search_script, SCRIPT_URL
+        if (book.work/INTAKE).is_file():
+            # The main alphabetical results carry the published definitions and
+            # folios. The second lookup is for expressions quoted as foreign.
+            filename='Galileo quotations.js'
+            records=entries()
+            (assets/filename).write_text(search_script({k:records[k] for k in sorted(QUOTATIONS)}),'utf8')
+            page=connect(page).replace('src="'+SCRIPT_URL+'"','src="Index data/'+filename+'"')
+        else:
+            page=connect(page)
     (root/('Open the '+kind+'.html')).write_text(page,encoding='utf8')
 
 
@@ -124,7 +140,10 @@ def verify(kind):
     assert sha(book.folders['print']/bound['file'])==bound['sha256']!=combo['completePrintPdfSha256']
     assert bound['physicalPDFPages']==master['pages']
     assert bound['titlePages']==1 and bound['blankPages']==0 and bound['continuousFoliosVerified']
-    complete_bodies=body_proofs(sc.unpack(sc.read(book.folders['print']/master['file']))['state'])
+    state=sc.unpack(sc.read(book.folders['print']/master['file']))['state']
+    verify_engraved_title(state,cat[0]['title'])
+    complete_bodies=body_proofs(state)
+    del state
     groups=read(book.work/'sense-groups.json') if kind=='thesaurus' else []
     sense_by_id={r['id']:r for n in nodes for r in n['reads']}
     if groups:
@@ -155,7 +174,8 @@ def verify(kind):
                 assert receipt['allPDFTextAndBoundsVerified'] and b['sourceSha256']==receipt['pdfSha256']==sha(p.with_name(p.stem+' - Duplex Print.pdf'))
             manuscripts[fmt]=p;hashes.append([fmt,n,receipt['sha256']])
         pp=printed_pages(manuscripts['print'],complete_bodies=complete_bodies,first_entry=b['firstPhysicalPage'],
-                         number_rows=[r for r in ledger['print'] if r.get('numberSpans')])
+                         number_rows=[r for r in ledger['print'] if r.get('numberSpans')],
+                         expected_title=m['title']+' '+digit(n))
         lp=spread_pages(manuscripts['progressive'],ledger['rows'])
         def where(rid):
             v=b['firstPhysicalPage']+pp[rid]-b.get('sourceFirstPhysicalPage',1)
@@ -180,6 +200,12 @@ def verify(kind):
                     assert ex['text'].endswith(s['example']) and s['exampleEnglish'] in ex['source']
                     assert all(ref in progressive_rows[k]['source'] for ref in s['references'])
                     articles[i].append([s[field] for field in ('definition','example','meaning','exampleEnglish')])
+                    if witness:=s.get('galileoWitness'):
+                        extra=k+'gal'
+                        assert printrows[extra]['text']==progressive_rows[extra]['text']==witness['example']
+                        assert witness['exampleEnglish'] in progressive_rows[extra]['source']
+                        articles[i][-1][1]+=' '+witness['example']
+                        articles[i][-1][3]+=' '+witness['exampleEnglish']+' '+' '.join(witness['references'])
                     total_senses+=1
             assert all(r['kind'] in ('definition','example') for r in printrows.values())
             assert not any('see' in key for key in printrows)

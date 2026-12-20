@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Unta • Clock faces</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;background:#f3efe6;color:#13293b;padding:36px 65px 35px;font-family:'Segoe UI',Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{padding-bottom:22px;border-bottom:1.3px solid #b5a482}
+h1{font:normal 65px/1 'Garamond',Georgia,serif;letter-spacing:-2px}
+#logo{width:113px;display:block}
+main{display:grid;grid-template-columns:1fr 1fr;gap:29px 80px;padding:29px 0 37px}
+figure{text-align:center}
+figure svg{display:block;width:100%}
+h2{font:normal 39px/1.1 'Garamond',Georgia,serif;letter-spacing:-.8px;margin:9px 0 6px}
+p{font-size:19px;color:#475b66;line-height:1.4}
+footer{border-top:1.3px solid #b5a482;padding-top:23px}
+footer p{font-size:20px}
+footer strong{font-weight:600;color:#152d3e;font-variant-numeric:tabular-nums}
+sub{font-size:13px;vertical-align:-4px}
+</style>
+<header><h1>Unta clock faces</h1><svg id="logo" viewBox="0 0 1160 680" fill="currentColor"></svg></header>
+<main>
+<figure><div></div><figcaption><h2>Porcelain</h2><p>Twelve hours with a sun and moon indicator</p></figcaption></figure>
+<figure><div></div><figcaption><h2>Meridian</h2><p>One turn from midnight to midnight</p></figcaption></figure>
+<figure><div></div><figcaption><h2>Regulator</h2><p>Five places counting seconds in base twelve</p></figcaption></figure>
+<figure><div></div><figcaption><h2>Signal</h2><p>Hours, minutes and seconds from top to bottom</p></figcaption></figure>
+</main>
+<footer>
+<p>All four at <strong>10:07:47</strong> &nbsp;·&nbsp; <strong>1,912B<sub>12</sub></strong> seconds since midnight</p>
+<p>One day &nbsp; <strong>4,2000<sub>12</sub></strong> &nbsp;=&nbsp; <strong>86,400</strong> seconds</p>
+</footer>
+<script src="outlines.js"></script>
+<script src="faces.js"></script>
+<script>
+document.getElementById('logo').innerHTML='<g transform="translate(0 412) scale(1 -1)">'+UntaPaths.signature.map((d,i)=>'<path transform="translate('+UntaPaths.origins[i]+' 0)" d="'+d+'"/>').join('')+'</g>';
+document.querySelectorAll('figure div').forEach((g,i)=>makeUntaClock(UntaPaths,i,'study'+i)(g)(36467));
+</script>
+</html>

@@ -8,8 +8,10 @@ from hashlib import sha256
 import argparse
 import json
 import uuid
+import unicodedata
 
 from tools.kjv_archive import ROOT, digest, read, write_new
+from vayrshemon import book_fonts
 
 
 def uid(prefix):
@@ -69,17 +71,24 @@ def body(frame, paragraphs, font, literal, index, extra_font=None, prefixes=None
     for paragraph_index, text in enumerate(paragraphs):
         prefix_length = len(prefixes[paragraph_index]) if prefixes else 0
         runs, chunks = [], []
+        # Keep an ordinary source base and its combining marks in one font.
+        # Native columns use legacy slots and must never be normalized.
+        mark_bases=set()
+        if index>=2 and not text.isascii():
+            for j,c in enumerate(text):
+                if j and unicodedata.combining(c) and not text[j-1].isspace():
+                    mark_bases.add(j-1)
         for char_index, char in enumerate(text):
             punctuation = (char_index < prefix_length or (not char.isspace() and
                            (ord(char) not in font.cmap or
-                            (index >= 2 and (char in '·()+-[]{}/’“”‘' or ord(char) > 127)))))
+                            (index >= 2 and (char_index in mark_bases or char in '·()+-[]{}/’“”‘' or ord(char) > 127)))))
             style = fallback['styleId'] if punctuation else main['styleId']
             if char_index < prefix_length:
                 style = tree_style['styleId']
             if punctuation and ord(char) not in literal.cmap:
                 style = next((sid for cmap, sid in source_styles if ord(char) in cmap), None)
                 if style is None:
-                    raise ValueError('UNSUPPORTED_PUNCTUATION: ' + repr(char))
+                    raise ValueError(f'UNSUPPORTED_PUNCTUATION: {char!r} U+{ord(char):04X} in column {index+1}, paragraph {paragraph_index+1}, offset {char_index}')
             if chunks and chunks[-1][0] == style:
                 chunks[-1][1] += char
             else:
@@ -120,8 +129,10 @@ def reusable_spreads(path, template_hash, engine, prototype, additional_font_ids
     path = Path(path)
     evidence=path.parent if (path.parent/'layout-validation.json').is_file() else path.parent/'Working'
     proof = read(evidence / 'layout-validation.json')
-    if proof['sha256'] != digest(path) or proof['templateSha256'] != template_hash:
+    if proof['sha256'] != digest(path):
         raise ValueError('REUSE_PROOF_HASH_MISMATCH')
+    if proof['templateSha256'] != template_hash:
+        raise ValueError('REUSE_ENGINE_MISMATCH')
     payload = read(path)
     # The language revision is provenance, not a rendering input: all four
     # compiled strings are compared before reusing a measured spread. Every
@@ -199,7 +210,8 @@ def check_saved_folios(path, start, stop, mode):
 
 
 def compose(ledger_path, snapshot_path, target, template=None, reuse=None, preflight=False, source_fallback=None,
-            additional_reuse=(), remeasure_incompatible=False, folio_workers=1, other_source_fonts=(), pass_cache=None):
+            additional_reuse=(), remeasure_incompatible=False, folio_workers=1, other_source_fonts=(), pass_cache=None,
+            preferred_spreads=None):
     from PySide6.QtWidgets import QApplication
     from vayrshemon.file_api import FileSession
     from vayrshemon import language, pages, reading, paragraph_alignment, page_numbering
@@ -208,10 +220,7 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
     target = Path(target)
     if target.exists() or (target.parent / 'FROZEN.json').exists():
         raise ValueError('REFUSING_TO_OVERWRITE_EDITION')
-    default_template = ROOT / 'Saves/Black on white.vay'
-    if not default_template.is_file():
-        default_template = ROOT / 'Saves/Archive/Black on white.vay'
-    template = Path(template or default_template)
+    template = Path(template or ROOT/'data/book-fonts/four-column.json')
     template_hash = digest(template)
     ledger, head = read(ledger_path), read(snapshot_path)
     units = ledger['units']
@@ -219,7 +228,7 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
     session = FileSession(ROOT, source_fonts=False, recovery=False)
     session.remember = lambda path: None
     try:
-        session.open(template, advance_revision=False)
+        literal = book_fonts.open_template(session, template)
         original = session.capture()
         assert len(original['pages']) == 2
         prototype = deepcopy(original)
@@ -245,19 +254,11 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
         book['pageNumbering'] = new_document_defaults()
         script = session.fonts.faces['font:' + reading.SCRIPT_SHA + ':0']
         roman = reading.font(session, 'transliteration')
-        # The approved template can reference a different Times New Roman
-        # build than the one currently installed in Windows/Fonts.
-        literal = next((session.fonts.faces[f['fontId']] for f in prototype['fontSources']
-                        if Path(f['path']).name.lower() == 'times.ttf'
-                        and session.fonts.faces[f['fontId']].original_family == 'Times New Roman'), None)
-        if literal is None:
-            literal = reading.font(session, 'literal')
-            declaration = dict(fontId=literal.font_id, sha256=literal.sha256, path=str(literal.path))
-            prototype['fontSources'].append(declaration)
-            book['fontSources'].append(deepcopy(declaration))
         fonts = [script, roman, roman, roman]
-        extra_font = session.fonts.register(source_fallback) if source_fallback else None
+        extra_font = session.fonts.register(source_fallback or book_fonts.signs_path())
         other_fonts = [session.fonts.register(path) for path in other_source_fonts]
+        if source_fallback and book_fonts.catalog()['signs']['fontId'] not in {f.font_id for f in [extra_font,*other_fonts]}:
+            other_fonts.append(session.fonts.register(book_fonts.signs_path()))
         source_fonts = ([extra_font] if extra_font else []) + other_fonts
         for face in source_fonts:
             if face.font_id not in {f['fontId'] for f in prototype['fontSources']}:
@@ -271,7 +272,7 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
                 spreads = reusable_spreads(measured, template_hash, session.fingerprint(), prototype,
                                            additional_font_ids=[face.font_id for face in source_fonts])
             except ValueError as exc:
-                if not remeasure_incompatible or str(exc) != 'REUSE_ENGINE_MISMATCH':
+                if str(exc) != 'REUSE_ENGINE_MISMATCH' or not (remeasure_incompatible or template==ROOT/'data/book-fonts/four-column.json'):
                     raise
                 print(f'Remeasuring pages from {measured} with the current rendering engine.', flush=True)
                 continue
@@ -323,7 +324,7 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
             rows, bearing = [], 0.
             for page in state['pages']:
                 report = pages.inspect(session, page_id=page['pageId'], max_glyphs=100000)
-                if report.get('truncated') or any(g['missingGlyph'] for g in report['glyphs']):
+                if report.get('truncated') or any(g['missingGlyph'] or g.get('fallbackReason') for g in report['glyphs']):
                     raise ValueError('MISSING_GLYPH_OR_TRUNCATED_REPORT')
                 for frame in sorted(report['frames'], key=lambda f: f['rect'][0]):
                     x, y, width, height = frame['rect']
@@ -378,6 +379,25 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
                     best = len(ids), cached, check
                     used_cache = True
                     reused += 1
+            # A copy edit can preserve the previous pagination. Always measure
+            # changed strings, falling back to normal fitting on overflow.
+            if not best and preferred_spreads:
+                ids = preferred_spreads.get(units[position]['id'])
+                if ids:
+                    group = units[position:position + len(ids)]
+                    if (ids == [u['id'] for u in group] and len(group)<=12 and
+                            all(u['chapter']==group[0]['chapter'] and not u.get('tableId') for u in group)):
+                        # Try the compositor's first two tighter tracking steps
+                        # in the construction gloss only. Leave the supplied
+                        # source and both language faces at their normal spacing.
+                        for step in (0, 1, 3):
+                            spacing = {(2,i):step for i in range(len(group))} if step else None
+                            try:
+                                best = len(group), *candidate(group, spacing)
+                                break
+                            except ValueError as error:
+                                if not str(error).startswith(('BODY_OVERFLOW', 'PARAGRAPH_ALIGNMENT', 'PARAGRAPH_COUNT')):
+                                    raise
             for count in ([] if best else range(1, min(12, len(units) - position) + 1)):
                 if units[position + count - 1]['chapter'] != units[position]['chapter']:
                     break
@@ -489,7 +509,7 @@ def compose(ledger_path, snapshot_path, target, template=None, reuse=None, prefl
         assert digest(template) == template_hash
         report = dict(book=ledger['book'], pages=len(book['pages']), spreads=len(index), units=len(units),
                       allFourColumnsMatchLedger=True, saveReopenIdentical=True, templateUnchanged=True,
-                      geometryAndPaintPreserved=True, templateSha256=template_hash, sha256=digest(target),
+                      bookFonts=book_fonts.receipt(book), geometryAndPaintPreserved=True, templateSha256=template_hash, sha256=digest(target),
                       maxBaselineErrorPt=max(c['maxBaselineErrorPt'] for c in checks),
                       maxHorizontalBearingExcessPx=max(c['maxHorizontalBearingExcessPx'] for c in checks),
                       horizontalBearingTolerancePx=1., missingGlyphs=0, verticalOverset=0,

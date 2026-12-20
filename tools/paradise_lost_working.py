@@ -3,6 +3,7 @@
 Analysis records: first[-last] physical source line | closing anchor or $ | analysis.
 Only a consecutive translated prefix can be published. No automated translation.
 """
+from vayrshemon import book_fonts
 from collections import Counter
 from copy import deepcopy
 from hashlib import sha256
@@ -69,6 +70,40 @@ def load_language():
         if k.startswith('kjv_') and k not in language.glosses and '_' not in k[4:]:
             language.glosses[k] = k[4:].capitalize() if e['pos']=='proper' else k[4:]
     return language, extra
+
+
+def compile_passages(language, units):
+    """Apply the same initial at a carried colon as inside an analysis."""
+    # Milton's construction gloss also gives names their case in compounds.
+    # Keep historical identifiers and grammar labels intact, including the
+    # distinction between the name and a descriptive qualifier.
+    for key,entry in language.lexicon.items():
+        if key in language.glosses:
+            continue
+        if key.startswith('kjv_'):
+            parts = key.split('_')[1:]
+            for i,part in enumerate(parts):
+                if (i==0 and entry['pos']=='proper') or part in {'acts','amos','revelation','romans','alleluia'}:
+                    parts[i] = part.capitalize()
+            language.glosses[key] = 'KJV-' + '-'.join(parts)
+        elif entry['pos']=='proper' or key in {'greek','tuscan'}:
+            language.glosses[key] = key[0].upper()+key[1:].replace('_','-')
+    result = language.compile_units(units)
+    previous = ''
+    for row in result:
+        initial = not row['continuesParagraph'] or previous.endswith(('.', '!', '?', ':'))
+        if initial:
+            # These are chart slots. Unicode upper() changes unrelated letters.
+            row['text'] = language.maxima(row['text'])
+        previous = row['text']
+        slots = row['gloss'].split(' · ')
+        for i,slot in enumerate(slots):
+            if initial:
+                slots[i] = slot[0].upper()+slot[1:]
+            # Abbreviations such as (prs.) are inside the slot.
+            initial = slot.endswith(('.', '!', '?', ':'))
+        row['gloss'] = ' · '.join(slots)
+    return result
 
 def source_inventory():
     assert digest(SOURCE)==SOURCE_HASH, 'SOURCE_CHANGED_REVIEW_REQUIRED'
@@ -152,7 +187,7 @@ def build(stage, compose=False):
         try:language.compile(u['analysis'])
         except ValueError as exc:errors.append((u['id'],str(exc)))
     if errors:raise ValueError(errors)
-    compiled=language.compile_units(units)
+    compiled=compile_passages(language,units)
     for u in compiled:
         check_clean(u,language)
         figures=Counter(int(v) for v in re.findall(r'\d+',u['source']))
@@ -188,8 +223,10 @@ def build(stage, compose=False):
         for name in ('layout-validation.json','page-index.json'):copy2(WORK/name,previous/name)
     # Keep the source witness's illegible-word brackets as supplied. As in the
     # Locke edition, embed a supported font for signs absent from the body face.
-    source_signs=Path(os.environ['WINDIR'])/'Fonts/malgun.ttf' if any('〈' in u['source'] or '〉' in u['source'] for u in compiled) else None
-    compose_book(stage/'ledger.json',stage/'snapshot.json',target,reuse=reuse,source_fallback=source_signs)
+    source_signs=book_fonts.signs_path() if any('〈' in u['source'] or '〉' in u['source'] for u in compiled) else None
+    preferred={s['unitIds'][0]:s['unitIds'] for s in read(WORK/'page-index.json')['spreads']} if reuse else None
+    compose_book(stage/'ledger.json',stage/'snapshot.json',target,reuse=reuse,source_fallback=source_signs,
+                 preferred_spreads=preferred,remeasure_incompatible=True)
     proof=read(stage/'layout-validation.json')
     assert proof['allFourColumnsMatchLedger'] and proof['saveReopenIdentical'] and not proof['verticalOverset'] and not proof['missingGlyphs']
     if prior.exists():assert digest(prior)==read(WORK/'layout-validation.json')['sha256']

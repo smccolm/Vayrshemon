@@ -43,8 +43,24 @@ def load_current(root=ROOT):
         spec = importlib.util.spec_from_file_location('archived_editorial_compiler', compiler)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return module.EditorialLanguage(folder), pointer
-    return EditorialLanguage(folder), pointer
+        language = module.EditorialLanguage(folder)
+    else:
+        language = EditorialLanguage(folder)
+    # Historical compilers and their archived dictionaries stay byte-identical.
+    # Only a current-language lookup includes the author's later vocabulary.
+    for register in pointer.get('registers', []):
+        raw = (Path(root) / register['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != register['sha256']:
+            raise ValueError('LANGUAGE_REGISTER_HASH_MISMATCH: ' + register['path'])
+        data = json.loads(raw)
+        if data['parentHead'] != pointer['forgeHead']:
+            raise ValueError('LANGUAGE_REGISTER_PARENT_MISMATCH')
+        for key, entry in data['entries'].items():
+            if key in language.lexicon or language.reading(entry['form']) != entry['roman']:
+                raise ValueError('LANGUAGE_REGISTER_CONFLICT: ' + key)
+            language.lexicon[key] = entry
+            language.glosses[key] = entry['label']
+    return language, pointer
 
 
 class EditorialLanguage:

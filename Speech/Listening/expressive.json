@@ -1,0 +1,1179 @@
+{
+  "format": "vayrshemon.speech.study.1",
+  "study": "expressive",
+  "pronunciation": {
+    "revision": "joined-clitics.1",
+    "authority": "author",
+    "date": "2026-12-14",
+    "clitics": {
+      "pauseMs": 0,
+      "example": "āel’mū",
+      "rule": "Speak host and clitic in one continuous movement. Keep the written join."
+    },
+    "vowels": [
+      {
+        "ordinal": 5,
+        "letter": "ā",
+        "like": [
+          "ace",
+          "aim"
+        ],
+        "ipa": "eɪ"
+      },
+      {
+        "ordinal": 44,
+        "letter": "ū",
+        "like": [
+          "pew"
+        ],
+        "ipa": "juː"
+      },
+      {
+        "ordinal": 25,
+        "letter": "ē",
+        "like": [
+          "glee"
+        ],
+        "ipa": "iː"
+      },
+      {
+        "ordinal": 35,
+        "letter": "ī",
+        "like": [
+          "sky"
+        ],
+        "ipa": "aɪ"
+      },
+      {
+        "ordinal": 37,
+        "letter": "ō",
+        "like": [
+          "go"
+        ],
+        "ipa": "oʊ"
+      }
+    ]
+  },
+  "status": "Provisional synthetic performance for private listening",
+  "bookSha256": "ac23858db448f13cac176984f8104a9396a443f75c74f4d9a24d705c0e9c4f29",
+  "layout": "letter",
+  "engine": "Kokoro-82M-v1.0-ONNX",
+  "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+  "assets": {
+    "onnx/model.onnx": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb",
+    "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+    "voices/af_heart.bin": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+    "voices/bf_isabella.bin": "3754352c4aaa46d17f27654ab7518d65b62ad6163a0f55a5f4330c2da2c4e94f",
+    "voices/af_nicole.bin": "cd2191ab31b914ed7b318416b0e4440fdf392ddad9106a060819aa600a64f59a"
+  },
+  "voiceMix": {
+    "af_heart": 0.43,
+    "bf_isabella": 0.29,
+    "af_nicole": 0.28
+  },
+  "rateHz": 24000,
+  "samples": 545016,
+  "samplePeak": 26000,
+  "audioSha256": "3780607d06c7e67c37ad59bd2ff7a1d42d6911076cdfed43bfa43c6431fe26ea",
+  "cues": [
+    {
+      "unit": "hinelullaby.1",
+      "unitSha256": "8b0c98b934dae49a4795a85d218ff887ee61b0a0f6472f80a7c91d69f210483d",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 35,
+          "end": 74
+        }
+      ],
+      "scalarRange": [
+        0,
+        39
+      ],
+      "sampleRange": [
+        6240,
+        97680
+      ],
+      "modelInput": "jˈɛmsɛnɛs ɾˈiːowja nɛ, pˌɛlˈɛnɑ, ˈaɪ pˌɛlˈɛnɑ.",
+      "speed": 0.765,
+      "trimSeconds": 0,
+      "relativeGainDb": -0.65,
+      "contour": null,
+      "intent": "Meet her tears gently. Let the first pelena carry."
+    },
+    {
+      "unit": "hinelullaby.3",
+      "unitSha256": "8f695ab6a6d15d581d80ad067dd17fe680920d7cba18f9e4c4fde24e0edbffc5",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 75,
+          "end": 117
+        }
+      ],
+      "scalarRange": [
+        0,
+        42
+      ],
+      "sampleRange": [
+        107856,
+        203136
+      ],
+      "modelInput": "lˈɛvnɑmjuː ɡimhwˈɑðowfu nɛ, pˌɛlˈɛnɑ, ˈaɪ pˌɛlˈɛnɑ.",
+      "speed": 0.765,
+      "trimSeconds": 0,
+      "relativeGainDb": 0.1,
+      "contour": null,
+      "intent": "Acknowledge her weariness. Hold ai."
+    },
+    {
+      "unit": "hinelullaby.5",
+      "unitSha256": "f71670f513241a70bd2df5f686f6a411cd6e84f2fd14a567a9b89da0dc6714d1",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 118,
+          "end": 170
+        }
+      ],
+      "scalarRange": [
+        0,
+        52
+      ],
+      "sampleRange": [
+        217656,
+        359496
+      ],
+      "modelInput": "nɛwˈɨasɛm fjˈuːsnɛ vɛn. ni ˈɑŋz zˈɔlinɛ, pˈɑl i sˈɛvɑɾ ni.",
+      "speed": 0.755,
+      "trimSeconds": 0,
+      "relativeGainDb": -0.8,
+      "contour": null,
+      "intent": "Invite her to rest. Bring out Ni angz, in love."
+    },
+    {
+      "unit": "hinelullaby.8",
+      "unitSha256": "f6a13fbc018ae005cee75677e16ee7513a55fc01de919193401eb44f3a44cc78",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 171,
+          "end": 227
+        }
+      ],
+      "scalarRange": [
+        0,
+        18
+      ],
+      "sampleRange": [
+        373560,
+        420360
+      ],
+      "modelInput": "pˌɛlˈɛnɑ, ˈaɪ pˌɛlˈɛnɑ.",
+      "speed": 0.738,
+      "trimSeconds": 0,
+      "relativeGainDb": -1.2,
+      "contour": null,
+      "intent": "Call to her. Lean on the first pelena and wait."
+    },
+    {
+      "unit": "hinelullaby.8",
+      "unitSha256": "f6a13fbc018ae005cee75677e16ee7513a55fc01de919193401eb44f3a44cc78",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 171,
+          "end": 227
+        }
+      ],
+      "scalarRange": [
+        19,
+        37
+      ],
+      "sampleRange": [
+        423240,
+        462120
+      ],
+      "modelInput": "pˌɛlˈɛnɑ ˈaɪ pˌɛlˈɛnɑ!",
+      "speed": 0.738,
+      "trimSeconds": 0,
+      "relativeGainDb": 1.0,
+      "contour": null,
+      "intent": "Catch her attention. Come forward on ai."
+    },
+    {
+      "unit": "hinelullaby.8",
+      "unitSha256": "f6a13fbc018ae005cee75677e16ee7513a55fc01de919193401eb44f3a44cc78",
+      "unitSpans": [
+        {
+          "page": 816,
+          "frame": "frame.collected.00816",
+          "start": 171,
+          "end": 227
+        }
+      ],
+      "scalarRange": [
+        38,
+        56
+      ],
+      "sampleRange": [
+        476856,
+        527256
+      ],
+      "modelInput": "pˌɛlˈɛnɑ, aɪ pˌɛlˈɛnɑ.",
+      "speed": 0.738,
+      "trimSeconds": 0,
+      "relativeGainDb": -3.1,
+      "contour": null,
+      "intent": "Draw close. Let the last pelena settle."
+    }
+  ],
+  "expression": {
+    "onnx": "1.23.2",
+    "groups": [
+      {
+        "name": "opening",
+        "speed": 0.765,
+        "input_hash": "264407566bc2ee159cfd7fe7091667470e42a172670ede77612d7ee169ddefe2",
+        "timing_hash": "141814444d9913e02385ab681e5c11578eaf99727fa1fd78d4310eb73d20d823",
+        "knots": [
+          [
+            1,
+            -1.5,
+            -0.37,
+            1
+          ],
+          [
+            3,
+            -0.6,
+            -0.24,
+            1.08
+          ],
+          [
+            6,
+            0.8,
+            0.04,
+            1.12
+          ],
+          [
+            10,
+            -0.7,
+            -0.25,
+            1
+          ],
+          [
+            13,
+            0.35,
+            -0.25,
+            1.12
+          ],
+          [
+            17,
+            0.5,
+            -0.18,
+            1
+          ],
+          [
+            21,
+            1.8,
+            -0.28,
+            1.14
+          ],
+          [
+            22,
+            0,
+            0,
+            1.35
+          ],
+          [
+            25,
+            0,
+            -0.1,
+            1
+          ],
+          [
+            27,
+            1.6,
+            0.2,
+            1.04
+          ],
+          [
+            30,
+            0.8,
+            -0.08,
+            1.16
+          ],
+          [
+            32,
+            0,
+            -0.12,
+            1.14
+          ],
+          [
+            34,
+            0.3,
+            -0.08,
+            0.88
+          ],
+          [
+            36,
+            0.05,
+            -0.05,
+            1
+          ],
+          [
+            39,
+            -0.2,
+            -0.05,
+            1
+          ],
+          [
+            41,
+            0.25,
+            0.06,
+            1.07
+          ],
+          [
+            44,
+            -0.25,
+            -0.3,
+            1.1
+          ],
+          [
+            45,
+            -1,
+            -0.32,
+            0.88
+          ],
+          [
+            46,
+            0,
+            0,
+            0.74
+          ],
+          [
+            47,
+            -0.3,
+            -0.12,
+            1
+          ],
+          [
+            48,
+            0.5,
+            0.07,
+            1.08
+          ],
+          [
+            50,
+            1.8,
+            0.15,
+            1.23
+          ],
+          [
+            53,
+            0.65,
+            0.05,
+            1.14
+          ],
+          [
+            58,
+            -0.8,
+            -0.14,
+            1
+          ],
+          [
+            61,
+            -0.2,
+            -0.17,
+            0.93
+          ],
+          [
+            65,
+            -0.2,
+            -0.06,
+            1.07
+          ],
+          [
+            70,
+            -0.35,
+            -0.05,
+            0.96
+          ],
+          [
+            73,
+            0.25,
+            -0.22,
+            1
+          ],
+          [
+            74,
+            0.3,
+            -0.2,
+            1
+          ],
+          [
+            77,
+            -1.15,
+            -0.22,
+            0.91
+          ],
+          [
+            80,
+            -1.4,
+            -0.1,
+            0.91
+          ],
+          [
+            83,
+            -0.25,
+            -0.22,
+            0.9
+          ],
+          [
+            84,
+            0.12,
+            -0.15,
+            1.12
+          ],
+          [
+            86,
+            1.5,
+            0.12,
+            1.38
+          ],
+          [
+            87,
+            1.85,
+            0.16,
+            1.25
+          ],
+          [
+            89,
+            0.3,
+            -0.12,
+            1
+          ],
+          [
+            92,
+            0.2,
+            -0.1,
+            1
+          ],
+          [
+            94,
+            -0.55,
+            -0.14,
+            1.1
+          ],
+          [
+            96,
+            -1.15,
+            -0.28,
+            1.14
+          ],
+          [
+            97,
+            -1.55,
+            -0.45,
+            1
+          ]
+        ],
+        "phrases": [
+          {
+            "intent": "Meet her tears gently. Let the first pelena carry.",
+            "start_ms": 260,
+            "end_ms": 4070,
+            "gap_ms": 424,
+            "gain_db": -0.65,
+            "levels": [
+              [
+                0,
+                -1.2
+              ],
+              [
+                510,
+                0.1
+              ],
+              [
+                1370,
+                -0.5
+              ],
+              [
+                2100,
+                1.8
+              ],
+              [
+                2760,
+                -1.2
+              ],
+              [
+                3120,
+                0.7
+              ],
+              [
+                3760,
+                -1.4
+              ]
+            ]
+          },
+          {
+            "intent": "Acknowledge her weariness. Hold ai.",
+            "start_ms": 4690,
+            "end_ms": 8660,
+            "gap_ms": 605,
+            "gain_db": 0.1,
+            "levels": [
+              [
+                0,
+                -1.4
+              ],
+              [
+                680,
+                0.6
+              ],
+              [
+                1490,
+                0.2
+              ],
+              [
+                2130,
+                -0.6
+              ],
+              [
+                2840,
+                2.1
+              ],
+              [
+                3100,
+                0.4
+              ],
+              [
+                3860,
+                -1.6
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "middle",
+        "speed": 0.755,
+        "input_hash": "2610d25c251c2045b98ec3b4160e810da230ff05b718283c42e811488ea9ab9d",
+        "timing_hash": "511a70244041487992771dbe7c81aee416878a3e5ad26056320a78cd155d3769",
+        "knots": [
+          [
+            1,
+            -1.8,
+            -0.32,
+            1
+          ],
+          [
+            5,
+            -0.6,
+            -0.22,
+            1.08
+          ],
+          [
+            9,
+            -1.3,
+            -0.25,
+            0.94
+          ],
+          [
+            12,
+            0.05,
+            0.04,
+            1.15
+          ],
+          [
+            15,
+            1.35,
+            0.05,
+            1.16
+          ],
+          [
+            19,
+            0.1,
+            -0.21,
+            1
+          ],
+          [
+            21,
+            -1,
+            -0.32,
+            1.17
+          ],
+          [
+            22,
+            -1.2,
+            -0.38,
+            0.87
+          ],
+          [
+            24,
+            -1,
+            -0.14,
+            1
+          ],
+          [
+            25,
+            -1.25,
+            -0.18,
+            1
+          ],
+          [
+            28,
+            0.35,
+            0.12,
+            1.19
+          ],
+          [
+            30,
+            0.88,
+            0.24,
+            1.24
+          ],
+          [
+            33,
+            -0.25,
+            -0.05,
+            1
+          ],
+          [
+            37,
+            -0.6,
+            -0.2,
+            1
+          ],
+          [
+            40,
+            -0.45,
+            -0.2,
+            1.2
+          ],
+          [
+            42,
+            -0.5,
+            -0.23,
+            1.02
+          ],
+          [
+            45,
+            -0.15,
+            -0.15,
+            1.09
+          ],
+          [
+            48,
+            0.32,
+            -0.23,
+            1
+          ],
+          [
+            51,
+            0.85,
+            0.03,
+            1.11
+          ],
+          [
+            53,
+            0.48,
+            -0.18,
+            1.15
+          ],
+          [
+            55,
+            -0.45,
+            -0.21,
+            1.12
+          ],
+          [
+            57,
+            -1,
+            -0.4,
+            1
+          ]
+        ],
+        "phrases": [
+          {
+            "intent": "Invite her to rest. Bring out Ni angz, in love.",
+            "start_ms": 250,
+            "end_ms": 6160,
+            "gap_ms": 586,
+            "gain_db": -0.8,
+            "levels": [
+              [
+                0,
+                -1.4
+              ],
+              [
+                1110,
+                0.9
+              ],
+              [
+                1930,
+                -0.8
+              ],
+              [
+                2790,
+                1.1
+              ],
+              [
+                3760,
+                -0.9
+              ],
+              [
+                4520,
+                0.35
+              ],
+              [
+                5050,
+                0.9
+              ],
+              [
+                5800,
+                -1.4
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "closing",
+        "speed": 0.738,
+        "input_hash": "6fbbb0a056e96e4a8046c8e664bd63411df2d93c35b27db2b8d9fe22ed032d75",
+        "timing_hash": "482dae5ad72a428b9cb1c10fba2061bcd41e893310dd237e6738008e511b84e1",
+        "knots": [
+          [
+            2,
+            -1.8,
+            -0.1,
+            1
+          ],
+          [
+            3,
+            -0.6,
+            0.02,
+            1.07
+          ],
+          [
+            4,
+            1.45,
+            0.22,
+            1.4
+          ],
+          [
+            6,
+            1.8,
+            0.08,
+            1.13
+          ],
+          [
+            7,
+            1.3,
+            -0.04,
+            1.11
+          ],
+          [
+            8,
+            1.5,
+            -0.12,
+            1.45
+          ],
+          [
+            9,
+            0.35,
+            -0.18,
+            2.25
+          ],
+          [
+            10,
+            -0.7,
+            -0.17,
+            1.08
+          ],
+          [
+            11,
+            -1,
+            -0.25,
+            0.98
+          ],
+          [
+            13,
+            -1.6,
+            -0.34,
+            1
+          ],
+          [
+            16,
+            -0.7,
+            -0.24,
+            1
+          ],
+          [
+            18,
+            0.9,
+            -0.11,
+            1.05
+          ],
+          [
+            20,
+            3.7,
+            -0.18,
+            1.2
+          ],
+          [
+            21,
+            4,
+            -0.27,
+            1.15
+          ],
+          [
+            22,
+            1.4,
+            -0.26,
+            0.76
+          ],
+          [
+            23,
+            0,
+            0,
+            0.7
+          ],
+          [
+            24,
+            -0.9,
+            0,
+            1
+          ],
+          [
+            26,
+            -1,
+            0,
+            0.86
+          ],
+          [
+            27,
+            -0.6,
+            0.05,
+            0.9
+          ],
+          [
+            29,
+            0,
+            0.04,
+            0.85
+          ],
+          [
+            31,
+            0.7,
+            -0.05,
+            0.9
+          ],
+          [
+            32,
+            0.85,
+            0.12,
+            1
+          ],
+          [
+            33,
+            1.5,
+            0.27,
+            1.15
+          ],
+          [
+            34,
+            3.5,
+            0.39,
+            1.66
+          ],
+          [
+            35,
+            3.1,
+            0.35,
+            1.56
+          ],
+          [
+            36,
+            1.65,
+            0.08,
+            1.1
+          ],
+          [
+            37,
+            0.9,
+            0,
+            1.05
+          ],
+          [
+            39,
+            0.7,
+            0.09,
+            0.9
+          ],
+          [
+            41,
+            1.3,
+            0.18,
+            1
+          ],
+          [
+            42,
+            0.6,
+            0.11,
+            1.1
+          ],
+          [
+            44,
+            -0.3,
+            -0.12,
+            1.14
+          ],
+          [
+            45,
+            -0.55,
+            -0.17,
+            1.18
+          ],
+          [
+            46,
+            0,
+            0,
+            1.6
+          ],
+          [
+            47,
+            -1,
+            -0.18,
+            1
+          ],
+          [
+            49,
+            -2,
+            -0.32,
+            1
+          ],
+          [
+            51,
+            -1.4,
+            -0.43,
+            1.05
+          ],
+          [
+            53,
+            -0.1,
+            -0.36,
+            1
+          ],
+          [
+            54,
+            -0.5,
+            -0.27,
+            1.1
+          ],
+          [
+            55,
+            -0.88,
+            -0.28,
+            1.14
+          ],
+          [
+            56,
+            -1,
+            -0.12,
+            2.25
+          ],
+          [
+            57,
+            -1.15,
+            -0.45,
+            1.26
+          ],
+          [
+            58,
+            -0.5,
+            -0.3,
+            1.5
+          ],
+          [
+            59,
+            0.1,
+            -0.35,
+            1.22
+          ],
+          [
+            60,
+            -0.5,
+            -0.39,
+            1.17
+          ],
+          [
+            62,
+            -0.7,
+            -0.23,
+            0.96
+          ],
+          [
+            63,
+            1,
+            -0.08,
+            1
+          ],
+          [
+            64,
+            2.5,
+            0.12,
+            1.02
+          ],
+          [
+            65,
+            1.34,
+            -0.01,
+            1
+          ],
+          [
+            66,
+            0.1,
+            -0.16,
+            1.14
+          ],
+          [
+            67,
+            -1.2,
+            -0.27,
+            1.17
+          ],
+          [
+            68,
+            -2,
+            -0.43,
+            1
+          ]
+        ],
+        "phrases": [
+          {
+            "intent": "Call to her. Lean on the first pelena and wait.",
+            "start_ms": 380,
+            "end_ms": 2330,
+            "gap_ms": 120,
+            "gain_db": -1.2,
+            "levels": [
+              [
+                0,
+                -0.7
+              ],
+              [
+                270,
+                1.5
+              ],
+              [
+                460,
+                1
+              ],
+              [
+                770,
+                -1.4
+              ],
+              [
+                990,
+                -1.9
+              ],
+              [
+                1380,
+                0.55
+              ],
+              [
+                1780,
+                -1.1
+              ]
+            ]
+          },
+          {
+            "intent": "Catch her attention. Come forward on ai.",
+            "start_ms": 2430,
+            "end_ms": 4050,
+            "gap_ms": 614,
+            "gain_db": 1.0,
+            "levels": [
+              [
+                0,
+                -1.1
+              ],
+              [
+                300,
+                -1.6
+              ],
+              [
+                610,
+                3.1
+              ],
+              [
+                755,
+                3.7
+              ],
+              [
+                940,
+                0.4
+              ],
+              [
+                1250,
+                -0.3
+              ],
+              [
+                1580,
+                -1.5
+              ]
+            ]
+          },
+          {
+            "intent": "Draw close. Let the last pelena settle.",
+            "start_ms": 4500,
+            "end_ms": 6600,
+            "gap_ms": 740,
+            "gain_db": -3.1,
+            "levels": [
+              [
+                0,
+                -0.95
+              ],
+              [
+                405,
+                -1.8
+              ],
+              [
+                750,
+                -0.6
+              ],
+              [
+                1080,
+                -1.2
+              ],
+              [
+                1370,
+                0.8
+              ],
+              [
+                1610,
+                3.2
+              ],
+              [
+                1770,
+                0.8
+              ],
+              [
+                2020,
+                -2.3
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

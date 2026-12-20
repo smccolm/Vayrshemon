@@ -2,11 +2,13 @@
 from functools import lru_cache
 from itertools import groupby
 import json
+import os
+from pathlib import Path
 
 from tools.compose_historical_book import texts
 from tools.dictionary_corpus import ROOT, sha
 from tools.dictionary_layout import DictionaryLayout, FIELDS
-from tools.dictionary_lexicon import language_set
+from tools.dictionary_lexicon import language_set, load_gzip
 from tools.unta_language import quantity
 from tools.vayrshemon_thesaurus import COLUMNS, locations, row
 from vayrshemon import pages, reading
@@ -15,7 +17,8 @@ from vayrshemon.json_stream import write_atomic
 
 
 TITLE = 'Vayrshemon Idiom Inventory - Four-Column Progressive Edition'
-FOLDER = ROOT / 'Saves' / TITLE
+PUBLICATIONS = Path(os.environ.get('VAYRSHEMON_REFERENCE_OUTPUT', ROOT / 'Saves'))
+FOLDER = PUBLICATIONS / TITLE
 WORK = FOLDER / 'Working'
 MANUSCRIPT = WORK / 'idioms.txt'
 STAGE = ROOT / '.local' / 'idiom-inventory'
@@ -73,13 +76,16 @@ def manuscript():
 
 @lru_cache(maxsize=None)
 def witness_units(relative_path):
-    source = json.loads((ROOT / 'Saves' / relative_path).read_bytes())
+    path = ROOT / 'Saves' / relative_path
+    source = load_gzip(path) if path.suffix == '.gz' else json.loads(path.read_bytes())
     return {u['id']: u for u in source['units']}
 
 
 def compile_rows():
     lang, historical = language_set()
     lang.lexicon = {**historical.lexicon, **lang.lexicon}
+    from tools.astronomical_register import load_into
+    load_into(lang)
     for k, g in {'kjv_bucket':'bucket', 'kjv_ferryboat':'ferryboat', 'kjv_scribe':'scribe',
                  'kjv_dawn':'dawn', 'kjv_mill':'mill', 'kjv_pot':'pot', 'kjv_gnat':'gnat',
                  'kjv_camel':'camel', 'kjv_swallow':'swallow', 'kjv_strain_filter':'strain',
@@ -137,7 +143,12 @@ def compile_rows():
             rows.append(row(eid,'entry',label,head['text']+': '+d['text'],
                             head['gloss']+': '+d['gloss'],english))
             for idx, example in enumerate(entry['examples'], 1):
-                rendered = add(f'{eid}-ex{idx}','example',label,example['analysis'],example['english'])
+                example_id = f'{eid}-ex{idx}'
+                if 'witness' in entry and example['analysis'] == unit['analysis'] and example['english'] == unit['source']:
+                    rendered = unit
+                    rows.append(row(example_id,'example',label,unit['text'],unit['gloss'],unit['source']))
+                else:
+                    rendered = add(example_id,'example',label,example['analysis'],example['english'])
                 if rendered['text'] in example_texts or example['english'] in example_texts:
                     raise ValueError('Repeated illustration for ' + label)
                 example_texts.update((rendered['text'],example['english']))

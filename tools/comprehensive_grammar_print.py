@@ -1,4 +1,5 @@
-"""Set the issued native grammar, including a repaginated chapter guide and subject index."""
+"""Set the illustrated grammar, including a repaginated chapter guide and subject index."""
+from base64 import b64decode
 from collections import Counter
 from dataclasses import dataclass
 from math import ceil
@@ -8,15 +9,18 @@ from tempfile import TemporaryDirectory
 from PySide6.QtWidgets import QApplication
 
 from tools import comprehensive_grammar as grammar
+from tools import engraved_title
 from tools import shakespeare_collected as sc
 from tools.compose_historical_book import texts
 from tools.dictionary_corpus import ROOT, sha
+from tools.dictionary_lexicon import load_gzip
 from tools.dictionary_rows import collate
-from tools.idiom_print import header_rule
-from tools.shakespeare_collected_pdf import render_duplex
 
 
 TITLE = grammar.NAME
+TITLE_ART = ROOT / 'Inputs/Print artwork' / (TITLE + ' Title Page - Approved.png')
+APPROVED_SHA = 'ae34264e64f2da0d36cca14ef6f3d67c95f5e795e35672fbe94d387b764d9ba7'
+TITLE_TEXT_SHA = '59b80fa34e071b17c9152564b3cae5c7b3aa1aa80cb8c224ae1c5266e903098e'
 SOURCE = grammar.FOLDER / (grammar.TITLE + '.vay')
 DEST = ROOT / 'Saves' / (TITLE + ' - Letter Print Edition')
 STAGE = ROOT / '.local/grammar-print'
@@ -27,42 +31,53 @@ TOP, BOTTOM = 90, 719
 
 
 def source_rows():
-    receipt = sc.read(grammar.WORK / 'publication.json')
+    """Print the verified edition, even if the live quotation sources have since changed."""
+    work = SOURCE.parent / 'Working'
+    receipt = sc.read(work / 'publication.json')
     if sha(SOURCE) != receipt['sha256']:
         raise ValueError('Progressive publication has independent changes')
+    ledger = work / grammar.ROW_LEDGER
+    if not ledger.is_file():
+        raise ValueError('Missing grammar rows. Rebuild the progressive grammar with tools.comprehensive_grammar first.')
+    rows = load_gzip(ledger)
+    if grammar.ledger_digest(rows) != receipt['ledgerSha256']:
+        raise ValueError('Grammar rows differ from the progressive publication receipt')
     state = sc.unpack(sc.read(SOURCE))['state']
-    rows, _, _ = grammar.compile_book()
-    by_id = {row['id']: row for row in rows}
-    locations = {}
-    for spread in sc.read(grammar.WORK / 'page-index.json'):
-        pair = state['pages'][spread['leftPage']-1:spread['rightPage']]
-        frames = [f for p in pair for f in sorted(p['frames'], key=lambda f:int(f['x']))]
-        assert [f['name'] for f in frames] == receipt['columns']
-        for key, native, roman, gloss, english in zip(spread['ids'], *map(texts, frames), strict=True):
-            assert native == roman, key
-            if key.startswith('guide-'):
-                section = by_id[key[6:]]
-                head, page = native.rsplit(' · ', 1)
-                assert head == section['text']
-                locations[key] = page
-                continue
-            row = by_id[key]
-            if 'pointsTo' in row:
-                old = locations[row['pointsTo']]
-                assert native == row['text'] + ' · ' + sc.digits(old)
-                assert gloss == row['gloss'] + ' · ' + str(old)
-                assert english == row['source'] + ' · ' + str(old)
-            else:
-                assert (native, gloss, english) == (row['text'], row['gloss'], row['source']), key
-                row['text'] = native
-            locations[key] = spread['leftPage']
-    assert len(locations) == receipt['rows']
-    assert all(locations['guide-'+r['id']] == sc.digits(locations[r['id']])
-               for r in rows if r['kind']=='section')
+    verify_source(rows, state, sc.read(work / 'page-index.json'), receipt)
     first_term = next(i for i,r in enumerate(rows) if r['kind']=='index-term')
     assert all(r['kind']=='index-term' for r in rows[first_term:])
     rows[first_term:] = sorted(rows[first_term:],key=lambda r:collate(r['text']))
     return rows, state['language'], receipt
+
+
+def verify_source(rows, state, spreads, receipt):
+    """Check all four columns, including the progressive guide and index page numbers."""
+    by_id = {row['id']: row for row in rows}
+    ids = list(by_id)
+    ids[2:2] = ['guide-'+r['id'] for r in rows if r['kind']=='section']
+    keys = [key for spread in spreads for key in spread['ids']]
+    if len(by_id)!=len(rows) or keys!=ids or len(keys)!=receipt['rows']:
+        raise ValueError('Grammar page index and published row order disagree')
+    locations = {k:s['leftPage'] for s in spreads for k in s['ids']}
+    if len(state['pages']) != 2*len(spreads):
+        raise ValueError('Grammar page index does not cover the entire book')
+    for i, spread in enumerate(spreads):
+        if (spread['leftPage'],spread['rightPage']) != (2*i+1,2*i+2):
+            raise ValueError('Grammar page index is out of sequence')
+        pair = state['pages'][spread['leftPage']-1:spread['rightPage']]
+        frames = [f for p in pair for f in sorted(p['frames'], key=lambda f:int(f['x']))]
+        if [f['name'] for f in frames] != receipt['columns']:
+            raise ValueError(f'Unexpected grammar columns on page {spread["leftPage"]}')
+        for key, *actual in zip(spread['ids'], *map(texts, frames), strict=True):
+            row = by_id[key.removeprefix('guide-')]
+            target = row['id'] if key.startswith('guide-') else row.get('pointsTo')
+            for column, field, value in zip(receipt['columns'], grammar.FIELDS, actual, strict=True):
+                expected = row[field]
+                if target:
+                    page = locations[target]
+                    expected += ' · ' + (sc.digits(page) if field=='text' else str(page))
+                if value != expected:
+                    raise ValueError(f'Grammar row {key}, {column}, spread {spread["leftPage"]} differs from the published rows')
 
 
 @dataclass
@@ -181,7 +196,7 @@ class GrammarVolume(sc.Volume):
         self.contents_title = ''.join(sc.pe.text_of(pages[f['pageId']])[f['start']:f['end']]
                                       for f in heading['fragments'])
         self.prototype = next(p for p in pages.values() if old['pages'][p['pageId']]['kind']=='body')
-        self.proof = sc.Typesetter(next(f for f in self.state['fontSources'] if f['fontId']==sc.pe.DRAMA_PUNCT))
+        self.proof = sc.Typesetter(sc.book_fonts.production_punctuation(self.state))
         self.edition = dict(version=1,layoutVersion=sc.pe.COLLECTED,typography=dict(sc.pe.COMPACT_TYPE),
                             languageVersion=TITLE,sourceSha256=receipt['sha256'],ledgerSha256=receipt['ledgerSha256'],
                             assets={},pages={},verses=[],sections=[])
@@ -206,6 +221,8 @@ class GrammarVolume(sc.Volume):
         self.place(start,start+len(visible),x,baseline,line.size,ink.adjusted(0,0,extra,0),gap)
 
     def compose(self, rows):
+        from tools.idiom_print import header_rule
+
         title, guide, *body = rows
         cut = next(i for i,r in enumerate(body) if r['id']=='subject-index')
         main_lines = body_lines(self.proof,body[:cut])
@@ -254,6 +271,8 @@ class GrammarVolume(sc.Volume):
         return sections,full_sections,tops,folios,len(book)
 
     def make_contents(self, sections, guide, folios):
+        from tools.idiom_print import header_rule
+
         num_pages = 0
         def new_contents():
             nonlocal num_pages
@@ -283,9 +302,35 @@ class GrammarVolume(sc.Volume):
             y += 2
 
 
+def place_title(state):
+    """Keep the searchable engraved line and place the approved composition over it."""
+    from tools.paradise_lost_print import embed_title_plate
+
+    page = state['pages'][0]
+    edition = state['printEdition']
+    spec = edition['pages'][page['pageId']]
+    line, = spec['lines']
+    _, top, _, height = line['bounds']
+    text = sc.pe.text_of(page)
+    setting = engraved_title.place(state, [text], size=line['sizePt'], center_y=top+height/2)
+    if engraved_title.verify(state, text) != TITLE_TEXT_SHA:
+        raise ValueError('The engraved lettering differs from the approved Grammar title')
+    if sha(TITLE_ART) != APPROVED_SHA:
+        raise ValueError('The approved Grammar title artwork has changed')
+    embed_title_plate(edition, spec, TITLE_ART)
+    return setting
+
+
 def verify(state, rows, folios, sections):
     sc.pe.validate(state)
     edition = state['printEdition']
+    title = state['pages'][0]
+    spec = edition['pages'][title['pageId']]
+    assert not spec['lines'] and spec['kind']=='title'
+    assert sc.pe.illustrated_title_text(spec, sc.pe.text_of(title))==rows[0]['text']
+    plate, = spec['images']
+    assert plate['asset']==APPROVED_SHA==sha(TITLE_ART)
+    assert b64decode(edition['assets'][APPROVED_SHA]['png'], validate=True)==TITLE_ART.read_bytes()
     pages = {p['pageId']:sc.pe.text_of(p) for p in state['pages']}
     fragments = {r['id']:r['fragments'] for r in edition['verses']}
     rebuilt = {k:''.join(pages[f['pageId']][f['start']:f['end']] for f in fs) for k,fs in fragments.items()}
@@ -313,10 +358,14 @@ def verify(state, rows, folios, sections):
 
 
 def build():
+    from tools.paradise_lost_print import title_art_metadata
+    from tools.shakespeare_collected_pdf import render_duplex
+
     app = QApplication.instance() or QApplication([])
     rows,language,receipt = source_rows()
     volume = GrammarVolume(language,receipt)
     sections,full_sections,tops,folios,body_pages = volume.compose(rows)
+    title_setting = place_title(volume.state)
     STAGE.mkdir(parents=True,exist_ok=True)
     print(f'Set {body_pages} body folios, {len(sections)} guide rows.',flush=True)
     with TemporaryDirectory(dir=STAGE) as temp:
@@ -343,8 +392,10 @@ def build():
         physical = render_duplex(pdf_state,work/PDF,TITLE,use_printed_folios=True,section_tops=tops)
         assert sha(SOURCE)==receipt['sha256']
         kinds = Counter(r['kind'] for r in rows)
-        report = dict(title=TITLE,sourceSha256=receipt['sha256'],nativeSha256=sha(work/NATIVE),pdfSha256=sha(work/PDF),
-                      publication='Native text and examples',nativePages=len(saved['pages']),physicalPages=physical,
+        report = dict(title=TITLE,sourceSha256=receipt['sha256'],bookFonts=sc.book_fonts.receipt(saved), nativeSha256=sha(work/NATIVE),pdfSha256=sha(work/PDF),
+                      publication='Native text and examples',titleSetting=title_setting,
+                      titleArtwork=title_art_metadata(saved, artwork=TITLE_ART),
+                      nativePages=len(saved['pages']),physicalPages=physical,
                       bindingBlank=1,duplexSheets=ceil(physical/2),bodyFolios=body_pages,nativeReopenIdentical=True,
                       verifiedProgressiveRows=receipt['rows'],verifiedPrintContentRows=len(rows),rowKinds=dict(kinds),
                       verifiedIndexEntries=kinds['index-term'],indexFiling='Thimfora, letter by letter',

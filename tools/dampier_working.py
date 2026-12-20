@@ -1,4 +1,5 @@
 """Build a native progressive Dampier from consecutive, source-anchored analyses."""
+from vayrshemon import book_fonts
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -289,7 +290,7 @@ def publish(stage, ledger, measured_chapters=None, inputs=None, folio_workers=1)
         copy2(target,reuse)
         for n in ('layout-validation.json','page-index.json'):
             copy2(WORK/n,previous/n)
-    signs = Path(os.environ['WINDIR']) / 'Fonts/malgun.ttf' if any(
+    signs = book_fonts.signs_path() if any(
         '〈' in u['source'] or '〉' in u['source'] for u in ledger['units']) else None
     measured = sorted((p for p in measured_chapters.glob('*/chapter.vay')
                        if p.with_name('layout-validation.json').is_file() and p.with_name('page-index.json').is_file()),

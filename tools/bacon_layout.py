@@ -1,5 +1,6 @@
 """Compose the checked ledger as a native facing-spread edition."""
 
+from vayrshemon import book_fonts
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import os, sys
@@ -23,7 +24,7 @@ def setup():
     layout.proto.update(documentId="document.bacon.advancement", title=TITLE)
     for f in layout.frames(layout.proto["pages"]):
         f["content"]["document"]["documentId"] = layout.proto["documentId"]
-    face = layout.session.fonts.register(Path(os.environ["WINDIR"]) / "Fonts/malgun.ttf")
+    face = layout.session.fonts.register(book_fonts.signs_path())
     layout.proto["fontSources"].append(dict(fontId=face.font_id, sha256=face.sha256, path=str(face.path)))
     layout.metrics_signature = layout.stamp([layout.metrics_signature, face.sha256])
     layout.fill = partial(original_fill, extra_font=face)

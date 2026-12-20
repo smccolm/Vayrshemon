@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#159576"/>
+      <stop offset="1" stop-color="#06433c"/>
+    </linearGradient>
+    <linearGradient id="verso" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#fff6dc"/>
+      <stop offset=".6" stop-color="#fffef3"/>
+      <stop offset="1" stop-color="#ecd9aa"/>
+    </linearGradient>
+    <linearGradient id="recto" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f4e5bd"/>
+      <stop offset=".34" stop-color="#fffef3"/>
+      <stop offset="1" stop-color="#fff7df"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <path fill="url(#cover)" stroke="#043c35" stroke-width="6" d="M5 60Q5 49 17 48Q79 35 128 62Q177 35 239 48Q251 49 251 60V208Q251 219 240 218Q179 210 146 231Q128 244 110 231Q77 210 16 218Q5 219 5 208Z"/>
+    <path fill="#d4ac61" stroke="#083f37" stroke-width="6" d="M18 56Q75 32 128 64Q181 32 238 56V198Q176 189 128 220Q80 189 18 198Z"/>
+    <path fill="url(#verso)" stroke="#075145" stroke-width="8" d="M128 52Q81 17 25 29V183Q82 173 128 207Z"/>
+    <path fill="url(#recto)" stroke="#075145" stroke-width="8" d="M128 52Q175 17 231 29V183Q174 173 128 207Z"/>
+    <path fill="none" stroke="#27876d" stroke-width="10" stroke-linecap="round" d="M49 75Q75 73 103 86M49 102Q75 100 103 113M49 129Q68 127 83 132"/>
+    <path fill="#007358" d="M155 76Q155 66 164 71L213 102Q221 107 213 113L164 148Q155 154 155 143Z"/>
+  </g>
+</svg>

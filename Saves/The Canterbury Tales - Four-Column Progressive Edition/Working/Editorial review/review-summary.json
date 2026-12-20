@@ -1,0 +1,573 @@
+{
+ "date": "2026-12-17",
+ "source": "Inputs\\Sources\\Foundations of Literature and Culture\\01 - Early English and medieval Britain\\Geoffrey Chaucer - The Canterbury Tales.txt",
+ "sourceSha256": "1618e21c0c526d21dacd75077c0de5201795a66bb14b9359ffe97f842462490a",
+ "nativeSha256": "f6e41d1f60e45e2c8acfb6c3bd1e369ee6d68e852d9549702ad213665a0076d0",
+ "pages": 5904,
+ "units": 21028,
+ "lines": 22244,
+ "words": 190765,
+ "sourceKinds": {
+  "contents": 59,
+  "heading": 216,
+  "verse": 18299,
+  "prose": 3670
+ },
+ "initialNativeSha256": "da9bbeb13d859a53f4bbfe13237855119dba04a70c67c7e977d217f9c4f1a3a1",
+ "initialPages": 5974,
+ "readings": {
+  "form": 13260,
+  "rubric": 764,
+  "other": 317,
+  "aligned": 176402,
+  "supplied": 702
+ },
+ "checks": {
+  "phraseReadings": 5743,
+  "realizedTokens": 165961,
+  "particlesAndContractions": 13129,
+  "pastTenseTags": 9775,
+  "combinedTokens": 6612,
+  "imperativeTags": 1235,
+  "negativeVerbChecks": 239,
+  "prefixChecks": 153,
+  "pastTakeHomographs": 2
+ },
+ "filters": {
+  "name": 3647,
+  "phrase": 673,
+  "new": 6524,
+  "number": 1467,
+  "changed": 3305,
+  "note": 64,
+  "negative": 2896,
+  "inferred": 2298,
+  "prefix": 149,
+  "regrouped": 3664,
+  "checked": 108,
+  "corrected": 107,
+  "appendix": 902,
+  "context": 8,
+  "confirmed": 1
+ },
+ "previousReadings": {
+  "CT07210": [
+   "Jotēs, hābėrmemjzhüŧhürüsōlum tondaowya, murfarsemlin’mū hābėrtorp ni salenaun vītikowya sōlumun; oich chem horenun rô malomih lametfürthowya ma nel’i hābėrtorpget ouv’en.",
+   "furthermore, · philosopher · say(prs.), · wicked(mod.) · counsel · in · woman(pl.) · vanquish(prs.) · man(pl.); · and · these · reason(pl.) · I(sg.) · nor · owe(prs.) · not · you(fam.sg.)(gen.) · counsel(acc.) · use(inf.)."
+  ],
+  "CT08120": [
+   "Oich angzminlam’mū arzi, tē koim gimam koim kinos mav sōlum rēowya lamem’mū, mōrnav zi farvem rēowya ka prodvar ziel ziftget fāwowya,",
+   "and · dear(mod.) · sir, · for · as · much · as · there · no · man · be(prs.) · certain(mod.), · if · he(sg.) · worthy · be(prs.) · that · god · he(sg.)(dat.) · victory(acc.) · give(prs.),"
+  ],
+  "CT08122": [
+   "mav yėrē koiv zi lamem’mū rēowya lomib zi farvem rē’en angz i prodvar i lomih ma, hüth Shelomān tondaowya, horrav elenol sōlum goren’üw mar’jorinizya hefakgurunget pô’en.",
+   "no more · than · he(sg.) · certain(mod.) · be(prs.) · whether · he(sg.) · worthy · be(inf.) · love · of · god · of · or · not, · after · Solomon · say(prs.), · therefore · every · man · great(adv.) · fear(expect.,pst.) · war(pl.,acc.) · begin(inf.)."
+  ],
+  "CT19853": [
+   "oich moure ni ka marjong, oich ne ef’pôfējwünenplestenget tēyōbōatya ne’i varünun tē, oich yėrē.",
+   "and · walk(imp.) · in · that · way, · and · you(pol./pl.) · refresh(nmlz.,acc.) · find(fut.) · you(pol./pl.)(gen.) · soul(pl.) · for, · and · more."
+  ],
+  "CT19854": [
+   "Gimōv marjongun rēowya jēthōm’mū ka miktazērowya sōlum lym’i arvenek oujzh Yeshūa Nilfarim’na sōlum, oich dribrēn oujzh arvbūor i.",
+   "many · way(pl.) · be(prs.) · spiritual(mod.) · that · lead(prs.) · people · we(pl.)(gen.) · lord · to · Jesus · christ, · and · reign · to · glory · of."
+  ],
+  "CT20381": [
+   "malomih ma po voril’en, maka dōjzhō lym jorin nēn’en.",
+   "nor · not · it · touch(inf.), · lest · perhaps · we(pl.) · should · die(inf.)."
+  ],
+  "CT20382": [
+   "Silvar tondaizya salena oujzh: Mav, mav, ne ma nēnen i nēnatya;",
+   "serpent · say(pst.) · woman · to: · nay, · nay, · you(pol./pl.) · not · death · of · die(fut.);"
+  ],
+  "CT21037": [
+   "ol zem prodvar’i denget ni madãth ūztowya. Al veritase chetib prodnasōlum’mū Shāthēs tondaowya, falnthren bārum’t luläl, ma rē vesna den grel prodnar, oich yėrēget.",
+   "all · they(pl.) · god(gen.) · name(acc.) · in · idle · take(prs.). · also · look(imp.) · what · saint(mod.) · Peter · say(prs.), · act · 4 (ordinal) · chapter, · not · be · other · name · under · heaven, · and · more(acc.)."
+  ],
+  "CT21039": [
+   "Kinos mavem ma’rēowya vesna’mū den, tondaowya prodnasōlum’mū Shāthēs, prodnar grel, sōlumun oujzh fāwowfu, chetib ni zem manēnjemim’lahowya; ka rēowya tonda’en, pãnōü den Yeshūa i Nilfarim’na sōlum.",
+   "there · none · be(neg.,prs.) · other(mod.) · name, · say(prs.) · saint(mod.) · Peter, · heaven · under, · man(pl.) · to · give(prs.pf.), · which · in · they(pl.) · save(pass.,possib.,prs.); · that · be(prs.) · say(inf.), · but · name · Jesus · of · christ."
+  ],
+  "CT21041": [
+   "Ūzt’en al jemoi’en koinib ka minel’mū den Nilfarim’na sōlum i, koim tondaowya prodnasōlum’mū Pāvol oujzh nofuv thātus’t, zīnar Yeshūa ni, oich yėrē.",
+   "take(inf.) · also · keep(inf.) · how · that · precious(mod.) · name · christ · of, · as · say(prs.) · saint(mod.) · Paul · to · philipenses · 2 (ordinal), · nomen · Jesus · in, · and · more."
+  ],
+  "CT21042": [
+   "ka den ni Yeshūa i elenol margrel prodnar’mū ėrdemaŧhōrnaun i, lomih jongol, lomih murprodkin i grelha’jorinizya;",
+   "that · name · in · Jesus · of · every · knee · heavenly(mod.) · creature(pl.) · of, · or · earthly, · or · hell · of · bow(expect.,pst.);"
+  ],
+  "CT21326": [
+   "Zem ma zemget tarŧh’jwünowya al, ka, koim tondaowya prodnasōlum’mū Fäthum ämēnō yamen’t luläl, koinib shelsōlum ka Yeshūa vorel thavvim zarnimizya Nilfarim’na sōlum, tondaizya:",
+   "they(pl.) · not · they(pl.)(acc.) · remember(abil.,prs.) · also, · that, · as · say(prs.) · saint(mod.) · Luke · 23 (ordinal) · chapter, · how · thief · that · Jesus · beside · hang(pass.,pst.) · christ, · say(pst.):"
+  ],
+  "CT21446.2": [
+   "Oich lômüw, prodmurlamet nigēs i neksus’t chet rēowya ka prodvar eshnä northaun ni jemzethizya, koim angŧhōrowya süven luthin, luläl ämēnō krizum’t:",
+   "and · truly, · sin · maumetry · of · 1 (ordinal) · thing · be(prs.) · that · god · 10 · command(pl.) · in · defend(pst.), · as · bear(prs.) · witness · exodi, · chapter · 20 (ordinal):"
+  ],
+  "CT21448": [
+   "nel mav dlen’mū prodvarunget rô pôn sãfatya, malomih nel nel oujzh mav jovetzôlim’mū chetget angatya.",
+   "you(fam.sg.) · no · false(mod.) · god(pl.,acc.) · I(sg.) · before · have(fut.), · nor · you(fam.sg.) · you(fam.sg.) · to · no · grave(pass.,mod.) · thing(acc.) · make(fut.)."
+  ],
+  "CT22002": [
+   "Nel chetib soichplestenwāvumatya nel rēowya ka prodmurlametget fēowya, lomib nel sōlum rē’en lomih zanna, pelna’mū lomih vorn, arven lomih klôrjemdãv,",
+   "you(fam.sg.) · what · consider(fut.) · you(fam.sg.) · be(prs.) · that · sin(acc.) · do(prs.), · whether · you(fam.sg.) · male · be(inf.) · or · female, · young(mod.) · or · old, · noble · or · slave,"
+  ],
+  "CT22016": [
+   "lomih murfarsemlin’mū nelam hwers, arvenzôl thämuvimowya jongdãth po rē’en tavnemir naojzhsōlum hwers;",
+   "or · wicked(mod.) · temptation · by, · church · interdict(pass.,prs.) · till · it · be(inf.) · reconciled · bishop · by;"
+  ],
+  "CT22017": [
+   "oich prodvardãvensōlum ka komna murensōlumget fēizya, venor oujzh ol zi’i ŧhōr i, zi yėrē mav yėrē lil’jorinizya prodna klojvordėrnēr prodnavenarget;",
+   "and · priest · that · such · villainy(acc.) · do(pst.), · term · to · all · he(sg.)(gen.) · life · of, · he(sg.) · more · no more · sing(expect.,pst.) · Mass(acc.);"
+  ],
+  "CT22352": [
+   "kom ka rô vem rē’lahowya zem i yel ni nerbwāvumen i ka manēnjemimatya: Falib rãnth pala, oich yėrē.",
+   "so · that · I(sg.) · one(person) · be(possib.,prs.) · they(pl.) · of · day · at · judgment · of · that · save(pass.,fut.): · who · with · father, · and · more."
+  ],
+  "CT22454": [
+   "Koinib? Palil Pelnayülget koinib broft nel ven?",
+   "how? · brother · Gamelyn(acc.) · how · answer · you(fam.sg.) · now?"
+  ],
+  "CT22488": [
+   "zi ner nira nakinem vīlôwizya oich darāelget braizya svelowfu;",
+   "he(sg.) · up · into · loft · fly(pst.) · and · door(acc.) · shut(pst.) · fast(prs.pf.);"
+  ],
+  "CT22494": [
+   "Pelnayül zi’i palilget tēyōbōkeldeshonizya tēdis zi rēizya vīlôwizya,",
+   "Gamelyn · he(sg.)(gen.) · brother(acc.) · seek(pst.) · whither · he(sg.) · be(pst.) · fly(pst.),"
+  ],
+  "CT22497": [
+   "oich rô nelel falnget pomfāwatya hefakgurouvchetjemzethfāw ni.",
+   "and · I(sg.) · you(fam.sg.)(dat.) · play(acc.) · teach(fut.) · buckler · at."
+  ],
+  "CT22504": [
+   "malomih sãfizya rô sãfizya jwünenplesten oich lahizya rô’i larun ni,",
+   "nor · have(pst.) · I(sg.) · have(pst.) · strength · and · may(pst.) · I(sg.)(gen.) · arm(pl.) · in,"
+  ],
+  "CT22505": [
+   "zemget ãpibaowfu’en rô tha zem sãfowya’ve fē’en rôget murfēun.",
+   "they(pl.)(acc.) · put(prs.pf.,inf.) · I(sg.) · from · they(pl.) · have(prs.,irr.) · do(inf.) · I(sg.)(acc.) · harm(pl.)."
+  ],
+  "CT22524": [
+   "Kom tondaizya hefak arvlam sōlumget Pelnayül tom rãnth,",
+   "thus · say(pst.) · knight(acc.) · Gamelyn · mouth · with,"
+  ],
+  "CT22535": [
+   "tē glästlôm’en zi’i lahizya chetib zi hābėrizya fē’en.",
+   "for · prove(inf.) · he(sg.)(gen.) · may(pst.) · what · he(sg.) · know(pst.) · do(inf.)."
+  ],
+  "CT22538": [
+   "ka nesh rēowya kerin gren tē thalven’en;",
+   "that · fresh · be(prs.) · spur · on · for · ride(inf.);"
+  ],
+  "CT22539": [
+   "rô gazémdãth gren vimin zem’i jorowya vorel thavvim.",
+   "I(sg.) · errand · on · little · they(pl.)(gen.) · must(prs.) · beside."
+  ],
+  "CT22542": [
+   "fuklasun i lomih thalun i ka zemget koj’en vorel thavvim;",
+   "steed(pl.) · of · or · horse(pl.) · of · that · they(pl.)(acc.) · stand(inf.) · beside;"
+  ],
+  "CT22548": [
+   "Fuklas kinos rēizya ouvchetãpiba sōrnüw oich sōrnüw;",
+   "steed · there · be(pst.) · saddle · quickly · and · quickly;"
+  ],
+  "CT22558": [
+   "oich kinos zi jondēr awenget jėrowfu lil’en,",
+   "and · there · he(sg.) · franklin · alas(acc.) · hear(prs.pf.) · sing(inf.),"
+  ],
+  "CT22564": [
+   "jemzethsōlum ūlēon ni rēowya ka rôel wéasemget angowfu,",
+   "champion · place · in · be(prs.) · that · I(sg.)(dat.) · sorrow(acc.) · make(prs.pf.),"
+  ],
+  "CT22567": [
+   "gītīv rãnth rô sōlumget tēyōbōizya ziget murvorhüāel trembārgläzhwen’en.",
+   "nonce · with · I(sg.) · man(acc.) · find(pst.) · he(sg.)(acc.) · sore · handle(inf.)."
+  ],
+  "CT22568": [
+   "Far’mū sōlum, tondaizya Pelnayül nel faren fēatya,",
+   "good(mod.) · man, · say(pst.) · Gamelyn · you(fam.sg.) · well · do(fut.),"
+  ],
+  "CT22576": [
+   "Jāzēd oich rīges Pelnayül ni tūlizya,",
+   "barefoot · and · unbelt · Gamelyn · in · come(pst.),"
+  ],
+  "CT22593": [
+   "ven rô vorn ragumowfu nel rôget yėrē tēyōbōatya’hā.",
+   "now · I(sg.) · old · grow(prs.pf.) · you(fam.sg.) · I(sg.)(acc.) · more · find(fut.,excl.)."
+  ],
+  "CT22597": [
+   "vin Pelnayül oich jemzethsōlum nēshem pôizya jzhėr’en.",
+   "when · Gamelyn · and · champion · together · begin(pst.) · go(inf.)."
+  ],
+  "CT22602": [
+   "ven rô gimōv elyichunget glästlômowfu’en i nel’i,",
+   "now · I(sg.) · many · turn(pl.,acc.) · prove(prs.pf.,inf.) · of · you(fam.sg.)(gen.),"
+  ],
+  "CT22603": [
+   "nel jorowya, zi tondaizya, glästlôm’en gren lomih thātus i rô’i.",
+   "you(fam.sg.) · must(prs.), · he(sg.) · say(pst.), · prove(inf.) · on · or · 2 · of · I(sg.)(gen.)."
+  ],
+  "CT22610": [
+   "Prodvar hwers’hā. Tondaizya jemzethsōlumget lomib ka po rē’en,",
+   "god · by(excl.). · say(pst.) · champion(acc.) · whether · that · it · be(inf.),"
+  ],
+  "CT22619": [
+   "pãnōü rô mavin rô’i ŧhōr ni rēizya kom murvorhüāel trembārgläzhwenizya.",
+   "but · I(sg.) · never · I(sg.)(gen.) · life · in · be(pst.) · so · sore · handle(pst.)."
+  ],
+  "CT22620": [
+   "Pelnayül ūlēon ni vemyib’üw vorfelen marin kojizya,",
+   "Gamelyn · place · in · alone · shirt · without · stand(pst.),"
+  ],
+  "CT22623": [
+   "po zi’i fãl hwers thôlunjzhowya ka zi älmowya yėrē mav yėrē.",
+   "it · he(sg.)(gen.) · manner · by · seem(prs.) · that · he(sg.) · will(prs.) · more · no more."
+  ],
+  "CT22627": [
+   "zi tē jemzethsōlumget kom häftėr’üw murvorhüāel trembārgläzhwenizya.",
+   "he(sg.) · for · champion(acc.) · so · wonder(adv.) · sore · handle(pst.)."
+  ],
+  "CT22628": [
+   "Thātus arvensōlum kinos rēizya ka ūlēonget jemoiowfu,",
+   "2 · gentleman · there · be(pst.) · that · place(acc.) · keep(prs.pf.),"
+  ],
+  "CT22633": [
+   "rô ma venim fōlemchoi ōdēum ner rô’i shēlanget oichtowfu’en.",
+   "I(sg.) · not · yet · 1/2 · up · I(sg.)(gen.) · ware(acc.) · sell(prs.pf.,inf.)."
+  ],
+  "CT22635": [
+   "zi lofget rēowya ka ka i kamizowya nel oicht po kom angzminlam.",
+   "he(sg.) · fool(acc.) · be(prs.) · that · that · of · buy(prs.) · you(fam.sg.) · sell · it · so · dear."
+  ],
+  "CT22640": [
+   "Rav ka feklōkun i ka hefak rēizya",
+   "then · that · warden(pl.) · of · that · wrestle · be(pst.)"
+  ],
+  "CT22641": [
+   "tūl’en oich Pelnayül sōlumshüralget yänenizya oich viminolen,",
+   "come(inf.) · and · Gamelyn · ram(acc.) · bring(pst.) · and · ring,"
+  ],
+  "CT22655": [
+   "gimōv far’mū sōlum’i pelen tē kinosget kojowya.",
+   "many · good(mod.) · man(gen.) · son · for · there(acc.) · stand(prs.)."
+  ],
+  "CT22662": [
+   "Rô’i lamprod hwers, tondaizya Pelnayül ka angŧhōrmurvor bérvimowya,",
+   "I(sg.)(gen.) · faith · by, · say(pst.) · Gamelyn · that · travail · lose(pass.,prs.),"
+  ],
+  "CT22668": [
+   "Vin Pelnayül pelna’mū kom sãfizya zi’i falnget falnizya,",
+   "when · Gamelyn · young(mod.) · thus · have(pst.) · he(sg.)(gen.) · play(acc.) · play(pst.),"
+  ],
+  "CT22671": [
+   "oich elin’mū rãnthvem tē ka zi ka ūlēon yänenizya.",
+   "and · fair(mod.) · company · for · that · he(sg.) · that place · bring(pst.)."
+  ],
+  "CT22682": [
+   "rô lym’i zôlinhifour rēowya oich lym’i ol zarvenborelget angŧhōr’en,",
+   "I(sg.) · we(pl.)(gen.) · steward · be(prs.) · and · we(pl.)(gen.) · all · purse(acc.) · bear(inf.),"
+  ],
+  "CT22683": [
+   "zi zi’i ef’zebror tē prodnasōlum’mū Prodnamela’i murenälmven sãfatya.",
+   "he(sg.) · he(sg.)(gen.) · grutch(nmlz.) · for · saint(mod.) · Mary(gen.) · curse · have(fut.)."
+  ],
+  "CT22715": [
+   "ėrgā tē rô’i mārumget rô’i zôlsōlum i?",
+   "destroy · for · I(sg.)(gen.) · store(acc.) · I(sg.)(gen.) · household · of?"
+  ],
+  "CT22723": [
+   "dėrnēr tē oich mür ka lym sãf’en bebis ven.",
+   "food · for · and · drink · that · we(pl.) · have(inf.) · spend · now."
+  ],
+  "CT22728": [
+   "Rô’i lamprod shoshav’hā. Tondaizya Pelnayülget oich mōrnav po kom rē’en,",
+   "I(sg.)(gen.) · faith · per(excl.). · say(pst.) · Gamelyn(acc.) · and · if · it · so · be(inf.),"
+  ],
+  "CT22737": [
+   "rôget chonche ma rē’en lamjordlen palil nel rô’i rēowya;",
+   "I(sg.)(acc.) · let(imp.) · not · be(inf.) · perjure · brother · you(fam.sg.) · I(sg.)(gen.) · be(prs.);"
+  ],
+  "CT22741": [
+   "Nel ma rēatya lamjordlen angz tē rô i.",
+   "you(fam.sg.) · not · be(fut.) · perjure · love · for · I(sg.) · of."
+  ],
+  "CT22745": [
+   "oich gazémizya hüth zernklôrjemun zernklôrjem ziget svelowfu.",
+   "and · send(pst.) · after · fetter(pl.) · fetter · he(sg.)(acc.) · fast(prs.pf.)."
+  ],
+  "CT22759": [
+   "Vornnemir zôlinhifour rôget wāvum rô svel venor’üw;",
+   "Adam · steward · I(sg.)(acc.) · think · I(sg.) · fast · long(adv.);"
+  ],
+  "CT22776": [
+   "Venthavvimüw koim Vornnemir’i arvenek belen jzhėrizfu,",
+   "immediately · as · Adam(gen.) · lord · bed · go(pst.pf.),"
+  ],
+  "CT22778": [
+   "zi Pelnayülget bradenāelizya thātusol trembārun oich palesun,",
+   "he(sg.) · Gamelyn(acc.) · unlock(pst.) · both · hand(pl.) · and · foot(pl.),"
+  ],
+  "CT22779": [
+   "venôl ni arventhrennerjzhėr i ka zi ziget jama.",
+   "hope · in · advancement · of · that · he(sg.) · he(sg.)(acc.) · promise."
+  ],
+  "CT22781": [
+   "Ven rô rēowya thātusol palesget maserfāwizya oich trembār;",
+   "now · I(sg.) · be(prs.) · both · foot(acc.) · release(pst.) · and · hand;"
+  ],
+  "CT22796": [
+   "prodôpeshemūlēonojzhtūpalilharenun oich dēklenun gimōv kin rēatya,",
+   "abbot(pl.) · and · prior(pl.) · many · here · be(fut.),"
+  ],
+  "CT22799": [
+   "oich rô atowya vut zemget bradenāel thav nel lahowya zemget tarnowfu.",
+   "and · I(sg.) · shall(prs.) · leave · they(pl.)(acc.) · unlock · away · you(fam.sg.) · may(prs.) · they(pl.)(acc.) · cast(prs.pf.)."
+  ],
+  "CT22814": [
+   "vin rô omi nel gren veritase tē jzhėr’en,",
+   "when · I(sg.) · blink · you(fam.sg.) · on · look(imp.) · for · go(inf.),"
+  ],
+  "CT22823": [
+   "zem zem’i omiget pelna’mū Pelnayül gren tarnizya.",
+   "they(pl.) · they(pl.)(gen.) · eye(acc.) · young(mod.) · Gamelyn · on · cast(pst.)."
+  ],
+  "CT22835": [
+   "pãnōü Vornnemir’i tonun zi zi’i wāvumen ni gläzhwenizya.",
+   "but · Adam(gen.) · word(pl.) · he(sg.) · he(sg.)(gen.) · thought · in · hold(pst.)."
+  ],
+  "CT22836": [
+   "Rav Pelnayül pôizya giktenvē’en dīmīs vorīk",
+   "then · Gamelyn · begin(pst.) · speak(inf.) · mournfully · withal"
+  ],
+  "CT22837": [
+   "goren’mū arvenekun ka līdrōn ni veŧhizya:",
+   "great(mod.) · lord(pl.) · that · hall · in · sit(pst.):"
+  ],
+  "CT22841": [
+   "Zi sãfatya Nilfarim’na sōlum’i murenälmven oich prodnasōlum’mū Prodnamela’i al,",
+   "he(sg.) · have(fut.) · christ(gen.) · curse · and · saint(mod.) · Mary(gen.) · also,"
+  ],
+  "CT22842": [
+   "ka nelget thar klôrjemzôl i wÏinowya vesna ouvlemvãh’en,",
+   "that · you(fam.sg.)(acc.) · out · prison · of · beg(prs.) · other · borrow(inf.),"
+  ],
+  "CT22856": [
+   "Vornnemir donor gren vimin zi wāvumizya,",
+   "Adam · pantry · on · little · he(sg.) · think(pst.),"
+  ],
+  "CT22861": [
+   "oich pôizya dãth’en oich far’mū venlavorilun fāwizya.",
+   "and · begin(pst.) · work(inf.) · and · good(mod.) · stroke(pl.) · give(pst.)."
+  ],
+  "CT22869": [
+   "zem tē mav murhanget sãfizya sōlumun i prodna’mū arvenzôl i;",
+   "they(pl.) · for · no · pity(acc.) · have(pst.) · man(pl.) · of · holy(mod.) · church · of;"
+  ],
+  "CT22870": [
+   "prodôpeshemūlēonojzhtūpalilharen lomih dēklen prodôpeshemūlēonojzhtūpalil lomih prodan,",
+   "abbot · or · prior · monk · or · canon,"
+  ],
+  "CT22871": [
+   "ka Pelnayül venthavvimüw sōrnūztjemizya zem vel jzhėrizya.",
+   "that · Gamelyn · immediately · overtake(pst.) · they(pl.) · down · go(pst.)."
+  ],
+  "CT22875": [
+   "goren’mū dãvenfelenget angz tē vōŧhe rô i,",
+   "large(mod.) · livery(acc.) · love · for · pay(imp.) · I(sg.) · of,"
+  ],
+  "CT22878": [
+   "Mar nelget ma, tondaizya Pelnayül vinel lym nēshem rē’en,",
+   "fear · you(fam.sg.)(acc.) · not, · say(pst.) · Gamelyn · while · we(pl.) · together · be(inf.),"
+  ],
+  "CT22887": [
+   "oich prodôpeshemūlēonojzhtūpalilun rãnth falnizya oich zemget angizya väjōkowfu.",
+   "and · monk(pl.) · with · play(pst.) · and · they(pl.)(acc.) · make(pst.) · aghast(prs.pf.)."
+  ],
+  "CT22888": [
+   "Ka ūlēon zem tūl’en thalven’es pi’üw pelna sōlum rãnth,",
+   "that place · they(pl.) · come(inf.) · ride(cv.) · glad(adv.) · young man · with,"
+  ],
+  "CT22889": [
+   "oich zôlin tav zem olirborel ni miktazērimizya oich olirborel ni.",
+   "and · home · again · they(pl.) · cart · in · lead(pass.,pst.) · and · wagon · in."
+  ],
+  "CT22901": [
+   "tézgimhwaŧh tē nel’i zôrget koim rô fēizya rô’i.",
+   "cool · for · you(fam.sg.)(gen.) · blood(acc.) · as · I(sg.) · do(pst.) · I(sg.)(gen.)."
+  ],
+  "CT22905": [
+   "ol’mū dãvun zemget dãvenowfu farol’mū lamthrün i.",
+   "all(mod.) · servant(pl.) · they(pl.)(acc.) · serve(prs.pf.) · best(mod.) · law · of."
+  ],
+  "CT22924": [
+   "oich chonchizya darāel koj’en sōrnkerilowfu gim velin,",
+   "and · let(pst.) · door · stand(inf.) · bolt(prs.pf.) · very · still,"
+  ],
+  "CT22926": [
+   "Ol goren’mū rãnthvem tē rav giktenvēizya pãnōü neksus,",
+   "all · great(mod.) · company · for · then · speak(pst.) · but · 1,"
+  ],
+  "CT22929": [
+   "ne atowya tondaowya ne’i gazémdãthget pôn ne ni tūlowya.",
+   "you(pol./pl.) · shall(prs.) · say(prs.) · you(pol./pl.)(gen.) · errand(acc.) · before · you(pol./pl.) · in · come(prs.)."
+  ],
+  "CT22945": [
+   "zem nēshem lamjorim’en ka lym rēatya ūztizya.",
+   "they(pl.) · together · swear(pass.,inf.) · that · we(pl.) · be(fut.) · take(pst.)."
+  ],
+  "CT22958": [
+   "Mav, prodvar hwers’hā. Tondaizya zem nel’i mürget ma far rēowya,",
+   "nay, · god · by(excl.). · say(pst.) · they(pl.) · you(fam.sg.)(gen.) · drink(acc.) · not · good · be(prs.),"
+  ],
+  "CT22962": [
+   "Vornnemir, tondaizya Pelnayül chetib rē’en ven nel’i hābėrtorpun?",
+   "Adam, · say(pst.) · Gamelyn · what · be(inf.) · now · you(fam.sg.)(gen.) · counsel(pl.)?"
+  ],
+  "CT22984": [
+   "Vornnemir, tondaizya Pelnayül hefarikang nelget gim ma;",
+   "Adam, · say(pst.) · Gamelyn · dismay · you(fam.sg.)(acc.) · very · not;"
+  ],
+  "CT22986": [
+   "Oich koim zem kojizya ef’āshget thātusol nēshem,",
+   "and · as · they(pl.) · stand(pst.) · talk(nmlz.,acc.) · both · together,"
+  ],
+  "CT22989": [
+   "onez krizum pelna’mū sōlumun i zi faren pônsün ojzhizya;",
+   "140 · young(mod.) · man(pl.) · of · he(sg.) · well · ready · see(pst.);"
+  ],
+  "CT22990": [
+   "ol veŧhizya dėrnēr ni marjongolen ni grem.",
+   "all · sit(pst.) · food · at · compass · in · about."
+  ],
+  "CT22996": [
+   "zi venôl tē prodvar tē zi’i gimenget sãf’en,",
+   "he(sg.) · hope · for · god · for · he(sg.)(gen.) · deal(acc.) · have(inf.),"
+  ],
+  "CT23002": [
+   "yėrē kinos thātus pelna’mū sōlumun rē’en häftėr faren pônsünget,",
+   "more · yonder · 2 · young(mod.) · man(pl.) · be(inf.) · wonder · well · ready(acc.),"
+  ],
+  "CT23006": [
+   "Ner kinos jzhefah pärsus yeldėrnēr tha,",
+   "up · there · start · 7 · dinner · from,"
+  ],
+  "CT23007": [
+   "oich Pelnayül rãnth twīnjybizya oich Vornnemir zôlinhifour.",
+   "and · Gamelyn · with · meet(pst.) · and · Adam · steward."
+  ],
+  "CT23008": [
+   "Vin zem rēizya thavvim zemget koiv tondaizya ka vem,",
+   "when · they(pl.) · be(pst.) · near · they(pl.)(acc.) · than · say(pst.) · that · one(person),"
+  ],
+  "CT23012": [
+   "Rô murenälmven mavem vesna pãnōü gim rôir;",
+   "I(sg.) · curse · none · other · but · very · myself;"
+  ],
+  "CT23016": [
+   "pãnōü tondaizya Pelnayül oujzh venlaüw oich velin,",
+   "but · say(pst.) · Gamelyn · to · gently · and · still,"
+  ],
+  "CT23017": [
+   "pôn lym’i marven tūle oich tondaowya ziget nel’i älm.",
+   "before · we(pl.)(gen.) · master · come(imp.) · and · say(prs.) · he(sg.)(acc.) · you(fam.sg.)(gen.) · will."
+  ],
+  "CT23018": [
+   "Pelna’mū sōlumun, tondaizya Pelnayül ne’i lamzar hwers,",
+   "young(mod.) · man(pl.), · say(pst.) · Gamelyn · you(pol./pl.)(gen.) · loyalty · by,"
+  ],
+  "CT23078": [
+   "Pelnayül kipīnget gosōd nira tūle,",
+   "Gamelyn · boldly(acc.) · meetinghall · into · come(imp.),"
+  ],
+  "CT23082": [
+   "Horib sãfowya nel rôel fē’en ka murarsevarget oich murarsevar,",
+   "why · have(prs.) · you(fam.sg.) · I(sg.)(dat.) · do(inf.) · that · shame(acc.) · and · shame,"
+  ],
+  "CT23083": [
+   "tē hüthven īv’en rôget oich rôget thanilamthrünsōlumizya gorenthāū’en?",
+   "for · late · write(inf.) · I(sg.)(acc.) · and · I(sg.)(acc.) · outlaw(pst.) · cry(inf.)?"
+  ],
+  "CT23101": [
+   "prodvar hwers, nel’i tonun tē zi atowya muryėrēget fēowya;",
+   "god · by, · you(fam.sg.)(gen.) · word(pl.) · for · he(sg.) · shall(prs.) · worse(acc.) · fare(prs.);"
+  ],
+  "CT23105": [
+   "rô ziget lamemjamajamaklôrjem northaowfu ka nel ziel rôget jzhahfāwowya",
+   "I(sg.) · he(sg.)(acc.) · bail · bid(prs.pf.) · that · you(fam.sg.) · he(sg.)(dat.) · I(sg.)(acc.) · grant(prs.)"
+  ],
+  "CT23106": [
+   "jongdãth gimol thavvimna’mū veŧh’es manēnjemūzt i,",
+   "till · most · next(mod.) · sit(cv.) · deliverance · of,"
+  ],
+  "CT23119": [
+   "lomib zem pisen ni ŧhōr’en lomih ves hefak ni.",
+   "whether · they(pl.) · joy · in · live(inf.) · or · else · strife · in."
+  ],
+  "CT23124": [
+   "Palil, tondaizya Pelnayül hefarikang nelget ma,",
+   "brother, · say(pst.) · Gamelyn · dismay · you(fam.sg.)(acc.) · not,"
+  ],
+  "CT23136": [
+   "Pelnayül oich zi’i sōlumun giktenvēizya nēshem,",
+   "Gamelyn · and · he(sg.)(gen.) · man(pl.) · speak(pst.) · together,"
+  ],
+  "CT23149": [
+   "yülunget oich pisul varül’mū wÏnã ni,",
+   "wood(pl.,acc.) · and · woods · wild(mod.) · field · in,"
+  ],
+  "CT23153": [
+   "pôn lametlamthrün tūl’en zi’i yelget jemoi’en,",
+   "before · justice · come(inf.) · he(sg.)(gen.) · day(acc.) · keep(inf.),"
+  ],
+  "CT23154": [
+   "oich tondaizya zi’i pelna’mū sōlumun pônsün neget pônsün,",
+   "and · say(pst.) · he(sg.)(gen.) · young(mod.) · man(pl.) · prepare · you(pol./pl.)(acc.) · ready,"
+  ],
+  "CT23183": [
+   "lym murfēvenorsãfget grijatya oich chonche vesna jzhėr’en.",
+   "we(pl.) · guilty(acc.) · kill(fut.) · and · let(imp.) · other · go(inf.)."
+  ],
+  "CT23195": [
+   "Koim lamprodna marven ne rô i tēyōbōatya.",
+   "as · trusty · master · you(pol./pl.) · I(sg.) · of · find(fut.)."
+  ],
+  "CT23223": [
+   "jongdãth zi sãfizya rugīdizya falib nerbwāvumengur gren rēizya",
+   "till · he(sg.) · have(pst.) · inquire(pst.) · who · jury · on · be(pst.)"
+  ],
+  "CT23240": [
+   "lametlamthrün oich jongthreninjemekmarven thātusol zarnizya naor,",
+   "justice · and · sheriff · both · hang(pst.) · high,"
+  ],
+  "CT23243": [
+   "Ol zem rēizya svel harenklôr hwers zarnizya.",
+   "all · they(pl.) · be(pst.) · fast · neck · by · hang(pst.)."
+  ]
+ },
+ "workingEntries": 2623,
+ "nameRegister": 664,
+ "quantities": {
+  "ordinal": 365,
+  "fraction": 37,
+  "cardinal": 814,
+  "times": 46,
+  "fold": 5
+ },
+ "tokenColumns": [
+  "wordIndexWithinLine",
+  "spelling",
+  "lemma",
+  "partOfSpeechTag",
+  "inflectionTag",
+  "evidence",
+  "selectedSense",
+  "realization",
+  "referenceId"
+ ],
+ "scope": "Every nonblank TXT line was compared by program after native reopen. The first pass had one passage per TXT line. Changes in prose grouping are counted separately. Several tags may describe one contracted word. A null realization denotes a whole-phrase reading. An empty realization denotes grammatical absorption or a combined expression. The checks cannot certify every meaning, antecedent or literary choice. Gamelyn falls outside the aligned text. New book vocabulary is provisional.",
+ "evidence": [
+  "https://wordhoard.northwestern.edu/userman/corpora.html",
+  "https://wordhoard.northwestern.edu/userman/dev-files.html",
+  "https://www.gutenberg.org/ebooks/43097"
+ ]
+}
