@@ -3,7 +3,10 @@ import argparse
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 from tools.m0.common import load_json, write_json, file_hash
 
 MANIFEST = 'data/formatting/approved-workbench-20261023.json'
@@ -40,7 +43,16 @@ def verify(root, out, manifest_path=MANIFEST):
     source, proof = root/manifest['source']['path'], root/manifest['proof']['path']
     if file_hash(source) != manifest['source']['sha256'] or file_hash(proof) != manifest['proof']['sha256']:
         raise ValueError('APPROVED_REFERENCE_CHANGED: retain and restore the approved source/proof')
+    # Both October references were approved with the native Windows font
+    # engine. Qt cannot change engines once the test application is running.
     app = QApplication.instance() or QApplication([])
+    if os.name == 'nt' and app.platformName() == 'offscreen':
+        subprocess.run([sys.executable, '-m', 'tools.approved_baseline', '--root', str(root.resolve()),
+                        '--out', str(out.resolve()), '--manifest', str(manifest_path)],
+                       cwd=Path(__file__).resolve().parents[1],
+                       env={**os.environ, 'QT_QPA_PLATFORM': 'windows'},
+                       check=True, stdout=subprocess.DEVNULL, timeout=120)
+        return load_json(out/'verification.json')
     session = ReliabilitySession(root, source_fonts=False, recovery=False)
     try:
         session.open(source)
@@ -68,6 +80,8 @@ def verify(root, out, manifest_path=MANIFEST):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path, default=MANIFEST)
     args = parser.parse_args()
-    print(json.dumps(verify(Path(__file__).resolve().parents[1], args.out), indent=2))
+    print(json.dumps(verify(args.root, args.out, args.manifest), indent=2))
