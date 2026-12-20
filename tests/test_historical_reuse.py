@@ -79,8 +79,11 @@ class HistoricalReuseTests(unittest.TestCase):
             changed['paint'] = {'color': 'different'}
             with self.assertRaisesRegex(ValueError, 'FORMAT_MISMATCH'):
                 reusable_spreads(path, 'template', engine, changed)
-            with self.assertRaisesRegex(ValueError, 'PROOF_HASH_MISMATCH'):
+            # A different template requires remeasurement. A changed manuscript
+            # invalidates the proof even when the template also changed.
+            with self.assertRaisesRegex(ValueError, '^REUSE_ENGINE_MISMATCH$'):
                 reusable_spreads(path, 'different-template', engine, state)
             path.write_text(path.read_text() + ' ', encoding='utf8')
-            with self.assertRaisesRegex(ValueError, 'PROOF_HASH_MISMATCH'):
-                reusable_spreads(path, 'template', engine, state)
+            for template in ('template', 'different-template'):
+                with self.subTest(template=template), self.assertRaisesRegex(ValueError, '^REUSE_PROOF_HASH_MISMATCH$'):
+                    reusable_spreads(path, template, engine, state)
