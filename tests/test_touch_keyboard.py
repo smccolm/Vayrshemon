@@ -8,9 +8,10 @@ import unittest
 from unittest.mock import patch
 
 from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QRect, Qt
-from PySide6.QtGui import QFontDatabase, QGuiApplication, QTextCursor
+from PySide6.QtGui import QGuiApplication, QTextCursor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
+from tools.test_workspace import desktop_ui_font
 from vayrshemon import reading
 from vayrshemon.file_api import FileAPI, FileSession
 from vayrshemon.file_window import FileWindow
@@ -73,14 +74,7 @@ class KeyMappingTests(unittest.TestCase):
 class KeyboardWindowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Windows offscreen Qt lacks desktop fonts. Register the UI face only
-        # while these windows exist so discovery cannot change other layouts.
-        if APP.platformName() == 'offscreen' and 'Segoe UI' not in QFontDatabase.families():
-            ui_font = Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts/segoeui.ttf'
-            if ui_font.is_file():
-                font_id = QFontDatabase.addApplicationFont(str(ui_font))
-                if font_id != -1:
-                    cls.addClassCleanup(QFontDatabase.removeApplicationFont, font_id)
+        cls.enterClassContext(desktop_ui_font())
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QCoreApplication,QEvent
 from PySide6.QtTest import QTest
 from tools.m0.common import load_json,write_json
+from tools.test_workspace import desktop_ui_font
 from vayrshemon.forge import ForgeProject,empty_snapshot,digest
 from vayrshemon.forge_api import ForgeSession,ForgeAPI
 from vayrshemon.forge_window import ForgeWindow
@@ -154,7 +155,9 @@ print(json.dumps(v))
         from vayrshemon.forge_archive import archive_snapshot,proposal
         from vayrshemon.forge_runner import run,presentation
         snapshot=proposal(archive_snapshot(ROOT),ROOT);self.p.replace_draft(snapshot,0);version=self.p.commit('Draft 0.1',1)['head']
-        report=run(ROOT,self.p,version,snapshot['tests'][0]['id'],self.work/'run')
+        # The approved English frame was measured in the Windows UI font.
+        with desktop_ui_font():
+            report=run(ROOT,self.p,version,snapshot['tests'][0]['id'],self.work/'run')
         self.assertEqual(report['status'],'Needs review',report);self.assertEqual(report['checks'][2]['count'],0)
         actual=load_json(report['document'])['state'];baseline=load_json(ROOT/'.local/baselines/visual.workbench.2026-10-23/approved.vay.json')['state']
         self.assertNotEqual(actual['documentId'],baseline['documentId']);self.assertEqual(presentation(actual),presentation(baseline))

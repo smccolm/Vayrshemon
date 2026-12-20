@@ -1,5 +1,6 @@
 """Disposable test roots with inherited Windows workspace permissions."""
 from contextlib import contextmanager
+import os
 from pathlib import Path
 import shutil
 import uuid
@@ -33,3 +34,23 @@ def workbench_workspace():
         shutil.copytree(ROOT / "data", folder / "data",
                         ignore=shutil.ignore_patterns("language", "__pycache__"))
         yield folder
+
+
+@contextmanager
+def desktop_ui_font():
+    """Expose the Windows UI face to offscreen Qt only for the test using it."""
+    from PySide6.QtGui import QFontDatabase, QGuiApplication
+
+    font_id = -1
+    if (os.name == 'nt' and QGuiApplication.platformName() == 'offscreen'
+            and 'Segoe UI' not in QFontDatabase.families()):
+        path = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeui.ttf'
+        if path.is_file():
+            font_id = QFontDatabase.addApplicationFont(str(path))
+            if font_id == -1:
+                raise RuntimeError(f'Could not load the desktop UI font from {path}')
+    try:
+        yield
+    finally:
+        if font_id != -1:
+            QFontDatabase.removeApplicationFont(font_id)
