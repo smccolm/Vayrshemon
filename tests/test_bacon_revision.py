@@ -5,7 +5,7 @@ import json
 import unittest
 
 from tools.bacon_register import WORK, SW, PACKAGE, read, load_into, sha
-from tools.bacon_proof import source_check
+from tools.bacon_files import HASH, SOURCE
 from tools.editorial_language import load_current
 from tools.translation_policy import check_display, check_name, display, validate_edition
 from tools.unta_language import quantity, semantic_key
@@ -28,8 +28,16 @@ class RevisionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check_display({col: bad})
 
-    def test_coverage(self):
+    @unittest.skipUnless(SOURCE.is_file(), "Original Bacon transcription is local to the author")
+    def test_original_source_offsets(self):
+        from tools.bacon_proof import source_check
         self.assertEqual(82325, source_check(self.ledger))
+
+    def test_coverage(self):
+        report = read(WORK / "completion-report.json")
+        self.assertEqual(report["sourceSha256"], HASH)
+        self.assertEqual(report["ledgerSha256"], sha(WORK / "ledger.json.gz"))
+        self.assertEqual(sum(len(row["source"].split()) for row in self.ledger), 82325)
         self.assertEqual(len(self.units), 3508)
         self.assertNotIn("0011.001", self.units)
         counts = validate_edition(self.ledger, self.lex)

@@ -4,8 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
 import gzip, json, re, sys
-from tools.bacon_source import BOOK, WORK, ROOT, CACHE, HASH, table, TITLE
-from tools.bacon_literary import read
+from tools.bacon_files import BOOK, WORK, ROOT, CACHE, HASH, TITLE, read
 from tools.galileo_working import save
 
 SAVES = BOOK.parent
@@ -28,7 +27,7 @@ def load_into(language, package=PACKAGE):
     supply = package / "witness-vocabulary.json.gz"
     if supply.exists():
         auxiliary.update(read(supply))
-    chart = read(ROOT / "Saves/Archive/Shakespeare Project 0.13/Language/orthography.json")["romanBySlot"]
+    chart = read(ROOT / "data/language/archaic-kjv-285/orthography.json")["romanBySlot"]
     # The historical 0.13 language has two fewer chart slots. Extend this instance only.
     for c in ("Õ", "Ô"):
         language.roman.setdefault(c, chart[c])
@@ -61,6 +60,7 @@ def load_into(language, package=PACKAGE):
 
 
 def entry_data(path):
+    from tools.bacon_source import table
     from tools.bacon_working import language
     from tools.dictionary_rows import collate
     from tools.translation_policy import validate_edition

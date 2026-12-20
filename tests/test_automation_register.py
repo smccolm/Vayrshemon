@@ -51,14 +51,22 @@ class AutomationTests(unittest.TestCase):
             self.assertEqual(expected, self.lang.reading(self.lang.word(how)[0]))
 
     def test_register_and_grammar(self):
-        from tools.comprehensive_grammar import WORK, grammar_source
-        from tools.dictionary_lexicon import language_set
         package = REGISTER.parent
         meta = read(package / "manifest.json")
         for file, digest in meta["files"].items():
             self.assertEqual(sha(package/file), digest)
         self.assertEqual(read(package/"grammar.json")["rules"].keys(),self.entries.keys())
+        self.check_grammar(self.lang)
+
+    @unittest.skipUnless((ROOT / 'Saves/Archive/Shakespeare Project 0.13/Language').is_dir(),
+                         'Rebuilding the dictionary requires the local Shakespeare archive')
+    def test_rebuilt_dictionary_grammar(self):
+        from tools.dictionary_lexicon import language_set
         common, _ = language_set()
+        self.check_grammar(common)
+
+    def check_grammar(self, common):
+        from tools.comprehensive_grammar import WORK, grammar_source
         lines = grammar_source()
         for line in (WORK/"automation-index.txt").read_text("utf8").splitlines():
             _, key, anchor = line.split(" | ")

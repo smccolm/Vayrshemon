@@ -1,20 +1,13 @@
 """Resume source-independent readings and compare each against the original in context."""
 
-import json, gzip, re, time, sys
+import json, re, time, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.request import Request, build_opener, ProxyHandler
-from tools.bacon_source import CACHE, BOOK, ROOT, WORK
+from tools.bacon_files import CACHE, BOOK, ROOT, WORK, read
 from tools.galileo_review import TAGS, LOCAL, digest
 
 ARCHIVE = ROOT / "Saves/Archive/Previous editions/Before Bacon literary review" / BOOK.name
 OLD = ARCHIVE / "Working"
-
-
-def read(path):
-    if path.suffix == ".gz":
-        with gzip.open(path, "rt", encoding="utf8") as f:
-            return json.load(f)
-    return json.loads(path.read_bytes())
 
 
 def old():

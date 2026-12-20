@@ -2,17 +2,10 @@
 
 from hashlib import sha256
 from functools import lru_cache
-from pathlib import Path
 import json, re, gzip
+from tools.bacon_files import BOOK, WORK, ROOT, CACHE, SOURCE, HASH, TITLE
 from tools.galileo_source import SPELLING, vocabulary, parser
 
-ROOT = Path(__file__).resolve().parents[1]
-TITLE = "The Advancement of Learning"
-BOOK = ROOT / "Saves" / (TITLE + " - Four-Column Progressive Edition")
-WORK = BOOK / "Working"
-CACHE = ROOT / ".local/bacon"
-SOURCE = ROOT / "Inputs/Sources" / ("Francis Bacon - " + TITLE + ".txt")
-HASH = "755a5a421bd6f270165f8ecb34895d36a83c51e5939034a77c79d097c95b0985"
 assert sha256(SOURCE.read_bytes()).hexdigest() == HASH
 LINES = {i: t for i, t in enumerate(SOURCE.read_text("utf-8-sig").splitlines(), 1) if t.strip()}
 CACHE.mkdir(exist_ok=True, parents=True)

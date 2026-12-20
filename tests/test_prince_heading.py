@@ -1,14 +1,24 @@
 """The Valentino title must retain its whole action and all named victims."""
 from copy import deepcopy
+import json
 import unittest
 
-from tools.prince_working import compile_opening, join_alignment_groups, lexical_distinctions, PARENT
-from tools.editorial_language import EditorialLanguage
+from tools.prince_working import compile_opening, join_alignment_groups, lexical_distinctions, PARENT, SOURCE, WORK
+from tools.editorial_language import EditorialLanguage, ROOT
 
 
 class PrinceHeadingTests(unittest.TestCase):
+    def test_published_headings_and_distinct_verbs(self):
+        ledger = json.loads((WORK / 'ledger.json').read_bytes())
+        self.check_headings(ledger, ROOT / 'data/language/later-dramatic-0.13')
+
+    @unittest.skipUnless(SOURCE.is_file() and (PARENT / 'Language').is_dir(),
+                         'Recompilation requires the local Marriott text and Shakespeare archive')
     def test_complete_source_heading_and_distinct_verbs(self):
-        ledger, additions = compile_opening()
+        ledger, _ = compile_opening()
+        self.check_headings(ledger, PARENT / 'Language')
+
+    def check_headings(self, ledger, language_path):
         headings = [u for u in ledger['units'] if 'mergedUnitIds' in u]
         self.assertEqual(len(headings), 2)
         self.assertEqual(headings[0]['source'], headings[1]['source'])
@@ -25,7 +35,7 @@ class PrinceHeadingTests(unittest.TestCase):
                 self.assertIn(token, h['analysis'])
             self.assertIn('murder(pst.)', h['gloss'])
             self.assertIn('adopt(pass.,mod.)', h['gloss'])
-        language = EditorialLanguage(PARENT/'Language')
+        language = EditorialLanguage(language_path)
         original = deepcopy(language.lexicon)
         words, glosses = lexical_distinctions(language)
         self.assertEqual(language.lexicon, original)
