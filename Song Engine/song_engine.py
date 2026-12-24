@@ -7,6 +7,8 @@ sys.path.insert(0,str(BASE/'Source'))
 import library as lib
 from acoustics import probe
 
+MOVEMENTS={'stars':1,'loom':2,'snow':3,'honey':5,'echo':6,'rain':8,'reeds':9}
+
 def inputs(root,cfg):
     songs=[]
     for take in cfg['takes']:
@@ -18,12 +20,20 @@ def inputs(root,cfg):
 
 def prepare(cfg,take,data,original,work):
     import acoustics,render
+    movement=take.get('movement','sunset')
+    if movement!='sunset' and movement not in MOVEMENTS:
+        raise ValueError('Unknown movement: '+str(movement))
     i=take.get('palette',0)
     if i not in (0,1):raise ValueError('Use palette 0 or 1')
+    if movement!='sunset':i=0
     length=acoustics.analyse(original,i,work)
     meta={k:cfg[k] for k in ('title','scriptTitle','artist','language','subtitle') if k in cfg}
     song=dict(title=cfg['title']+' '+take['id'],roman=take['id'],length=length,design=meta,
               audioHash=lib.sha(original),rows=data['rows'],pages=data['pages'],outro=take.get('outro',length))
+    if movement!='sunset':
+        song.update(visual=MOVEMENTS[movement],movement=movement)
+        meta.setdefault('scriptTitle','')
+        meta.setdefault('subtitle','')
     if 'uid' in data:song['uid']=data['uid']
     if 'length' in data and abs(length-data['length'])>.002:raise ValueError('Transcript duration mismatch')
     if set(meta.get('scriptTitle',''))-render.glyphs:raise ValueError('Check scriptTitle against Thimfora 79')
@@ -73,7 +83,12 @@ def build(config,dest,separate):
                 if take.get(k):take[k]=str(root/take[k])
             song=prepare(cfg,take,rows,original,work)
             movie=stage/(cfg['fileTitle']+' '+ident+'.mp4')
-            film=Film(take.get('palette',0),song,work)
+            if 'visual' in song:
+                sys.path.insert(0,str(BASE/'Seven'))
+                from film import Film as MovementFilm
+                film=MovementFilm(ident,song,work,original)
+            else:
+                film=Film(take.get('palette',0),song,work)
             encode(film,original,movie,work)
             errors=inspect_film(song,movie,original,stage/'Source'/f'checks-{i}.json',i,movie.name)
             if errors:raise ValueError('Highlight mismatch '+str(errors[:3]))
@@ -85,6 +100,13 @@ def build(config,dest,separate):
         check(stage)
         stage.rename(dest)
     print('Open',dest/'Song Engine.html')
+
+def check_card(root,s):
+    movie=root/s['movie']
+    raw=sp.check_output(['ffmpeg','-v','error','-i',str(movie),'-an','-vf',f"select=eq(n\\,{s['cardFrame']})",
+                         '-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'])
+    with Image.open(root/s['files']['card'])as img:
+        assert img.size==(1920,1080) and img.convert('RGB').tobytes()==raw,'Card differs from selected frame'
 
 def check(root):
     js=(root/'Performances/cues.js').read_text(encoding='utf8')
@@ -114,10 +136,9 @@ def check(root):
             points=s.get('measurements',{}).get('hookAnchors',[])if k=='hooks'else [a for a,*_ in s.get(k,[])]
             assert all(0<=a<s['length']for a in points)
         assert (root/s['files']['sheet']).read_text(encoding='utf-8-sig').count('\n')==len(s['rows'])+1
-        raw=sp.check_output(['ffmpeg','-v','error','-i',str(movie),'-an','-vf',f"select=eq(n\\,{s['cardFrame']})",
-                             '-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'])
-        with Image.open(root/s['files']['card'])as img:
-            assert img.size==(1920,1080) and img.convert('RGB').tobytes()==raw,'Card differs from selected frame'
+        check_card(root,s)
+        from verify import check_opening
+        check_opening(movie,source)
         bars=0
         if 'score'in s:
             m=s['score']
@@ -129,6 +150,10 @@ def check(root):
             assert len(m['counts'])==bars==len(m['bars'])-1
             assert sum(m['counts'])+1==len(m['beats']) and abs(m['bars'][-1]-s['length'])<.002
         print(s['title'],len(s['rows']),'lines,',count,'cues,',bars,'measures, frame',s['cardFrame'],'matched')
+    if (root/'Performances/catalog.js').exists():files.add('Performances/catalog.js')
+    if root==BASE:
+        import collection
+        collection.check(root,files,check_card)
     for f in files:
         path=(root/f).resolve()
         assert path.is_relative_to(root) and path.is_file() and path.stat().st_size>0,path
@@ -144,6 +169,7 @@ def main():
     subs=parser.add_subparsers(dest='command',required=True)
     c=subs.add_parser('check',help='Verify player assets, cards and film receipts')
     c.add_argument('folder',type=Path,nargs='?',default=BASE)
+    subs.add_parser('catalog',help='Refresh the song selector from reviewed releases')
     subs.add_parser('refresh',help='Rebuild player assets from the reviewed films and scores')
     b=subs.add_parser('build',help='Render a project into a fresh folder')
     b.add_argument('project',type=Path);b.add_argument('--output',type=Path,required=True)
@@ -153,9 +179,13 @@ def main():
     args=parser.parse_args()
     if args.command=='build':build(args.project.resolve(),args.output.resolve(),args.separate)
     if args.command=='check':check(args.folder.resolve())
-    if args.command=='refresh':
-        cfg=lib.project(BASE/'Song.json')
-        lib.publish(BASE,BASE,cfg,inputs(BASE,cfg));check(BASE)
+    if args.command in ('refresh','catalog'):
+        import collection
+        if args.command=='refresh':
+            cfg=lib.project(BASE/'Song.json')
+            lib.publish(BASE,BASE,cfg,inputs(BASE,cfg))
+        collection.refresh(BASE)
+        check(BASE)
     if args.command=='pack':
         root=args.folder.resolve();files=check(root)
         with zipfile.ZipFile(args.zip,'x',compression=zipfile.ZIP_STORED)as out:

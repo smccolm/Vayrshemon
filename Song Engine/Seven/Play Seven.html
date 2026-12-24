@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naraphim · Seven performances</title>
+<style>
+:root{color-scheme:dark;--sky:#0a1221;--dim:#93a6b9;--line:#263246;--tone:#86ccff}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:#faf4e7;font:16px/1.4 Georgia,serif}
+body>div{max-width:1670px;margin:auto;padding:0 3vw 50px}
+h1,h2,p{margin:0;font-weight:400}header,header>div,.bar,.choices,.line,.bar div,.links{display:flex;align-items:center}
+header,.bar{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:26px 0 24px}header>div{gap:16px}h1{font-size:clamp(27px,2.5vw,39px)}
+h2{font-size:25px}svg{color:var(--tone)}small,a,time,aside p,.links,legend,input,footer,header p{font:14px/1.5 "Segoe UI",sans-serif}
+header p,aside p{font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.2em;color:var(--dim)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,23vw,350px);gap:24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#050c18;object-fit:contain;box-shadow:0 14px 35px #0003}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;text-align:left}
+aside p{margin:0 0 10px}
+.choices{gap:14px;padding:10px 6px;border-top:1px solid var(--line);width:100%;position:relative}
+.choices:last-child{border-bottom:1px solid var(--line)}
+.choices[aria-current=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--t) 14%,transparent),transparent);box-shadow:inset 2px 0 var(--t)}
+.choices span{display:block;font-size:clamp(17px,1.32vw,21px);line-height:1.25}
+.choices small{display:block;color:var(--t);font-size:13px;margin-top:3px}
+.choices i{height:48px;flex:0 0 48px;background-size:317% auto;background-position:13.5% 86%;border-radius:50%;margin-left:5px}
+.choices time{margin-left:auto}time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.bar{padding:20px 0}.bar div,.links{gap:16px;flex-wrap:wrap}.links a{color:var(--tone);text-underline-offset:4px;text-decoration-color:#ffffff47}
+a:hover,.line:hover,.choices:hover,button:focus-visible{color:white;background:#ffffff0b}.links a:hover{text-decoration-color:currentColor}
+input{font-size:15px;padding:7px 12px;background:#101c30;border:1px solid #384862;border-radius:4px;width:min(75vw,245px)}
+.line{gap:18px;padding:10px 6px;width:100%;border-top:1px solid var(--line);font-size:17px}
+.line span{flex:1}.line span:last-child{font-style:italic;color:#bbc8d7}.line[aria-current=true]{color:var(--tone);background:#ffffff09}
+.line time{min-width:42px}footer{color:var(--dim);margin:28px 0 0}#error{color:#ffb7af}
+@media(max-width:1000px){main{grid-template-columns:1fr;gap:14px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.choices i{height:38px;flex-basis:38px}aside p{margin-top:6px}.choices{padding:8px 4px}.choices time{display:none}header{padding:16px 0}header p{font-size:10px}.line{gap:9px;font-size:15px}}
+@media(max-width:560px){.choices i{display:none}.choices{gap:4px;padding-left:9px}.choices span{font-size:15px}.choices small{font-size:12px}header p{display:none}.bar{padding:14px 0}.bar div,.links{gap:12px}.bar h2{font-size:21px}.line time{min-width:30px}}
+</style>
+</head>
+<body>
+<div>
+<header><div><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor"/><path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z" fill="currentColor"/><circle cx="24" cy="24" r="4" fill="#0a1221"/></svg><h1>Naraphim</h1></div><p>Vayrshemon &nbsp; / &nbsp; Song Engine</p></header>
+<main>
+<section><video id="v" playsinline controls preload="metadata"></video><p role="alert" id="error"></p>
+<div class="bar"><h2 id="title"></h2><div class="links"><a id="mp4">Film</a><a id="card">Video card</a><a id="sheet" download>Timed lyrics</a><a id="cc" download>Subtitles</a></div></div></section>
+<aside><p>Seven performances</p><nav aria-label="Choose a song"></nav></aside>
+</main>
+<section>
+<div class="bar"><div><h2>Jump to a line</h2><small id="count"></small></div><input type="search" aria-label="Search sung lines" placeholder="Find a word or meaning"></div>
+<div id="cue"></div>
+</section>
+<footer>Each line plays from its first syllable with a short lead-in. The next film starts automatically. Click the waveform or sonogram to seek.</footer>
+</div>
+<script src="tracks.js"></script>
+<script>
+const get=id=>document.getElementById(id),v=get('v'),list=document.querySelector('nav'),search=document.querySelector('input');
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase();
+const folder=t=>'Performances/'+t.id+'/';
+let index=0;
+function choose(i,start=true){
+ index=i;const t=tracks[i],path=folder(t);
+ document.documentElement.style.setProperty('--tone',t.color);
+ document.title=t.title+' · Naraphim';get('title').textContent=t.english;
+ get('mp4').href=t.video;get('card').href=path+'card.png';get('sheet').href=path+'lyrics.tsv';get('cc').href=path+'lyrics.vtt';
+ get('error').textContent='';v.poster=get('card').href;v.src=t.video;
+ [...list.children].forEach((el,j)=>el.setAttribute('aria-current',i===j));
+ search.value='';lines();if(start)play();
+}
+function play(){v.play().catch(err=>{if(err.name==='NotAllowedError')get('error').textContent='Press play to continue.'})}
+function lines(){
+ const query=norm(search.value.trim());const box=get('cue');box.replaceChildren();
+ tracks[index].rows.forEach(([a,b,reading,meaning])=>{
+  if(!norm(reading+' '+meaning).includes(query))return;
+  const el=document.createElement('button');el.className='line';
+  el.innerHTML='<time></time><span></span><span></span>';el.children[0].textContent=clock(a);
+  el.children[1].textContent=reading;el.children[2].textContent=meaning;
+  el.onclick=()=>{v.currentTime=Math.max(0,a-.35);play();v.scrollIntoView({block:'nearest'})};
+  el.a=a;el.b=b;box.append(el);
+ });
+ get('count').textContent=box.children.length+' of '+tracks[index].rows.length;
+ mark();
+}
+function mark(){
+ for(const el of get('cue').children)el.setAttribute('aria-current',el.a<=v.currentTime&&v.currentTime<el.b)
+}
+tracks.forEach((t,i)=>{
+ const el=document.createElement('button');el.className='choices';el.style.setProperty('--t',t.color);
+ el.innerHTML='<i></i><span></span><time></time>';el.children[0].style.backgroundImage='url('+folder(t)+'card.png)';
+ el.children[1].textContent=t.title;let sub=document.createElement('small');sub.textContent=t.theme;el.children[1].append(sub);
+ el.children[2].textContent=clock(t.seconds);el.onclick=()=>choose(i);list.append(el);
+});
+v.addEventListener('ended',()=>{if(index+1<tracks.length)choose(index+1)});
+v.addEventListener('error',()=>get('error').textContent='The video could not open. Keep the MP4 files in the Song Engine folder beside Seven.');
+v.addEventListener('playing',()=>get('error').textContent='');
+v.addEventListener('timeupdate',mark);
+v.addEventListener('click',event=>{
+ const rect=v.getBoundingClientRect(),W=Math.min(rect.width,rect.height*16/9),H=W*9/16;
+ const y=(event.clientY-rect.top-(rect.height-H)/2)*1080/H;
+ if(y<78||y>443)return;
+ event.preventDefault();v.currentTime=tracks[index].seconds*Math.max(0,Math.min(1,((event.clientX-rect.left-(rect.width-W)/2)*1920/W-48)/1823));
+});
+search.oninput=lines;choose(0,false);
+</script>
+</body></html>

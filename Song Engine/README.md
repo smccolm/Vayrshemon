@@ -1,6 +1,8 @@
 # Song Engine
 
-[Open the player](Song%20Engine.html) in a browser that plays H.264 and AAC. The two performances of *Palila fāwe* run locally. No server, sign-in or build is needed for playback.
+[Open the player](Song%20Engine.html) in a browser that plays H.264 and AAC. Use **Choose a song** below the film for nine songs and ten performances. *Palila fāwe* has two takes, scores and separate audio layers. *Rô’nabūor* and the [seven December films](Seven/Play%20Seven.html) share the same four-column player, word seeking, loops and listening drawer. The seven-film playlist still advances automatically. Playback runs locally with no server. A Git checkout needs the actual Git LFS films.
+
+All ten films keep their original filenames. [Collection checks](Source/Collection%20checks.json) records the 23 December 2026 review. [Listening notes](Seven/Listening%20notes.md) explain the distinctions between written lyrics and sung repeats, echoes and vocalisations.
 
 ## Try the same phrase three ways
 
@@ -27,17 +29,40 @@ Run these commands from this folder with normal Python assertions enabled. Playb
 
 ```powershell
 python song_engine.py check
+python song_engine.py catalog
 python song_engine.py refresh
 python song_engine.py build Song.json --output "../.local/Palila proof"
 python song_engine.py pack "../.local/Palila offline.zip"
 ```
 
 - **check** verifies the approved film hashes, decoded card pixels, duration, layers, cue data, full score coverage and local links. On this master it runs the Node control tests. Use `python Source/verify.py` for a fresh decode of the two master films. The browser test in `Source/test_browser.py` uses Chrome in a temporary profile and Python websocket-client.
+- **catalog** regenerates the main song selector from the approved transcripts, submitted lyrics, style prompts and timed sheets. It checks the main player and the separate seven-film playlist.
 - **refresh** rebuilds the offline indexes, notation images, audition audio, subtitles, sheets and generated cards from the existing edition. Use it when changing the player or supporting material. Changing sung content or layout requires rendering a new film.
 - **build** renders into a fresh directory. It measures the stereo mix, builds the tracker and lyric frames, checks decoded audio and highlights, and assembles a self-contained player. The output appears after validation. Add `--separate` to derive both audio layers when neither is supplied. It reuses the existing local UVR model. Without layers, the player offers only the available audio choices.
-- **pack** takes the verified playback assets only. Add `--folder "path to edition"` for another build. Extract the ZIP together before opening the HTML. The production sources, caches and archive stay outside the listening copy.
+- **pack** takes the verified playback assets only. Add `--folder "path to edition"` for another build. Extract the ZIP together before opening the HTML. The repository player includes the ten current films. A standalone build carries only its own takes. Production sources, caches and archives stay outside the listening copy.
 
 Rendering uses the local Windows fonts, Thimfora 79, FFmpeg and FFprobe, CUDA 12 NVRTC and NVENC, Python with NumPy, SciPy, fontTools, Pillow and OpenCV. This installation uses the RTX 4090. Set `NVRTC_BIN` if the compiler libraries move. Score following uses PyMuPDF with the prepared LilyPond vocal layout. MIDI audition uses mido from the score environment. [Rendering notes](Source/Rendering%20notes.md) cover the original pair and shader geometry.
+
+## Choosing a movement
+
+Set `movement` on the take. The visual follows the actual recording, so different takes retain different clocks. The [snowflake example](Seven/Ice.json) builds from the reviewed *Kül, āele* recording and word times.
+
+```powershell
+python song_engine.py build Seven/Ice.json --output "../.local/Ice proof"
+```
+
+| Movement | What the listener sees |
+|---|---|
+| `sunset` (default) | Sun, water, moving reflections and gulls. Choose palette 0 or 1. |
+| `stars` | Ten projected star figures above a measured horizon. The free star rises to Polaris. |
+| `loom` | Threads cross at the moving shuttle. |
+| `snow` | Six-fold crystals branch from peaks in the audio. Light passes through the tips. |
+| `honey` | Gold curves and a honeycomb spectrum. |
+| `echo` | Left and right channel envelopes face each other across the spectrum. |
+| `rain` | Drops and ripples follow the attacks. |
+| `reeds` | Tuned pipes light along the time axis. |
+
+The custom lunar presentation for [My Sky](My%20Sky/Listening%20notes.md) has its own production script. See [Rendering notes](Source/Rendering%20notes.md) for the opening regression and visual tests.
 
 ## A new song
 
@@ -80,4 +105,4 @@ Use the script font’s character mapping for `scriptTitle` and column one. A sh
 
 ## Where the approach came from
 
-Reviewed 16 December 2026 in Whitehorse. The [three recording study](../Special%20Projects/Three%20Suno%20recordings/Listening%20guide.html) supplies the voice, choir and pickup examples. The [two-take study](../Special%20Projects/Palila%20fawe/Listening%20study/Listening%20notes.md) connects the seven idioms, written prompts and actual performance. Use the player’s **Songwriting lessons** to hear the examples. The [original ledger](../Special%20Projects/Palila%20fawe/Song%20ledger.json) preserves the written forms. [Take I checks](Source/checks-0.json) and [Take II checks](Source/checks-1.json) document the released films. The [integration checks](Source/Integration%20checks.json) record the matching render hashes, browser tests and 106 offline files.
+Reviewed 16 December 2026 in Whitehorse. The [three recording study](../Special%20Projects/Three%20Suno%20recordings/Listening%20guide.html) supplies the voice, choir and pickup examples. The [two-take study](../Special%20Projects/Palila%20fawe/Listening%20study/Listening%20notes.md) connects the seven idioms, written prompts and actual performance. Use the player’s **Songwriting lessons** to hear the examples. The [original ledger](../Special%20Projects/Palila%20fawe/Song%20ledger.json) preserves the written forms. [Take I checks](Source/checks-0.json) and [Take II checks](Source/checks-1.json) document the released films. The [16 December integration checks](Source/Integration%20checks.json) record the matching render hashes, browser tests and 106 offline files.

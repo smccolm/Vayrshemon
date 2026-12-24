@@ -1,0 +1,125 @@
+{
+  "review": "2026-12-23",
+  "songs": 9,
+  "performances": 10,
+  "offlineFiles": 143,
+  "counts": {
+    "lines": 548,
+    "cues": 1414,
+    "columnChecks": 59920,
+    "audioWindows": 525
+  },
+  "tests": [
+    "Verified all ten MP4 hashes, original mixes, decoded card pixels and opening handoffs.",
+    "Checked 5656 clickable word rectangles in the four columns.",
+    "Played all ten in the browser and checked seeking and live highlighting.",
+    "Built the standalone Seven/Ice.json edition and matched both streams.",
+    "Read the offline ZIP and verified its CRCs."
+  ],
+  "ice": {
+    "video": "02d97e79b525ce3011e2281d5b60edee50df60ed2d2669766cd4a4ff86477b30",
+    "audio": "fb6e1ee2678e2cbba2ec1d39b2823dad297c2663d2a72c8584fbbd6fa47eb5c4"
+  },
+  "movies": [
+    {
+      "file": "Palila Fāwe I.mp4",
+      "report": "Source/checks-0.json",
+      "sha256": "94ca98997a21cfbcab3cdde4ec98411be62017f24d539724e9daad157795eadc",
+      "lines": 108,
+      "cues": 277,
+      "columnChecks": 10592,
+      "audioWindows": 83
+    },
+    {
+      "file": "Palila Fāwe II.mp4",
+      "report": "Source/checks-1.json",
+      "sha256": "9c9924cbf296269374c799070083685dd26b528aabbe5b7bb72fdc84cba138d7",
+      "lines": 92,
+      "cues": 250,
+      "columnChecks": 8368,
+      "audioWindows": 69
+    },
+    {
+      "file": "Naraphim - Rô’nabūor.mp4",
+      "report": "My Sky/Film checks.json",
+      "sha256": "aa9f4ee7274db523b4e20546c4350c07742aa338c5d442151671efea4222e971",
+      "lines": 42,
+      "cues": 119,
+      "columnChecks": 5508,
+      "audioWindows": 44
+    },
+    {
+      "file": "Naraphim - Selin, hwōshe.mp4",
+      "report": "Seven/Performances/09/check.json",
+      "sha256": "9eed4ee273448f61c21a90158d648e7ac34e5fc059ae7824e56fc4b8bad27a9e",
+      "lines": 51,
+      "cues": 145,
+      "columnChecks": 6552,
+      "audioWindows": 51
+    },
+    {
+      "file": "Naraphim - Rô’yelfal.mp4",
+      "report": "Seven/Performances/10/check.json",
+      "sha256": "017eec74fa2cfe5f03ebe2f6dec0ab0e6ddb4d5ab2ad23b73796d6aaec4f77e4",
+      "lines": 36,
+      "cues": 71,
+      "columnChecks": 4724,
+      "audioWindows": 45
+    },
+    {
+      "file": "Naraphim - Rô’thür.mp4",
+      "report": "Seven/Performances/12/check.json",
+      "sha256": "2cc5f12ff217291cbc8a63cea1a39182b1ea631f73920d8e95a5ced9c2f0a443",
+      "lines": 51,
+      "cues": 129,
+      "columnChecks": 5112,
+      "audioWindows": 50
+    },
+    {
+      "file": "Naraphim - Kül, āele.mp4",
+      "report": "Seven/Performances/15/check.json",
+      "sha256": "a9b90295ed6f9f14ddcd465af8e26c931625ab5f0e107a8e91477a4d3e48f5e5",
+      "lines": 46,
+      "cues": 107,
+      "columnChecks": 4292,
+      "audioWindows": 43
+    },
+    {
+      "file": "Naraphim - Rô’swif.mp4",
+      "report": "Seven/Performances/16/check.json",
+      "sha256": "3f19ba6690f1154a15532dd6ae762871f1cda23a51f95afaae7c8dd0e4122cf7",
+      "lines": 44,
+      "cues": 115,
+      "columnChecks": 4752,
+      "audioWindows": 41
+    },
+    {
+      "file": "Naraphim - Tē rô’trembārun.mp4",
+      "report": "Seven/Performances/19/check.json",
+      "sha256": "c0d31a6d51c51b2069c07cbe51c306c7014f3003f680652e3dda984dc579c61e",
+      "lines": 41,
+      "cues": 99,
+      "columnChecks": 5000,
+      "audioWindows": 50
+    },
+    {
+      "file": "Naraphim - Merjong ni merjong.mp4",
+      "report": "Seven/Performances/20/check.json",
+      "sha256": "e9c6b237662e1fab3f97f951f79cae88d354ded4807ccf74864c9b8a7ac0e7f2",
+      "lines": 37,
+      "cues": 102,
+      "columnChecks": 5020,
+      "audioWindows": 49
+    }
+  ],
+  "player": {
+    "My Sky/Play My Sky.html": "f0468e6297086f6888241e9eafb6bf8c7b2cf3ad3eb3170c86ae6ba1430c1a98",
+    "Performances/catalog.js": "0ec94ddb13cb1593391438ea35b521109b6941920faa73803367bd3efb6d7a57",
+    "Performances/cues.js": "3b2772f7bb80f00af710fe0d479843c03410773cce1ab98b4c3868c8b645c2b7",
+    "Seven/Play Seven.html": "08c558f582b9750edd14722261179489270d98f607aa5e926bc7184b051ca2cc",
+    "Seven/tracks.js": "6572ed7d18d6235ae783fa64cb920cda432cb4dcae03c70bb61389764ee282e6",
+    "Song Engine.html": "d8ad34c4cae39ccb2e29207625f16793e25da19cfcfa378a78e59e4e64b889ed",
+    "Source/controls.js": "4a29653059e544e895ab5ec84498adfc590fe7d0274d8c556acc5c367b8343ae",
+    "Source/player.css": "dfc9c1a5ea64df4b1ac2be79897a6bb543e8e2bda8c0310fc16666900116cf56"
+  }
+}

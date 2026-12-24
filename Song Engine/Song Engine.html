@@ -7,6 +7,7 @@
 <title>Song Engine</title>
 <link rel="stylesheet" href="Source/player.css">
 <script src="Performances/cues.js" defer></script>
+<script src="Performances/catalog.js" defer></script>
 <script src="Source/controls.js" defer></script>
 </head>
 <body>
@@ -53,6 +54,7 @@
 <button id="full" title="Full screen (F)">Full screen</button>
 </div>
 <div id="secondary">
+<select id="songChoice" aria-label="Choose a song" title="Choose a song" hidden></select>
 <div class="group" aria-label="Audio">
 <button id="mix" aria-pressed="true">Mix</button><button id="solo" title="Isolated voices (V)">Voices</button><button id="backing" title="Accompaniment (B)">Backing</button><button id="rehearsal" title="Synthesized playback of the seven written MIDI parts (R)">MIDI</button>
 </div>

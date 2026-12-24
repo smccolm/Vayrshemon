@@ -20,7 +20,7 @@
     }
   ],
   "file": "Naraphim - Rô’nabūor.mp4",
-  "sha256": "af6609748ec980bb9784a55a8c485d751ddac600d07719fe097cc6991ccb10a4",
+  "sha256": "aa9f4ee7274db523b4e20546c4350c07742aa338c5d442151671efea4222e971",
   "audioCheck": {
     "tests": 44,
     "worstLagSamplesAt12kHz": 0,
@@ -43,5 +43,40 @@
     "region": "y 444 through 1079",
     "meanDecodedAbsoluteDifference": 0.3335400587650188,
     "worstFrameDecodedAbsoluteDifference": 1.0578720082110413
+  },
+  "openingRepair": {
+    "previous": "af6609748ec980bb9784a55a8c485d751ddac600d07719fe097cc6991ccb10a4",
+    "frames": [
+      202,
+      203,
+      204
+    ],
+    "changedPackets": [
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224
+    ],
+    "sameAAC": "SHA256=29232dcfd6730412548b1ddbcc23245112395bb92be74609d7082ed1a83c0f0e",
+    "worstMeanDelta": 0.17432163065843623
   }
 }

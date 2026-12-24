@@ -29,6 +29,7 @@ option{padding:4px}
 .group button:only-child{border-radius:6px}
 .transport{gap:3px}
 #secondary button{font-size:13px;padding:6px 12px}
+#songChoice{min-width:9em;max-width:min(51vw,19em);text-overflow:ellipsis;color:var(--gold);font-family:Georgia,serif;font-size:16px}
 #hint{flex:1;color:#a8c7c9;text-align:center;font-size:13px}
 #alert{margin:0;color:#ffb69b}#alert:empty{display:none}
 .sr{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

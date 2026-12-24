@@ -15,3 +15,9 @@ When revisiting an ability, compare usable current methods against the same mate
 Use the original sound as the clock. Derive tempo and timings per take. Keep the four columns on a shared baseline and visible through the last vocal decay. Prepare the next line early. Preserve the moving sun, aligned reflection, waveform, log spectrum, flapping wings, matched title typography and clean full-frame card. Keep section names in navigation.
 
 Use a fresh build for a new release. Verify the decoded mix and highlights, score barlines, MIDI timing, cards and real browser playback. A detector output is a candidate reading. A passing file comparison documents consistency with that reading.
+
+## Collection and movement review
+
+The main player includes ten performances. Use `python song_engine.py catalog` after updating approved timing or listening records and `python song_engine.py check` before publication. Preserve the original paths and accented MP4 filenames. Verify each file against its own receipt in Source, My Sky or Seven/Performances. Keep rollback copies local and publish current masters with Git LFS. The four-column highlights, recorded mix, spoken or sung reading and original submission serve different purposes. Keep each with its performance.
+
+Use the per-take movement options in README. Preserve the revised six-armed snow crystals and the catalogue geometry of the ten star figures. Give the cursor one clear position across the plots. Keep it free of trailing lines and extra markers. Hold the lyric sheet once its dissolve completes, through the switch to the first lyric scene. Inspect every frame in this interval. Check the short openings of Rô’swif and Selin, hwōshe and the long opening of Kül, āele. Decode the final media, verify the card pixels and exercise switching songs and clicking real sung words. The 23 December 2026 review is in Source/Collection checks.json.

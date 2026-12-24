@@ -1,0 +1,37 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "200.800000",
+      "nb_frames": "6024"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "199.872000",
+      "nb_frames": "9370"
+    }
+  ],
+  "file": "Naraphim - Tē rô’trembārun.mp4",
+  "sha256": "c0d31a6d51c51b2069c07cbe51c306c7014f3003f680652e3dda984dc579c61e",
+  "audioCheck": {
+    "tests": 50,
+    "worstLagSamplesAt12kHz": 0,
+    "minimumCorrelation": 0.9997056722640991
+  },
+  "sampleFrames": 2008,
+  "uniqueCuesChecked": 99,
+  "columnChecks": 5000,
+  "problems": [],
+  "alignedRows": 41,
+  "minimumFullOpacityBeforeAttackSeconds": 0.456,
+  "transitions": 10,
+  "outroStart": 175.79
+}

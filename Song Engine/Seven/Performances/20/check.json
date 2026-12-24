@@ -1,0 +1,37 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "194.966667",
+      "nb_frames": "5849"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "194.040000",
+      "nb_frames": "9097"
+    }
+  ],
+  "file": "Naraphim - Merjong ni merjong.mp4",
+  "sha256": "e9c6b237662e1fab3f97f951f79cae88d354ded4807ccf74864c9b8a7ac0e7f2",
+  "audioCheck": {
+    "tests": 49,
+    "worstLagSamplesAt12kHz": 0,
+    "minimumCorrelation": 0.9998804926872253
+  },
+  "sampleFrames": 1950,
+  "uniqueCuesChecked": 102,
+  "columnChecks": 5020,
+  "problems": [],
+  "alignedRows": 37,
+  "minimumFullOpacityBeforeAttackSeconds": 0.456,
+  "transitions": 10,
+  "outroStart": 183.06
+}

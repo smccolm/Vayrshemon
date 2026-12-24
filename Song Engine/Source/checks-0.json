@@ -20,7 +20,7 @@
     }
   ],
   "file": "Palila Fāwe I.mp4",
-  "sha256": "864910414fd54f9c521d32e5f6353750f24a6ecc9d69c812b9aa1810784acd50",
+  "sha256": "94ca98997a21cfbcab3cdde4ec98411be62017f24d539724e9daad157795eadc",
   "audioCheck": {
     "tests": 83,
     "worstLagSamplesAt12kHz": 0,
@@ -33,5 +33,49 @@
   "alignedRows": 108,
   "minimumFullOpacityBeforeAttackSeconds": 0.52,
   "transitions": 26,
-  "outroStart": 332.72
+  "outroStart": 332.72,
+  "openingRepair": {
+    "previous": "864910414fd54f9c521d32e5f6353750f24a6ecc9d69c812b9aa1810784acd50",
+    "frames": [
+      329,
+      330,
+      331
+    ],
+    "changedPackets": [
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359
+    ],
+    "sameAAC": "SHA256=fb23e2b91f5d1bad73fcff4fd3f47bf7f71d020b23ea3f2a2a5af59d728fd1b4",
+    "worstMeanDelta": 0.29893679269547324
+  }
 }

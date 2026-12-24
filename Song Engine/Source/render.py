@@ -52,9 +52,9 @@ def shotlist(s):
     s['screenEnd']=math.ceil(max(s['length']+.9,release+4.65)*rate)/rate
     for q,nxt in zip(scenes,scenes[1:]+[dict(start=s['screenEnd'])]):q['end']=nxt['start']
     return scenes
-def prepare_top(i,s):
-    im=Image.new('RGB',(W,TRACK_END),navy);d=ImageDraw.Draw(im)
-    d.rectangle((0,0,W,90),fill=dark)
+def prepare_top(i,s,background=navy,header=dark):
+    im=Image.new('RGB',(W,TRACK_END),background);d=ImageDraw.Draw(im)
+    d.rectangle((0,0,W,90),fill=header)
     meta=design(s);title=meta['artist']+' - '+meta['title']
     label(d,15,51,title,fit('georgia',43,title,1605),pale,'georgia','ls')
     label(d,1755,52,'/',24,'#aec9c9','consola','ls')
@@ -122,7 +122,7 @@ def compose_cells(pg,s):
                 cells.append((rid,ids,col,txt,x,base,face,size,rect,bullet))
             yp=base+desc+6
     return cells
-def fixed_page(i,s,scene):
+def fixed_page(i,s,scene,footer=None):
     pg=s['pages'][scene['page']];nr=len(pg['rows'])
     pic=Image.new('RGB',(W,H),pale);d=ImageDraw.Draw(pic)
     d.rectangle((0,TRACK_END,W,TOP-1),fill='#cfe4dc')
@@ -132,7 +132,7 @@ def fixed_page(i,s,scene):
         label(d,xx+18,478,title,24,'#154948','seguisb','ls')
     for y in range(1,nr):
         yy=layout(nr,y)[0];d.line((48,yy,1871,yy),fill='#d3ded2',width=1)
-    d.rectangle((0,BOTTOM+5,W,1080),fill=dark)
+    d.rectangle((0,BOTTOM+5,W,1080),fill=dark if footer is None else footer)
     cells=compose_cells(pg,s)
     for rid,ids,col,txt,x,base,face,size,rect,bullet in cells:
         sung(d,x,base,txt,face,size,ink)
@@ -188,12 +188,13 @@ def events(s):
             active=tuple(k for k,(p,q) in terms.items()if p<=a<q)
             assert len(active)<=2,(active,scene)
             yield scene,active,a,b
-def make_base(i,s):
-    top=prepare_top(i,s)
+def make_base(i,s,theme=None):
+    top=theme.chart(i,s) if theme else prepare_top(i,s)
+    card,page=(theme.art,theme.page) if theme else (art,fixed_page)
     s['scenes']=shotlist(s)
     bank=[]
     for scene in s['scenes']:
-        pic,cells=(art(i,s,scene),[]) if scene['page']<0 else fixed_page(i,s,scene)
+        pic,cells=(card(i,s,scene),[]) if scene['page']<0 else page(i,s,scene)
         pic.paste(top,(0,0))
         bank.append((pic,cells))
     return bank
@@ -240,15 +241,16 @@ def dissolves(s):
     assert all(a[1]<b[0] for a,b in zip(transitions,transitions[1:]))
     return transitions
 class Film:
-    def __init__(self,i,s,work=None):
+    def __init__(self,i,s,work=None,theme=None):
         self.s=s;self.i=i
-        self.bank=make_base(i,s);self.levels=energy(i,s,work)
+        self.theme=theme
+        self.bank=make_base(i,s,theme);self.levels=energy(i,s,work)
         self.transitions=dissolves(s)
         self.images=[np.asarray(b) for b,_ in self.bank]
         self.paper=self.images[1].copy()
         self.paper[TOP:BOTTOM]=[249,245,232]
         for c in range(1,4):self.paper[TOP:BOTTOM,X+c*456:X+c*456+2]=[189,206,197]
-        self.sky=Sunset(i,s,work)
+        self.sky=(theme.tracker if theme else Sunset)(i,s,work)
         self.cacheKey=None;self.rgb=np.empty((H,W,3),np.uint8)
         self.timeline=np.array([sc['start']for sc in s['scenes']])
         self.cues=list(events(s));self.edges=np.array([q[3] for q in self.cues])
@@ -262,7 +264,10 @@ class Film:
             pic,cells=self.bank[ix]
             self.current=np.asarray(light(pic,cells,active,s['pages'][scene['page']])) if active else self.images[ix]
             self.cacheKey=j
-        np.copyto(rgb,self.current)
+        # The opening dissolve ends before the scene index changes. Keep the
+        # first sheet visible through that gap, even for a zero-length fade.
+        held=ix==0 and t>=self.transitions[0][1]
+        np.copyto(rgb,self.images[1] if held else self.current)
         for first,last,old,spans in self.transitions:
             if not first<=t<last:continue
             u=self.current if old==ix else self.images[old]
@@ -290,7 +295,8 @@ class Film:
         cv2.fillConvexPoly(rgb,np.array([[cx-10,PLOT_END-15],[cx+10,PLOT_END-15],[cx,PLOT_END+2]],'i'),(68,48,36),cv2.LINE_AA)
         cv2.fillConvexPoly(rgb,np.array([[cx-8,PLOT_END-14],[cx+8,PLOT_END-14],[cx,PLOT_END]],'i'),(255,243,178),cv2.LINE_AA)
         rgb[435:440,X:cx+1]=(241,190,116)
-        if scene['page']<0:
+        # Other movements supply their own card overlay and meter.
+        if self.theme is None and scene['page']<0:
             first,span=opening(s)
             a=1.-smooth((t-first)/max(span,.001)) if ix==0 else smooth((t-scene['start'])/1.55)
             if a>0:
@@ -303,7 +309,7 @@ class Film:
                 for j in range(30):
                     x=round(465+j*13+9*math.sin(1.1*t+j));y=round(ART_Y+524+4*math.sin(1.4*t+j*.21)+(j%5)*9)
                     cv2.line(rgb,(x,y),(x+int(a*(6+bins[j%5]*10)),y),(253,228,165),1,cv2.LINE_AA)
-        else:
+        elif self.theme is None:
             for a in range(-15,16):
                 h=round(2+17*bins[abs(a)%5]*(1-abs(a)/20));x=960+a*12
                 cv2.line(rgb,(x,1018-h),(x,1018+h),(255,205,128) if not a else (133,228,205),6,cv2.LINE_AA)

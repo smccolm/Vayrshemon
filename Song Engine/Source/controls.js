@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id), film=$('film'), voice=$('voice'), frame
 const between=(x,a,b)=>Math.max(a,Math.min(x,b));
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const pressed=(id,on)=>$(id).setAttribute('aria-pressed',String(!!on));
-let which=0,song=takes[0],speed=1,solo=false,current=-1,seq=0,repeat=null,focusLine=null,idle=0;
+const collection=[{album,takes},...catalog];
+let activeAlbum=album,versions=takes,buttons=[];
+let which=0,song=versions[0],speed=1,solo=false,current=-1,seq=0,repeat=null,focusLine=null,idle=0;
 let pending=null,playOnLoad=false;
 
 // All views use the movie clock, including irregular pickups and the silent film tail.
@@ -15,7 +17,7 @@ function at(list,t,read=x=>x){
   return a-1;
 }
 const wordText=w=>w.cols[1],starts=r=>r.a;
-const clean=str=>str.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+const clean=str=>str.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase().trim();
 const pct=f=>100*f+'%';
 let mode='Film',following=true,lines=[],wordButtons=new Map(),lastRow=null;
 let system=null,barIndex=-1,lastBeat=-1;
@@ -45,7 +47,7 @@ function playWord(row,w,looping){
 }
 function buildLyrics(){
   clearWords();wordButtons.clear();
-  setText('language',album.language);
+  setText('language',activeAlbum.language);
   lines=song.rows.map((row,index)=>{
     row.index=index;const line=make('div');line.className='line columns';
     const search=[];
@@ -173,7 +175,7 @@ function view(next){
   room.classList.toggle('reading',mode!=='Film');
   $('lyricsPane').hidden=mode!=='Lyrics';$('scorePane').hidden=mode!=='Score';
   $('hint').textContent={
-    Film:'Click a word to hear it. Shift-click to loop its line. Seek anywhere on the water.',
+    Film:'Click a word to hear it. Shift-click to loop its line. Seek on the waveform or spectrum.',
     Lyrics:'Find a line in any column. Shift-click a word to loop its line.',
     Score:'Click a bar to play it. Shift-click to repeat it. The dots follow the beat.'
   }[mode];
@@ -228,7 +230,7 @@ function buildDetails(){
   const f=song.files,m=song.measurements;
   for(const id of ['movie','sheet','subs','card','score','vocals','midi','expression','xml'])link(id,f[id]);
   link('voiceFile',f.voice);link('backingFile',f.backing);link('rehearsalFile',f.rehearsal);link('imageLink',f.card);
-  $('coverImage').src=f.card;link('record',album.notes);link('bundle',album.bundle);
+  $('coverImage').src=f.card;link('record',activeAlbum.notes);link('bundle',activeAlbum.bundle);
   const stats=[time(song.length),song.rows.length+' lines',song.rows.reduce((n,r)=>n+r.words.length,0)+' sung cues'];
   if(m)stats.push(m.integrated+' LUFS',m.lra+' LU range',m.tp+' dBTP');
   $('facts').textContent=stats.join('   ·   ');
@@ -236,11 +238,11 @@ function buildDetails(){
     const b=make('button','Refrain '+(j+1)+' · '+time(t));
     b.onclick=()=>{$('drawer').close();go(t,true)};return b;
   }));
-  for(const field of ['ideas','lessons'])listeningList(field,(album[field]||[]).map(([title,times,note])=>[
+  for(const field of ['ideas','lessons'])listeningList(field,(activeAlbum[field]||[]).map(([title,times,note])=>[
     time(times[which])+'   '+title,note,()=>go(times[which],true)
   ]));
-  listeningList('pairs',(album.pairs||[]).map(p=>[
-    p.name+'  ·  '+takes.map(s=>s.roman).join(' → ')+'  ·  '+({mix:'Mix',voice:'Voices',backing:'Backing'})[p.layer],
+  listeningList('pairs',(activeAlbum.pairs||[]).map(p=>[
+    p.name+'  ·  '+versions.map(s=>s.roman).join(' → ')+'  ·  '+({mix:'Mix',voice:'Voices',backing:'Backing'})[p.layer],
     p.listen,()=>compare(p)
   ]));
   listeningList('moments',(song.commentary||[]).map(([t,title,note])=>[time(t)+'   '+title,note,()=>go(t,true)]));
@@ -252,16 +254,26 @@ function buildDetails(){
     variants.push(b);
   }
   $('variantList').hidden=!variants.length;$('variations').replaceChildren(...variants);
-  for(const [panel,id,text] of [['canonicalPanel','canonical',album.canonical],['submittedPanel','submitted',album.source],['embeddedPanel','embedded',song.embedded],['stylePanel','styleText',album.style]]){
+  for(const [panel,id,text] of [['canonicalPanel','canonical',activeAlbum.canonical],['submittedPanel','submitted',activeAlbum.source],['embeddedPanel','embedded',song.embedded],['stylePanel','styleText',activeAlbum.style]]){
     $(panel).hidden=!text;$(id).textContent=text||'';
   }
 }
-const buttons=takes.map((s,j)=>{
-  const b=make('button',s.roman);b.title='Take '+s.roman;
-  b.onclick=()=>switchTake(j);return b;
-});
-$('takeButtons').replaceChildren(...buttons);
-$('takeButtons').hidden=buttons.length<2;
+function chooseSong(index){
+  activeAlbum=collection[index].album;
+  versions=collection[index].takes;
+  $('songChoice').selectedIndex=index;
+  buttons=versions.map((s,j)=>{
+    const b=make('button',s.roman);b.title='Take '+s.roman;
+    b.onclick=()=>switchTake(j);return b;
+  });
+  $('takeButtons').replaceChildren(...buttons);
+  $('takeButtons').hidden=buttons.length<2;
+  switchTake(0,true);
+}
+$('songChoice').replaceChildren(...collection.map(({album:a},j)=>
+  new Option(a.title+(a.subtitle?' · '+a.subtitle:''),j)));
+$('songChoice').hidden=collection.length===1;
+$('songChoice').onchange=()=>chooseSong($('songChoice').selectedIndex);
 function matchedMoment(next,sc,t){
   const row=song.rows[at(song.rows,t,starts)];
   if(!row?.key||t>=row.b||sc.page<0)return;
@@ -357,7 +369,7 @@ function loopRange(row){
 function switchTake(i,initial=false,target=null){
   if(i===which&&!initial)return;
   const wasPlaying=!film.paused||playOnLoad;
-  const next=takes[i],sc=song.scenes[sceneAt(song,position())];
+  const next=versions[i],sc=song.scenes[sceneAt(song,position())];
   const same=next.scenes.find(q=>q.name===sc.name&&q.next===sc.next);
   let dest=0;
   if(!initial){
@@ -384,7 +396,7 @@ function switchTake(i,initial=false,target=null){
   $('section').selectedIndex=sceneAt(song,dest);
   document.title=song.title+' · Song Engine';
   setLayer(layer,true);
-  film.src=song.movie;film.load();
+  film.poster=song.files.card;film.src=song.movie;film.load();
 }
 function locate(x,y,t){
   if(x>=48&&x<=1872&&y>=78&&y<444)return{seek:(x-48)/1824*song.length};
@@ -478,4 +490,4 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{
   if(mode==='Lyrics'&&following&&lastRow)centerRow(lastRow);
   if(mode==='Score'){barIndex=-1;updateScore(position())}
 }).observe(frame);
-switchTake(0,true);
+chooseSong(0);

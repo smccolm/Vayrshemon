@@ -86,6 +86,7 @@ def publish(source,dst,cfg,songs):
     perf=dst/'Performances';perf.mkdir(exist_ok=True)
     for path in ['Song Engine.html','Source/controls.js','Source/player.css']:
         copyfile(BASE/path,dst/path)
+    if dst!=BASE:tofile(perf/'catalog.js','const catalog=[];\n')
     copyfile(BASE.parent/'data/runtime-fonts/Thimfora_79.ttf',perf/'Thimfora_79.ttf')
     album={k:cfg[k] for k in ('title','language','artist','fileTitle')}
     if cfg.get('study'):

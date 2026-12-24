@@ -99,4 +99,34 @@ vm.runInContext("("+function tests(){
    film.currentTime=comparison.end;tick();assert.equal(comparison,null);assert.ok(film.paused);$('mix').click();
    console.log('Take',i+1,'passed',boxes,'word targets, sections, seeking, loop, layers, playback speed and cross-take position.');
  }
+ assert.equal(collection.length,9);
+ let targets=0;
+ $('showScore').click();$('solo').click();
+ for(let j=1;j<collection.length;j++){
+   $('songChoice').selectedIndex=j;$('songChoice').onchange();
+   assert.equal(which,0);assert.equal(song,collection[j].takes[0]);
+   assert.equal(position(),0);assert.equal(layer,'mix');assert.equal(mode==='Score',false);
+   assert.ok($('solo').hidden&&$('takeButtons').hidden&&$('showScore').hidden);
+   assert.ok($('pairsPanel').hidden&&$('ideasPanel').hidden&&$('lessonsPanel').hidden);
+   assert.equal($('submitted').textContent,activeAlbum.source);
+   assert.equal($('styleText').textContent,activeAlbum.style);
+   for(const id of ['movie','sheet','card','record'])assert.ok(fs.existsSync($(id).href),$(id).href);
+   $('showLyrics').click();
+   const first=song.rows[0],word=first.words[0];
+   $('query').value=word.cols[1];$('query').oninput();
+   assert.ok(!lines[0].hidden);
+   $('follow').click();
+   seek((word.a+word.b)/2);assert.ok(activeWords.includes(word));
+   for(const row of song.rows)for(const w of row.words)for(const [l,u,r,b] of w.boxes){
+     const hit=locate((l+r)/2,(u+b)/2,(w.a+w.b)/2);
+     assert.equal(hit?.row,row,song.title+' at '+w.a);
+     targets++;
+   }
+   loopRange(first);assert.ok(repeat);$('showFilm').click();
+ }
+ chooseSong(0);
+ assert.equal(song,takes[0]);assert.equal(repeat,null);
+ assert.ok(!$('showScore').hidden&&!$('takeButtons').hidden&&!$('solo').hidden);
+ assert.equal(targets,3548);
+ console.log('Eight additional films passed',targets,'word targets, search, song changes and layer resets.');
 }.toString()+")()",c);

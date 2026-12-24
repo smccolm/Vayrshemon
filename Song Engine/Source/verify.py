@@ -1,7 +1,7 @@
 """Inspect the encoded streams, decoded audio and all on-screen word correspondences."""
 from align import *
 from render import rate,events,tm,compose_cells,dissolves
-import subprocess as sp, hashlib, numpy as np, scipy.signal as signal
+import math, subprocess as sp, hashlib, numpy as np, scipy.signal as signal
 from PIL import Image
 def readpcm(path):
     data=sp.check_output(['ffmpeg','-v','error','-i',str(path),'-map','0:a:0','-ac','1','-ar','12000','-f','f32le','-'])
@@ -24,7 +24,22 @@ def verify(n):
     published='Palila Fāwe '+s['roman']+'.mp4'
     movie=cache/f'dusk-{n}.mp4' if '--stage' in sys.argv else engine/published
     return inspect_film(s,movie,media/f'{n}mix.mp3',here/f'checks-{n}.json',n,published)
+def check_opening(movie,s):
+    """Compare every decoded frame in the opening handoff with the first fully lit page."""
+    attack=s['pages'][0]['a']
+    if attack<=.5:return  # No opening card scene.
+    first=max(0,math.ceil((attack-.60)*rate-1e-6))
+    last=math.ceil((attack-.50)*rate-1e-6)+2
+    raw=sp.check_output(['ffmpeg','-v','error','-ss',str(first/rate),'-i',str(movie),'-an',
+        '-frames:v',str(last-first+1),'-vf','crop=1920:456:0:500,scale=320:76',
+        '-pix_fmt','gray','-f','rawvideo','-'])
+    frames=np.frombuffer(raw,np.uint8).reshape(last-first+1,76,320).astype('f')
+    changes=np.abs(frames-frames[-1]).mean(axis=(1,2))
+    if changes.max()>3:
+        raise ValueError(f'{movie.name}: opening page changed at frame {first+changes.argmax()}')
+
 def inspect_film(s,movie,original,receipt,n,published):
+    check_opening(movie,s)
     info=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,nb_frames,duration,avg_frame_rate,sample_rate,channels','-of','json',str(movie)]))
     video,track=info['streams']
     assert video['width']==1920 and video['height']==1080 and video['codec_name']=='h264'
@@ -70,7 +85,7 @@ def inspect_film(s,movie,original,receipt,n,published):
     assert min(lead)>=.199 and len(lead)==len(s['rows'])
     info.update(sampleFrames=samples,uniqueCuesChecked=len(seen),columnChecks=checks,problems=wrong,alignedRows=len(lead),minimumFullOpacityBeforeAttackSeconds=round(min(lead),3),transitions=len(transitions),outroStart=s['scenes'][-1]['start'])
     print(len(seen),'words and vocal gestures,',checks,'highlight checks,',len(wrong),'flags',wrong[:5],flush=True)
-    receipt.write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf8')
+    receipt.write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf8',newline='\n')
     return wrong
 if __name__=='__main__':
     flags=[verify(i) for i in ([int(k) for k in sys.argv[1:]if k.isdigit()]or [0,1])]
