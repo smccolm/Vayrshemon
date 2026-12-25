@@ -82,6 +82,26 @@ def test(root,output):
             ready("document.querySelector('.live') && document.querySelector('.live').getBoundingClientRect().top<$('textRows').getBoundingClientRect().bottom")
             snap('phone')
             assert js("document.body.scrollWidth<=innerWidth && !$('alert').textContent")
+            # Use the actual local files and controls, including different takes
+            # of one song. Check the clicked word itself in all four columns.
+            queue=js("collection.flatMap((item,i)=>item.takes.map((s,j)=>[i,j,s.title]))")
+            for i,j,title in queue:
+                if j:
+                    js(f"buttons[{j}].click()")
+                else:
+                    js(f"$('songChoice').selectedIndex={i};$('songChoice').dispatchEvent(new Event('change'))")
+                ready(f"song===collection[{i}].takes[{j}] && pending===null && !film.seeking && film.readyState>=2")
+                assert js("film.videoWidth===1920 && film.videoHeight===1080")
+                js("""$('showLyrics').click();
+                    window.testWord=song.rows[Math.floor(song.rows.length/2)].words
+                        .reduce((a,b)=>a.b-a.a>b.b-b.a?a:b);
+                    wordButtons.get(testWord)[1].click()""")
+                ready("""!film.paused && !film.seeking && film.currentTime>=testWord.a &&
+                      film.currentTime<testWord.b && wordButtons.get(testWord).length===4 &&
+                      wordButtons.get(testWord).every(b=>b.classList.contains('live'))""")
+                js("film.pause()")
+                assert js("!$('alert').textContent"),title
+            print(len(queue),'films decoded, sought and highlighted')
             assert not errors,errors
             print('Browser checks passed',root)
             ws.send(json.dumps(dict(id=seq+1,method='Browser.close')))

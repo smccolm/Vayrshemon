@@ -7,7 +7,7 @@ home=Path(__file__).resolve().parent
 base=home.parents[2]
 cache=base/'.local'/'wake-day-study'
 cache.mkdir(exist_ok=True)
-mp3=base/'Song Engine'/'Naraphim - Wake the Day.mp3'
+mp3=base/'Song Engine'/'mp3s'/'Naraphim - Wake the Day.mp3'
 modeldir=base/'.local'/'palila-score'
 sys.path.insert(0,str(base/'Special Projects'/'Three Suno recordings'))
 import measure

@@ -77,6 +77,19 @@ def check(n,installed=False):
     assert receipt['columnChecks']==old_report['columnChecks']
     sound=aac(older)
     assert sound==aac(new)
+    if installed and n in ('09','19'):
+        # The new trackers change the whole film. Check the installed handoff
+        # and timestamps, then run the original splice test on the saved cut.
+        from verify import check_opening
+        check_opening(new,read(perf/'performance.json'))
+        repaired=D/'Previous'/'Before water and needle'/n/name
+        assert digest(repaired)==read(perf/'opening-repair.json')['current']
+        assert sound==aac(repaired)
+        assert [p[:3] for p in packets(new)]==[p[:3] for p in packets(repaired)]
+        print(n,'new tracker, opening, timestamps and audio verified')
+        new=repaired
+        receipt=read(repaired.parent/'check.json')
+        assert digest(new)==receipt['sha256']
     before,after=packets(older),packets(new)
     assert len(before)==len(after)==int(receipt['streams'][0]['nb_frames'])
     assert all(x[:3]==y[:3] for x,y in zip(before,after))

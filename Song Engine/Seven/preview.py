@@ -10,7 +10,8 @@ for p in [D/'Play Seven.html',D/'tracks.js',*D.glob('Performances/*/card.png'),*
     files['/Seven/'+p.relative_to(D).as_posix()]=p
 if '--catalog' in sys.argv:
     for pattern in ['*.mp4','Source/controls.js','Source/player.css','Performances/*.js',
-                    'Performances/*.ttf','Performances/*.png','Performances/*.mp3','My Sky/*.png']:
+                    'Performances/*.ttf','Performances/*.png','Performances/*.mp3','My Sky/*.png',
+                    'Mountains/Performances/*/card.png','Mountains/Performances/*/lyrics.*']:
         for asset in D.parent.glob(pattern):
             files['/'+asset.relative_to(D.parent).as_posix()]=asset
 
@@ -24,22 +25,25 @@ class Stream(BaseHTTPRequestHandler):
             document.addEventListener('DOMContentLoaded',()=>{
               const report=document.createElement('p');document.body.prepend(report);
               const queue=collection.flatMap((item,i)=>item.takes.map((take,j)=>[i,j,take]));
+              const total=queue.length;
               film.volume=0;
-              let seeking=false;
+              let target=null;
               film.addEventListener('timeupdate',()=>{
                 if(!queue.length||film.seeking||film.paused||film.readyState<2||pending!==null)return;
                 const [index,take,expected]=queue[0];
                 if(song!==expected||film.videoWidth!==1920||film.videoHeight!==1080)return;
-                if(!seeking&&film.currentTime>.1){
-                  seeking=true;
+                if(!target&&film.currentTime>.1){
                   $('showLyrics').click();
-                  const word=song.rows[Math.floor(song.rows.length/2)].words[0];
-                  wordButtons.get(word)[1].click();
-                }else if(seeking&&film.currentTime>20&&document.querySelector('.live')){
+                  const mid=Math.floor(song.rows.length/2);
+                  const words=song.rows.slice(mid-2,mid+3).flatMap(row=>row.words);
+                  target=words.reduce((a,b)=>a.b-a.a>b.b-b.a?a:b);
+                  wordButtons.get(target)[1].click();
+                }else if(target&&film.currentTime>=target.a&&film.currentTime<target.b&&
+                         wordButtons.get(target).every(b=>b.classList.contains('live'))){
                   report.textContent+=song.title+' • ';
-                  queue.shift();seeking=false;
+                  queue.shift();target=null;
                   if(!queue.length){
-                    film.pause();report.textContent+='All ten decoded, sought and highlighted.';return;
+                    film.pause();report.textContent+='All '+total+' decoded, sought and highlighted.';return;
                   }
                   const [i,j]=queue[0];
                   if(i!==index){$('songChoice').selectedIndex=i;$('songChoice').onchange()}

@@ -1,20 +1,33 @@
 {
-  "review": "2026-12-23",
-  "songs": 9,
-  "performances": 10,
-  "offlineFiles": 143,
+  "review": "2026-12-25",
+  "trackerReview": {
+    "date": "2026-12-24",
+    "performances": [
+      "09",
+      "19"
+    ],
+    "tests": [
+      "Compared the new loom with the previous renderer at 131 times. All pixels outside the needle region matched before encoding.",
+      "Selin, hwōshe passed Seven/check_tide.py. The nine tower lights had inverted reflections. The largest optical flow step around the star was 0.705 pixels over 6090 decoded frames.",
+      "Matched the original AAC streams, timestamps and frame counts. Rechecked the opening handoffs, both decoded cards and 11552 column highlights.",
+      "Verified 143 offline assets and 5656 word targets. Played, sought and highlighted all ten performances in the browser."
+    ]
+  },
+  "songs": 12,
+  "performances": 13,
+  "offlineFiles": 156,
   "counts": {
-    "lines": 548,
-    "cues": 1414,
-    "columnChecks": 59920,
-    "audioWindows": 525
+    "lines": 700,
+    "cues": 1802,
+    "columnChecks": 72568,
+    "audioWindows": 637
   },
   "tests": [
-    "Verified all ten MP4 hashes, original mixes, decoded card pixels and opening handoffs.",
-    "Checked 5656 clickable word rectangles in the four columns.",
-    "Played all ten in the browser and checked seeking and live highlighting.",
-    "Built the standalone Seven/Ice.json edition and matched both streams.",
-    "Read the offline ZIP and verified its CRCs."
+    "Checked 13 film hashes, decoded cards, opening handoffs, local files and 7208 word targets.",
+    "In a temporary Chrome profile, opened each local film, clicked a word near the middle and observed the live highlight in all four columns.",
+    "Verified the three packed Blender scenes, all 27 landscape passes, six flight paths and 280 visible lead bird samples in the installed films.",
+    "Checked nine tower reflections and 6090 frames of star motion in Selin, hwōshe.",
+    "Rebuilt the standalone spring project and matched both encoded streams."
   ],
   "ice": {
     "video": "02d97e79b525ce3011e2281d5b60edee50df60ed2d2669766cd4a4ff86477b30",
@@ -49,30 +62,21 @@
       "audioWindows": 44
     },
     {
-      "file": "Naraphim - Selin, hwōshe.mp4",
-      "report": "Seven/Performances/09/check.json",
-      "sha256": "9eed4ee273448f61c21a90158d648e7ac34e5fc059ae7824e56fc4b8bad27a9e",
-      "lines": 51,
-      "cues": 145,
-      "columnChecks": 6552,
-      "audioWindows": 51
-    },
-    {
-      "file": "Naraphim - Rô’yelfal.mp4",
-      "report": "Seven/Performances/10/check.json",
-      "sha256": "017eec74fa2cfe5f03ebe2f6dec0ab0e6ddb4d5ab2ad23b73796d6aaec4f77e4",
-      "lines": 36,
-      "cues": 71,
-      "columnChecks": 4724,
-      "audioWindows": 45
-    },
-    {
       "file": "Naraphim - Rô’thür.mp4",
       "report": "Seven/Performances/12/check.json",
       "sha256": "2cc5f12ff217291cbc8a63cea1a39182b1ea631f73920d8e95a5ced9c2f0a443",
       "lines": 51,
       "cues": 129,
       "columnChecks": 5112,
+      "audioWindows": 50
+    },
+    {
+      "file": "Naraphim - Tē rô’trembārun.mp4",
+      "report": "Seven/Performances/19/check.json",
+      "sha256": "6794c1c7d669c2f173729b43ab7f84004643de043df081777412ff3e2a32ed23",
+      "lines": 41,
+      "cues": 99,
+      "columnChecks": 5000,
       "audioWindows": 50
     },
     {
@@ -85,6 +89,15 @@
       "audioWindows": 43
     },
     {
+      "file": "Naraphim - Rô’yelfal.mp4",
+      "report": "Seven/Performances/10/check.json",
+      "sha256": "017eec74fa2cfe5f03ebe2f6dec0ab0e6ddb4d5ab2ad23b73796d6aaec4f77e4",
+      "lines": 36,
+      "cues": 71,
+      "columnChecks": 4724,
+      "audioWindows": 45
+    },
+    {
       "file": "Naraphim - Rô’swif.mp4",
       "report": "Seven/Performances/16/check.json",
       "sha256": "3f19ba6690f1154a15532dd6ae762871f1cda23a51f95afaae7c8dd0e4122cf7",
@@ -94,13 +107,13 @@
       "audioWindows": 41
     },
     {
-      "file": "Naraphim - Tē rô’trembārun.mp4",
-      "report": "Seven/Performances/19/check.json",
-      "sha256": "c0d31a6d51c51b2069c07cbe51c306c7014f3003f680652e3dda984dc579c61e",
-      "lines": 41,
-      "cues": 99,
-      "columnChecks": 5000,
-      "audioWindows": 50
+      "file": "Naraphim - Selin, hwōshe.mp4",
+      "report": "Seven/Performances/09/check.json",
+      "sha256": "fb31488f4753f537b84c27c967e2c226c87a3f2ee295488fa230103e6812c39a",
+      "lines": 51,
+      "cues": 145,
+      "columnChecks": 6552,
+      "audioWindows": 51
     },
     {
       "file": "Naraphim - Merjong ni merjong.mp4",
@@ -110,16 +123,54 @@
       "cues": 102,
       "columnChecks": 5020,
       "audioWindows": 49
+    },
+    {
+      "file": "Naraphim - Marin enif.mp4",
+      "report": "Mountains/Performances/09/check.json",
+      "sha256": "69f66867dad3cee38da9998b10095140ad0ea3347f9ccd71e0566025c6b00c01",
+      "lines": 60,
+      "cues": 169,
+      "columnChecks": 5284,
+      "audioWindows": 45
+    },
+    {
+      "file": "Naraphim - Az’mū thiril.mp4",
+      "report": "Mountains/Performances/14/check.json",
+      "sha256": "f6b30dc71631e4899d9036b852fe96731c40dba65da5bd60554bd26c5e28dc7e",
+      "lines": 47,
+      "cues": 115,
+      "columnChecks": 3620,
+      "audioWindows": 34
+    },
+    {
+      "file": "Naraphim - Trembārun plesten’mū.mp4",
+      "report": "Mountains/Performances/19/check.json",
+      "sha256": "06d160b84dc04bb7851f24dd53d8b56ba9464ad095b4b65f6b3b0aa8724ae6bd",
+      "lines": 45,
+      "cues": 104,
+      "columnChecks": 3744,
+      "audioWindows": 33
     }
   ],
   "player": {
     "My Sky/Play My Sky.html": "f0468e6297086f6888241e9eafb6bf8c7b2cf3ad3eb3170c86ae6ba1430c1a98",
-    "Performances/catalog.js": "0ec94ddb13cb1593391438ea35b521109b6941920faa73803367bd3efb6d7a57",
+    "Performances/catalog.js": "0e30918be9f8a6945c04b384bb05a62dadd0b19196c0e0a88ea065561c6cc1c3",
     "Performances/cues.js": "3b2772f7bb80f00af710fe0d479843c03410773cce1ab98b4c3868c8b645c2b7",
     "Seven/Play Seven.html": "08c558f582b9750edd14722261179489270d98f607aa5e926bc7184b051ca2cc",
     "Seven/tracks.js": "6572ed7d18d6235ae783fa64cb920cda432cb4dcae03c70bb61389764ee282e6",
     "Song Engine.html": "d8ad34c4cae39ccb2e29207625f16793e25da19cfcfa378a78e59e4e64b889ed",
     "Source/controls.js": "4a29653059e544e895ab5ec84498adfc590fe7d0274d8c556acc5c367b8343ae",
     "Source/player.css": "dfc9c1a5ea64df4b1ac2be79897a6bb543e8e2bda8c0310fc16666900116cf56"
+  },
+  "tests20261223": [
+    "Verified all ten MP4 hashes, original mixes, decoded card pixels and opening handoffs.",
+    "Checked 5656 clickable word rectangles in the four columns.",
+    "Played all ten in the browser and checked seeking and live highlighting.",
+    "Built the standalone Seven/Ice.json edition and matched both streams.",
+    "Read the offline ZIP and verified its CRCs."
+  ],
+  "spring": {
+    "video": "b07e13f984f5732ceeac4798b2aa3fad6683c22b49439b482459ba5b1af51cad",
+    "audio": "3eb2296e9bfb1c38b6374867c61ab99c472a5959d04e626da31a947bc0fbeccf"
   }
 }

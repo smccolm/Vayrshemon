@@ -7,7 +7,8 @@ sys.path.insert(0,str(BASE/'Source'))
 import library as lib
 from acoustics import probe
 
-MOVEMENTS={'stars':1,'loom':2,'snow':3,'honey':5,'echo':6,'rain':8,'reeds':9}
+MOVEMENTS={'stars':1,'loom':2,'snow':3,'honey':5,'echo':6,'rain':8,'reeds':9,
+           'summer':10,'winter':11,'spring':12}
 
 def inputs(root,cfg):
     songs=[]
@@ -83,7 +84,11 @@ def build(config,dest,separate):
                 if take.get(k):take[k]=str(root/take[k])
             song=prepare(cfg,take,rows,original,work)
             movie=stage/(cfg['fileTitle']+' '+ident+'.mp4')
-            if 'visual' in song:
+            if song.get('visual') in (10,11,12):
+                sys.path.insert(0,str(BASE/'Mountains'))
+                from alpine import Alpine
+                film=Alpine(song,work)
+            elif 'visual' in song:
                 sys.path.insert(0,str(BASE/'Seven'))
                 from film import Film as MovementFilm
                 film=MovementFilm(ident,song,work,original)
@@ -169,6 +174,7 @@ def main():
     subs=parser.add_subparsers(dest='command',required=True)
     c=subs.add_parser('check',help='Verify player assets, cards and film receipts')
     c.add_argument('folder',type=Path,nargs='?',default=BASE)
+    c.add_argument('--motion',action='store_true',help='Also decode the installed mountain flights and village reflections')
     subs.add_parser('catalog',help='Refresh the song selector from reviewed releases')
     subs.add_parser('refresh',help='Rebuild player assets from the reviewed films and scores')
     b=subs.add_parser('build',help='Render a project into a fresh folder')
@@ -178,7 +184,13 @@ def main():
     z.add_argument('zip',type=Path);z.add_argument('--folder',type=Path,default=BASE)
     args=parser.parse_args()
     if args.command=='build':build(args.project.resolve(),args.output.resolve(),args.separate)
-    if args.command=='check':check(args.folder.resolve())
+    if args.command=='check':
+        if args.motion and args.folder.resolve()!=BASE:
+            parser.error('--motion checks the main collection. Omit the standalone folder.')
+        check(args.folder.resolve())
+        if args.motion:
+            for script in [['Mountains/decoded_flight.py','--installed'],['Seven/check_tide.py']]:
+                sp.run([sys.executable,'-X','utf8',*script],cwd=BASE,check=True)
     if args.command in ('refresh','catalog'):
         import collection
         if args.command=='refresh':

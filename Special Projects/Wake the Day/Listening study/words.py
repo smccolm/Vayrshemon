@@ -9,7 +9,7 @@ assert weights.is_file()
 model=bundle.get_model(dl_kwargs={'model_dir':str(cache),'weights_only':True}).eval().cuda()
 labels=bundle.get_labels()
 for k in ['v','mix']:
-    path=cache/'v.wav' if k=='v' else cache.parents[1]/'Song Engine/Naraphim - Wake the Day.mp3'
+    path=cache/'v.wav' if k=='v' else cache.parents[1]/'Song Engine/mp3s/Naraphim - Wake the Day.mp3'
     y=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(path),'-ar','16000','-ac','1','-f','f32le','-']),'<f4')
     logits=[]
     for a in range(0,len(y),16*16000):

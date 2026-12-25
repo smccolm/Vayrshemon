@@ -7,7 +7,7 @@ engine=base.parent
 root=engine.parent
 work=root/'.local/MySky'
 work.mkdir(exist_ok=True,parents=True)
-mix=engine/'Naraphim - Rô’nabūor.mp3'
+mix=engine/'mp3s'/'Naraphim - Rô’nabūor.mp3'
 sys.path.insert(0,str(engine/'Source'))
 import acoustics
 if __name__=='__main__':

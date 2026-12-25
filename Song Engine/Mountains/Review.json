@@ -1,0 +1,340 @@
+{
+ "date": "2026-12-25",
+ "model": "MoGe-2 ViT-B normal",
+ "modelHash": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+ "panoramaHash": "5c69272da74ad14dd5caa3126e1f21a3de143000f7a80606ed88846111b2883c",
+ "results": {
+  "09": {
+   "movement": "summer",
+   "frames": 5499,
+   "filmHash": "69f66867dad3cee38da9998b10095140ad0ea3347f9ccd71e0566025c6b00c01",
+   "posterHash": "f6c1f69c076538940b47308dd2e8200e91488e2ac0b7334fab83488390c0154c",
+   "brightChangesAt3sPerTwelfth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "previous": "1203e58af66b981fba535aba3bf36c8f920c8282a3660291df6a920cd0d50f60",
+   "audioPacketsSHA256": "ee5bf5a0e96a91f5a31f8a285bf1d2f2f15780634a545fff921f5d251e4f2697",
+   "transcriptSHA256": "a611e606e22f2d2ce75f807d4283b2b2b89134ef37f40e65aa80921c4eed664b",
+   "sceneDepth": {
+    "reference": {
+     "peak": 19.8,
+     "mid": 12.0,
+     "shore": 10.8,
+     "far": 12.9
+    },
+    "redraw": {
+     "peak": 808.4,
+     "mid": 673.8,
+     "shore": 471.7,
+     "far": 712.2
+    }
+   },
+   "maximumSilhouetteErrorPixels": 0.00491,
+   "meanAbsoluteErrorHeaderUpperSkyBelowPlot": {
+    "3.0": [
+     0.114,
+     0.21,
+     0.763
+    ],
+    "3.2": [
+     0.114,
+     0.232,
+     0.761
+    ],
+    "5.0": [
+     0.083,
+     0.165,
+     0.677
+    ],
+    "14.0": [
+     0.084,
+     0.25,
+     0.698
+    ],
+    "28.0": [
+     0.063,
+     0.205,
+     0.083
+    ],
+    "53.0": [
+     0.061,
+     0.223,
+     0.097
+    ],
+    "87.0": [
+     0.058,
+     0.146,
+     0.153
+    ],
+    "102.0": [
+     0.0,
+     0.0,
+     0.083
+    ],
+    "181": [
+     0.286,
+     0.786,
+     1.613
+    ]
+   },
+   "paintedFilmHash": "6153374be68a11792156a56843faf0a7a8bd265b77bd3aa818637e4732213403",
+   "paintedPosterHash": "38ea714a5618f5ec13fa8eb09c84827fe73a6fc672fd61c35ba07c95b2965d9b",
+   "paintedDepthOrder": {
+    "reference": {
+     "rock": 9.9,
+     "forest": 9.4,
+     "lake": null,
+     "distant": 9.5
+    },
+    "redraw": {
+     "rock": 1133.9,
+     "forest": 363.9,
+     "lake": 43.9,
+     "distant": 1167.8
+    }
+   },
+   "cyclesCardChecks": "Card checks.json",
+   "firstCyclesPosterHash": "72ccf2d4e5c0f3ed3fa8213164f70dcc6207fc7e6f65388ba6257a78a610f8a5",
+   "firstCyclesFilmHash": "f1d3aae7cd48745e279bc51371e72ef1d391fef75a2fb24892cda51b1c3e0919",
+   "flightChecks": [
+    "Flight checks.json",
+    "Decoded flights.json"
+   ]
+  },
+  "14": {
+   "movement": "winter",
+   "frames": 4142,
+   "filmHash": "f6b30dc71631e4899d9036b852fe96731c40dba65da5bd60554bd26c5e28dc7e",
+   "posterHash": "da3d78d6e10d549a0988143860fe1a841e28709dab44a2e8f653ca61ff1249e4",
+   "brightChangesAt3sPerTwelfth": [
+    25,
+    51,
+    72,
+    65,
+    80,
+    72,
+    82,
+    57,
+    57,
+    80,
+    72,
+    58
+   ],
+   "previous": "5de1c76b3e039b75b77aad0546ab03259f33f943f062c024919c3a8a62598ba4",
+   "audioPacketsSHA256": "969fa612686032666c86ffbf5ee1b4849f7e79f35978eeeaa6b1f64362e6e6ca",
+   "transcriptSHA256": "1c0c8df98c0481685b5ab9c3b15f5e9eed22d27e9fca27dcd4634c9d87e26266",
+   "sceneDepth": {
+    "reference": {
+     "peak": 152.6,
+     "mid": 140.5,
+     "shore": 123.9,
+     "far": 142.8
+    },
+    "redraw": {
+     "peak": 161.1,
+     "mid": 149.5,
+     "shore": 138.7,
+     "far": 153.8
+    }
+   },
+   "maximumSilhouetteErrorPixels": 0.00492,
+   "meanAbsoluteErrorHeaderUpperSkyBelowPlot": {
+    "3.0": [
+     0.129,
+     0.883,
+     0.978
+    ],
+    "3.2": [
+     0.129,
+     1.162,
+     1.086
+    ],
+    "5.0": [
+     0.194,
+     1.349,
+     1.243
+    ],
+    "14.0": [
+     0.139,
+     1.324,
+     1.09
+    ],
+    "28.0": [
+     0.112,
+     1.105,
+     0.118
+    ],
+    "53.0": [
+     0.111,
+     1.068,
+     0.092
+    ],
+    "87.0": [
+     0.113,
+     0.641,
+     0.06
+    ],
+    "102.0": [
+     0.107,
+     0.59,
+     0.102
+    ],
+    "136": [
+     0.344,
+     1.504,
+     1.86
+    ]
+   },
+   "paintedFilmHash": "eebf2047029c731e9d50a789abb755aa20d8d2d626235c0ea2dc4b3a27a467f0",
+   "paintedPosterHash": "4cf3c91ec39118667a5f1e2941213dee2366b83bab176728ee214b78cc2a9549",
+   "paintedDepthOrder": {
+    "reference": {
+     "rock": 4.5,
+     "forest": 4.1,
+     "lake": null,
+     "distant": 4.5
+    },
+    "redraw": {
+     "rock": 1436.5,
+     "forest": 341.4,
+     "lake": 59.1,
+     "distant": 1496.3
+    }
+   },
+   "cyclesCardChecks": "Card checks.json",
+   "firstCyclesPosterHash": "ba34975cc8d149d6519b21a7e331929185455af1746955b580c4122c3488caba",
+   "firstCyclesFilmHash": "57a4ae8494961850e2a958769de089d0a8b5be780704e3c254fb901dd7cd34af",
+   "flightChecks": [
+    "Flight checks.json",
+    "Decoded flights.json"
+   ]
+  },
+  "19": {
+   "movement": "spring",
+   "frames": 4011,
+   "filmHash": "06d160b84dc04bb7851f24dd53d8b56ba9464ad095b4b65f6b3b0aa8724ae6bd",
+   "posterHash": "b07cf28b73e5b062f169b2e4e27b76ad8c929d61d739fbbca7c208b1d3415bdf",
+   "brightChangesAt3sPerTwelfth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "previous": "1ff88005ff515108acd6af00dd0134cf880e4d33db39cfc394654897da0c49b4",
+   "audioPacketsSHA256": "3eb2296e9bfb1c38b6374867c61ab99c472a5959d04e626da31a947bc0fbeccf",
+   "transcriptSHA256": "91fea7bb5798d8cd3a531afd23a6a1b7658f8f2b46f3c2705fcd769bf197e37f",
+   "sceneDepth": {
+    "reference": {
+     "peak": 106.5,
+     "mid": 85.9,
+     "shore": 77.2,
+     "far": 87.4
+    },
+    "redraw": {
+     "peak": 678.7,
+     "mid": 598.5,
+     "shore": 492.3,
+     "far": 628.1
+    }
+   },
+   "maximumSilhouetteErrorPixels": 0.00493,
+   "meanAbsoluteErrorHeaderUpperSkyBelowPlot": {
+    "3.0": [
+     0.14,
+     0.639,
+     0.839
+    ],
+    "3.2": [
+     0.14,
+     0.704,
+     0.836
+    ],
+    "5.0": [
+     0.005,
+     0.344,
+     0.236
+    ],
+    "14.0": [
+     0.086,
+     0.672,
+     0.067
+    ],
+    "28.0": [
+     0.003,
+     0.624,
+     0.082
+    ],
+    "53.0": [
+     0.088,
+     0.647,
+     0.111
+    ],
+    "87.0": [
+     0.083,
+     0.323,
+     0.129
+    ],
+    "102.0": [
+     0.083,
+     0.325,
+     0.051
+    ],
+    "131": [
+     0.142,
+     0.755,
+     0.923
+    ]
+   },
+   "paintedFilmHash": "cf4f8147795035ed626f38d685446d38e408dbbfd41e65f3ea45c0069722f211",
+   "paintedPosterHash": "955871163a8d9c65e4928dd257a7b0fd9c3f584b8315ec797ec06153ff35cb19",
+   "paintedDepthOrder": {
+    "reference": {
+     "rock": 6.9,
+     "forest": 5.9,
+     "lake": null,
+     "distant": 6.8
+    },
+    "redraw": {
+     "rock": 1347.8,
+     "forest": 450.7,
+     "lake": 76.9,
+     "distant": 1134.7
+    }
+   },
+   "cyclesCardChecks": "Card checks.json",
+   "firstCyclesPosterHash": "f01f5d8b5618cbc753df99330941ed069ee9692943dc82e399f948393500b4e8",
+   "firstCyclesFilmHash": "144b73cdaa926eb782d648d9fdefe24dae2c26eaf5ffcd53dab43a3c0ede73e4",
+   "flightChecks": [
+    "Flight checks.json",
+    "Decoded flights.json"
+   ]
+  }
+ },
+ "terrainTexture": "ad502963f20d8fdc28fb6cd27ed09bfa1a5f6d1d48e944b67a2e3169e619aedf",
+ "terrainMesh": "0edb44815b0396e01a94448f6994f3baf9d95898c19ae2b7a66a89585a5a0a92",
+ "terrainTiles": {
+  "N48W114": "9b67d45102913f733b0fdb2ca8c96dcd011c1eb0e2ac82c84b9bd7573a661b7a",
+  "N63W152": "cabd669f831be9ff368c6766408ce4a25ac67691679c89f8476600b7652a7deb",
+  "N63W151": "7e618aff82215f5ee56f263c5a9cf7dd5f228e28206b5ecd22e6f92b96c9eabe",
+  "N43W111": "c37d88a8e34050cddeedab6e872e95ea3dab403ede81dc36e49e0ec2c5c52a44"
+ }
+}

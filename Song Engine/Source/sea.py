@@ -68,13 +68,14 @@ def gull_pose(t,n,take,coda):
     y+=4.1*math.sin(.66*t+offset)-.53*t+span*.045*power*math.sin(beat-.52)
     return x,y,span,beat,power,bank
 
-def fly_gulls(rgb,origin,t,opacity,take,coda):
+def fly_gulls(rgb,origin,t,opacity,take,coda,poses=None):
     # Draw each small silhouette at six times output resolution. Inner wings
     # rotate at the shoulder, the wrist follows, and the primaries lag in a turn.
-    ss=6;radius=28;side=radius*2
+    ss=6;radius=28 if poses is None else 44;side=radius*2
     matte=np.empty((side*ss,side*ss),np.uint8)
-    for n in range(len(GULLS)):
-        x,y,span,beat,power,bank=gull_pose(t,n,take,coda)
+    if poses is None:
+        poses=(gull_pose(t,n,take,coda) for n in range(len(GULLS)))
+    for x,y,span,beat,power,bank in poses:
         y+=origin
         x0=round(x)-radius;y0=round(y)-radius
         matte.fill(0)

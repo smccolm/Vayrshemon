@@ -7,6 +7,9 @@ from functools import lru_cache
 A=cv2.LINE_AA
 tau=2*pi
 palettes={
+10:'05202b 0d4750 23848a 83d9c1 fff4de ffc970',
+11:'0f1a33 233a61 557eab a5d1fc fff3e8 ffbc99',
+12:'0d242e 1a4348 3e817a a9d9be fff4e5 ffae99',
 1:'080e27 12244f 44549d 84ccff fff6dc ffbb6e',
 2:'181521 342131 a54e47 e99765 fff1ca ffdb71',
 3:'091d31 0c3a5c 1982a2 6aedd2 edfeff aefff4',
@@ -72,6 +75,8 @@ class Movement:
             self.north=North(self,s,im[a:b])
             return
         if k==2:
+            from needle import Needle
+            self.needle=Needle(self)
             for j in range(-9,10):
                 curve(top,74+j*6.6*sm+7*np.sin(np.arange(W)*.071+j*.71),ink if j%4==0 else hi)
             for x in range(3,W,6):
@@ -108,16 +113,9 @@ class Movement:
                 for x in range(0,W,5):
                     line(im,x,y,x,y-v*12*sig[x],fire if v==-1 else hi)
         if k==8:
-            for x in range(W):
-                line(top,x,146,x,141-118*p[x],mix(lo,hi,float(.05+.33*r[x])))
-                if x%3==0:
-                    h=138-98*p[x]
-                    line(top,x-7,h-34*self.energy[round(x*len(self.energy)/W)],x,h,mix(mid,fire,rng.random()))
-            for x in range(0,W,16):
-                for j in range(3):arc(im,x,144,12+11*j,mix(mid,hi,.75),.13)
-                arc(im,x,139-94*sm[x],8,ink,.29)
-            curve(top,140-74*r,hi)
-            for y in range(a+4,b,9):im[y]=(im[y]*.8+np.array(hi)*.17).astype('uint8')
+            from tide import Tide
+            self.tide=Tide(self,im[a:b])
+            return
         if k==9:
             self.tips={}
             for x in range(6,W,12):
@@ -141,6 +139,7 @@ class Movement:
             self.mat[:,W+32+j]=np.array(self.cold[:,-1])*(1-j/32)**2+np.array(bg)*(1-(1-j/32)**2)
     def frame(self,t,energy):
         if self.k==1:return self.north.frame(t,energy)
+        if self.k==8:return self.tide.frame(t,energy)
         t=min(t,self.duration);k=self.k
         bg,lo,mid,hi,ink,fire=self.pal
         q=round((W-1)*t/self.duration);x=q+32
@@ -155,11 +154,7 @@ class Movement:
             e=self.spec[j,q]
             if e>.6:line(im,x-12*e**2,j+self.floor,x+12*e**2,j+self.floor,ink)
         if k==2:
-            y=72+15*sin(7*t)
-            path(im,[(x-54-j,y-34+j*.55+sin(j*.09)*sin(j*.045)*23)for j in range(96)],fire,3)
-            path(im,[(x,y),(x-59,y-36),(x-53,y-42)],ink,fill=True)
-            line(im,x-52,y-37,x-46,y-33,lo,2)
-            glow(im,x,y,63,46,fire,.58);star(im,x,y,12,ink)
+            self.needle.draw(im,32+(W-1)*t/self.duration,t,energy,fire,ink)
             for j in range(11):line(im,x-5*j,149,x-5*j,302,mix(mid,fire,1-j*.09))
         if k==5:
             y=72+17*sin(2*t)+8*cos(1.61*t)
@@ -177,15 +172,7 @@ class Movement:
                 arc(im,x,v2,r,mix(mid,hi,1-f),.86,2,180,360)
             for y,c in [(u,fire),(v2,ink)]:
                 glow(im,x,y,62,55,c,.56);star(im,x,y,15+6*energy,c)
-        if k==8:
-            for j in range(-55,56):
-                u=x+j*2.95;m=((t*1.8+j*.317)%1)*129
-                line(im,u+5,m-15,u,m,mix(mid,fire,(1-abs(j)/56)*(.5+.5*treble)))
-            for hit in self.hits[max(0,self.hits.searchsorted(t-1.42)):self.hits.searchsorted(t)]:
-                f=(t-hit)/1.42;arc(im,x,140,169*f,mix(mid,ink,1-f),.17,2)
-            phase=(t*1.56)%1;y=14+123*phase**2
-            path(im,[(x,y-19),(x-6,y),(x+6,y)],fire,fill=True);dot(im,x,y,6,fire)
-            glow(im,x,140,68,52,ink,.48+.36*treble)
+
         if k==9:
             for j in range(-6,7):
                 a=q//12*12+6+j*12

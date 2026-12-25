@@ -1,0 +1,37 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "133.700000",
+      "nb_frames": "4011"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "132.792000",
+      "nb_frames": "6226"
+    }
+  ],
+  "file": "Naraphim - Trembārun plesten’mū.mp4",
+  "sha256": "06d160b84dc04bb7851f24dd53d8b56ba9464ad095b4b65f6b3b0aa8724ae6bd",
+  "audioCheck": {
+    "tests": 33,
+    "worstLagSamplesAt12kHz": 0,
+    "minimumCorrelation": 0.9998378753662109
+  },
+  "sampleFrames": 1337,
+  "uniqueCuesChecked": 104,
+  "columnChecks": 3744,
+  "problems": [],
+  "alignedRows": 45,
+  "minimumFullOpacityBeforeAttackSeconds": 0.6,
+  "transitions": 9,
+  "outroStart": 121.26
+}

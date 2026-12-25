@@ -1,8 +1,8 @@
 # Song Engine
 
-[Open the player](Song%20Engine.html) in a browser that plays H.264 and AAC. Use **Choose a song** below the film for nine songs and ten performances. *Palila fāwe* has two takes, scores and separate audio layers. *Rô’nabūor* and the [seven December films](Seven/Play%20Seven.html) share the same four-column player, word seeking, loops and listening drawer. The seven-film playlist still advances automatically. Playback runs locally with no server. A Git checkout needs the actual Git LFS films.
+[Open the player](Song%20Engine.html) in a browser that plays H.264 and AAC. Use **Choose a song** below the film for twelve songs and thirteen performances. *Palila fāwe* has two takes, scores and separate audio layers. *Rô’nabūor*, the [seven December films](Seven/Play%20Seven.html) and the [three mountain films](Mountains/Listening%20notes.md) share the same four-column player, word seeking, loops and listening drawer. The seven-film playlist still advances automatically. Playback runs locally with no server. A Git checkout needs the actual Git LFS films.
 
-All ten films keep their original filenames. [Collection checks](Source/Collection%20checks.json) records the 23 December 2026 review. [Listening notes](Seven/Listening%20notes.md) explain the distinctions between written lyrics and sung repeats, echoes and vocalisations.
+The films keep their original playlist filenames. [Collection checks](Source/Collection%20checks.json) records the 25 December 2026 review of all thirteen performances, the tracker revisions and the standalone spring rebuild. [Listening notes](Seven/Listening%20notes.md) explain the distinctions between written lyrics and sung repeats, echoes and vocalisations.
 
 ## Try the same phrase three ways
 
@@ -36,10 +36,11 @@ python song_engine.py pack "../.local/Palila offline.zip"
 ```
 
 - **check** verifies the approved film hashes, decoded card pixels, duration, layers, cue data, full score coverage and local links. On this master it runs the Node control tests. Use `python Source/verify.py` for a fresh decode of the two master films. The browser test in `Source/test_browser.py` uses Chrome in a temporary profile and Python websocket-client.
+- **check --motion** also measures the birds in the six installed mountain shots, the village lights and their reflections, and the star's movement. It checks the packed Blender files and all 27 landscape passes. Run it on the Windows rendering machine with CUDA, NVRTC and Numba. It needs neither rollback copies nor a render cache. For a browser test of every local film, run `python Source/test_browser.py` with Chrome and websocket-client installed.
 - **catalog** regenerates the main song selector from the approved transcripts, submitted lyrics, style prompts and timed sheets. It checks the main player and the separate seven-film playlist.
 - **refresh** rebuilds the offline indexes, notation images, audition audio, subtitles, sheets and generated cards from the existing edition. Use it when changing the player or supporting material. Changing sung content or layout requires rendering a new film.
 - **build** renders into a fresh directory. It measures the stereo mix, builds the tracker and lyric frames, checks decoded audio and highlights, and assembles a self-contained player. The output appears after validation. Add `--separate` to derive both audio layers when neither is supplied. It reuses the existing local UVR model. Without layers, the player offers only the available audio choices.
-- **pack** takes the verified playback assets only. Add `--folder "path to edition"` for another build. Extract the ZIP together before opening the HTML. The repository player includes the ten current films. A standalone build carries only its own takes. Production sources, caches and archives stay outside the listening copy.
+- **pack** takes the verified playback assets only. Add `--folder "path to edition"` for another build. Extract the ZIP together before opening the HTML. The repository player includes all thirteen films. A standalone build carries only its own takes. Production sources, caches and archives stay outside the listening copy.
 
 Rendering uses the local Windows fonts, Thimfora 79, FFmpeg and FFprobe, CUDA 12 NVRTC and NVENC, Python with NumPy, SciPy, fontTools, Pillow and OpenCV. This installation uses the RTX 4090. Set `NVRTC_BIN` if the compiler libraries move. Score following uses PyMuPDF with the prepared LilyPond vocal layout. MIDI audition uses mido from the score environment. [Rendering notes](Source/Rendering%20notes.md) cover the original pair and shader geometry.
 
@@ -55,12 +56,17 @@ python song_engine.py build Seven/Ice.json --output "../.local/Ice proof"
 |---|---|
 | `sunset` (default) | Sun, water, moving reflections and gulls. Choose palette 0 or 1. |
 | `stars` | Ten projected star figures above a measured horizon. The free star rises to Polaris. |
-| `loom` | Threads cross at the moving shuttle. |
+| `loom` | A threaded sailmaker’s needle catches the light as each stitch enters the weave. |
 | `snow` | Six-fold crystals branch from peaks in the audio. Light passes through the tips. |
 | `honey` | Gold curves and a honeycomb spectrum. |
 | `echo` | Left and right channel envelopes face each other across the spectrum. |
-| `rain` | Drops and ripples follow the attacks. |
+| `rain` | A star glides over a village beneath the waveform. Windows light as it passes and their reflections ripple across the sonogram. |
 | `reeds` | Tuned pipes light along the time axis. |
+| `summer` | *Marin enif*. Clear sky, rock faces lit by the moving sun and a turquoise lake. |
+| `winter` | *Az’mū thiril*. Snow across the entire range, blue shadows and a sun veiled by cloud. |
+| `spring` | *Trembārun plesten’mū*. Snow in the Teton gullies and shafts of light through breaks in drifting clouds. |
+
+The [three mountain movements](Mountains/Range%20preview.mp4) use real elevation profiles with a faint waveform across the foothills. The sun moves with the music. The lake carries both the reflected landscape and the log-frequency sonogram. The [title cards and codas](Mountains/Title%20flights.mp4) use textured Blender landscapes with wind in the branches, [gulls in flight](Mountains/Flight%20comparison.mp4) and rippling lake reflections. Rendering the mountain cards uses Numba for the animated meshes and falling snow. The [production notes](Mountains/Production.md) include all three editable scenes, timings and a [comparison with the earlier paintings](Mountains/From%20painting%20to%20Cycles.mp4). Try `python song_engine.py build Mountains/Performances/19/Song.json --output "../.local/Spring proof"` for a standalone edition.
 
 The custom lunar presentation for [My Sky](My%20Sky/Listening%20notes.md) has its own production script. See [Rendering notes](Source/Rendering%20notes.md) for the opening regression and visual tests.
 

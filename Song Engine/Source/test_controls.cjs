@@ -99,7 +99,7 @@ vm.runInContext("("+function tests(){
    film.currentTime=comparison.end;tick();assert.equal(comparison,null);assert.ok(film.paused);$('mix').click();
    console.log('Take',i+1,'passed',boxes,'word targets, sections, seeking, loop, layers, playback speed and cross-take position.');
  }
- assert.equal(collection.length,9);
+ assert.equal(collection.length,12);
  let targets=0;
  $('showScore').click();$('solo').click();
  for(let j=1;j<collection.length;j++){
@@ -127,6 +127,6 @@ vm.runInContext("("+function tests(){
  chooseSong(0);
  assert.equal(song,takes[0]);assert.equal(repeat,null);
  assert.ok(!$('showScore').hidden&&!$('takeButtons').hidden&&!$('solo').hidden);
- assert.equal(targets,3548);
- console.log('Eight additional films passed',targets,'word targets, search, song changes and layer resets.');
+ assert.equal(targets,5100);
+ console.log('Eleven additional films passed',targets,'word targets, search, song changes and layer resets.');
 }.toString()+")()",c);
